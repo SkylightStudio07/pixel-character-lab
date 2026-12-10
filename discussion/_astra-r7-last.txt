@@ -1,0 +1,3 @@
+목 3px과 청록 초커를 넣고, 발목까지 퍼지는 생머리를 가닥별로 다시 그렸습니다. 기존 의상 명암을 살려 체형과 가터·힐을 다듬었습니다.  
+[standing.png](<G:/111/pixel-character-lab/characters/asuna/astra/out_inari/standing.png>)와 [review.png](<G:/111/pixel-character-lab/characters/asuna/astra/out_inari/review.png>)를 1배·8배로 직접 확인했습니다.  
+1배에서 가터 고리와 힐 굽이 작게 보이는 점을 [round7-astra.md](<G:/111/pixel-character-lab/discussion/round7-astra.md>)에 남겼습니다.

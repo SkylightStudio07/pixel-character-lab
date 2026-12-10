@@ -1,0 +1,3 @@
+[characters/asuna-bunny/poses/luna.py](<G:/111/pixel-character-lab/characters/asuna-bunny/poses/luna.py>)
+
+I used **1 render round** and inspected the result at [pose-luna.png](<G:/111/pixel-character-lab/characters/asuna-bunny/out/pose-luna.png>). The front glove still looks a little cramped where it meets the rifle.

@@ -1,0 +1,1 @@
+Work in G:/111/pixel-character-lab. Read `characters/bunny-swordsman/BRIEF.md` and do exactly the task it describes. Your folder is `characters/bunny-swordsman/sol/`. Follow the brief's rules, including which files you must not read and the round limits. Do not edit files outside your folder. Report as the brief asks.

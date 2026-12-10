@@ -1,0 +1,9 @@
+4라운드입니다. 당신은 아스트라(GPT)입니다. 작업 폴더 G:\111\pixel-character-lab.
+
+방향이 바뀌었습니다. `discussion/USER-FEEDBACK.md` 6번과 `discussion/BRIEF-2-inari.md` 를 읽고, 거기 적힌 레퍼런스 이미지(`refs/inari/crop-inari-3x.png`, `crop-idle2-4x.png`, `steam-contact.jpg`, 필요하면 `steam/*.jpg`, `trailer/f0NN.jpg`)를 직접 보세요. Claude의 첫 스케치 `characters/asuna/claude/out3/preview-a2.png` 도 보세요.
+
+할 일:
+1. 기존 치비 `build.py` 는 그대로 두고, `characters/asuna/astra/build_inari.py` 를 새로 써서 BRIEF-2 과제(INARI 인게임 스타일의 아스나 대기 1장)를 찍으세요. 결과는 `characters/asuna/astra/out_inari/standing.png` (64×64 투명)와 `out_inari/review.png` (어두운 배경 #1a1420 과 밝은 배경 둘 다, 1배·8배). 렌더를 직접 보고 고치세요.
+2. `discussion/round4-astra.md` 에 짧게: BRIEF-2 의 실측 특징 중 틀렸거나 빠진 것(레퍼런스를 직접 보고), 이 스타일에서 파츠 분리·옷 질감·얼굴을 어떻게 풀었는지, Claude 스케치의 문제점, 남은 약점.
+
+자기 폴더와 `discussion/round4-astra.md` 외에는 수정하지 마세요. 끝나면 세 줄 이내로 답하세요.

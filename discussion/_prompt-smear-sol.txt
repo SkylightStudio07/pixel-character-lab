@@ -1,0 +1,1 @@
+Work in G:/111/pixel-character-lab. Read `characters/bunny-swordsman/SMEAR_BRIEF.md` and do exactly the task it describes. Edit only files in `characters/bunny-swordsman/sol/`, and do not change build.py, anim.py or the attack frames. Report as the brief asks.

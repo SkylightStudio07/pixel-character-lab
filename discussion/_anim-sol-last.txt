@@ -1,0 +1,9 @@
+Completed 3 animation review rounds. The idle loops over 8 frames, and the 11-frame slash plays once and returns to the exact standing pose. The idle boots stay planted, the sword and limbs keep their lengths, and every frame uses the standing palette.
+
+Files written:
+
+- [build.py](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/build.py), [anim.py](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/anim.py), and [standing.png](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/standing.png)
+- Idle frames `00–07` and attack frames `00–10` in [out](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out)
+- [Animation strip](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/anim-strip.png), [idle GIF](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/idle.gif), and [attack GIF](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack.gif)
+
+The lead boot stays level while airborne, which makes the recovery step look a little stiff.

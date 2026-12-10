@@ -1,0 +1,153 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+        "tools": {},
+        "resources": {}
+      },
+      "serverInfo": {
+        "name": "pxl",
+        "version": "0.2.3"
+      },
+      "instructions": "pxl edits .aseprite files headlessly. Before drawing, read the pixel-art skill: MCP resource pxl://skill/SKILL (topics: pxl://skill/pxl-recipes, craft, color, characters, animation, tiles, review), or run \"pxl skill [topic]\" in a shell. Loop: eval a small batch -> read the grid it returns -> fix (bare: true once you know the keys). Rows of the grid are valid input for a grid block (same keys). Files stay compatible with Aseprite; if the user edits a file in Aseprite, pxl reloads it on the next call.\nCraft (what makes pixel art look AI-made): 4-16 colours as hue-shifted ramps; one light direction everywhere; shade away from the light (R - shift(R,-2,-2)), never darken every edge (pillow shading); 1 px outlines with even steps and no L-shaped doubles; centre symmetric parts on one column (odd widths on an odd circle); no lone pixels except deliberate highlights; texture in 2-4 px clusters; no anti-aliasing on the outer edge; dither only large areas. Check the silhouette with look mode png."
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "tools": [
+        {
+          "name": "eval",
+          "description": "Run a pxl script on a sprite: atomic (any error changes nothing), saves the file, replies with what changed and the current frame as a grid.\npxl script: one statement per line, // comments. Coordinates are canvas pixels, (0,0) top-left.\nColours are palette KEYS (one char; see the legend of a look) or #rrggbb[aa].\n  sprite W H [indexed|rgba|gray] [pico8]   new file only; empty palette unless pico8 (keys 1..g)\n  color k #8ccf63                      bind key k (adds the colour to the palette)\n  ramp abcd #2a1a2e #ffe8a0            keys a..d = hue-shifted ramp dark->light\n  ramp abcde #c0503a                   ramp around a base colour (middle key)\n  palette sweetie16                    keys 1..9,a.. = a preset: pico8 sweetie16 db16 endesga32 gameboy\n  remap a:b,c:d [everywhere]           recolour this layer+frame (everywhere: all layers, frames)\n  layer NAME [blend=multiply] [opacity=0..255] [hidden|visible]   select/create;\n                                       \"quote names with spaces\"; right after sprite, names Layer 1\n  frame N [from M] [dur=MS]            select frame; N = count creates one (copy of M)\n  NAME = REGION                        name a region (kept for this session)\n  fill REGION KEY    erase REGION      paint / clear on the current layer+frame\n  flip REGION h|v                      mirror a region in place\n  rotate REGION 90|180|270             rotate clockwise in place;  scale REGION 2..8  enlarge from top-left\n  copy REGION DX DY [from=LAYER] [frame=N] [remap=l:b,h:B]   stamp opaque pixels, shifted;\n                                       remap swaps keys (near limb -> far limb)\n  move DX DY                           shift the current layer's cel in the current frame\n  offset DX DY                         shift everything: all layers, frames and named regions\n  canvas W H [ANCHOR]                  resize; ANCHOR (default center) is where the art stays:\n                                       canvas 40 44 bottom adds headroom above a character\n  tag NAME FROM TO [forward|reverse|pingpong]\n  grid X Y [mirror] [clear] [name=NAME]   rows of keys until a line \"end\";\n    ..kk..                             '.' keep, '_' erase; short rows pad with '.';\n    .kggk.                             mirror appends each row reversed; clear wipes the cel first\n  end\n  let hy = 22                          variable (2+ chars), substituted as a word; numbers take\n                                       + - * / %: rect(hx+1,hy,2,2); in statements use ( ): move (dx*2) 0\n  def leg hx hy col ... end            reusable block (a grid inside = a stamp); call: leg 16 22 l\n  for fr in 0..5 ... end               run the block for fr = 0,1..5; let and def last for this script only\nREGION: rect(x,y,w,h[,hollow]) ellipse(x,y,w,h[,hollow]) circle(cx,cy,r[,hollow])\n  line(x0,y0,x1,y1,...[,thin]) poly(x,y,x,y,x,y,...) flood(x,y) color(KEY) layer(NAME) all()\n  text(x,y,\"HP 3!\") (3x5 font, 4 px per char)\n  outline(R[,corners|thin]) thin(R) edge(R) side(R,DIR) rim(R,DIR) shift(R,dx,dy) checker(R[,odd])\n  bayer(R,0..16) and names; combine left to right with & | - (and, or, minus),\n  ~R inverts, ( ) groups. DIR: left right top bottom top_left top_right bottom_left bottom_right.\n  thin: drop L-shaped corner doubles (pixel-perfect 1 px lines).\n  rim(R,top_left) = lit edge; R - shift(R,-2,-2) = shadow crescent away from top-left light.\nExample: sprite 16 16  ramp abc #3a8f5c  color k #1a1020  layer body  ball = circle(8,8,6)\n  fill ball b  fill ball - shift(ball,-2,-2) a  fill rim(ball,top_left) & ball c  fill outline(ball) k\n",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string",
+                "description": "path to a .aseprite file (created if missing; the script must then start with sprite)"
+              },
+              "code": {
+                "type": "string"
+              },
+              "look": {
+                "type": "boolean",
+                "description": "reply with the frame as a text grid (default true)"
+              },
+              "bare": {
+                "type": "boolean",
+                "description": "grid rows only, no rulers or legend: ~30% fewer tokens; use once you know the keys"
+              },
+              "new": {
+                "type": "boolean",
+                "description": "start over: replace the file with what the script draws (it must begin with sprite); an error keeps the old file"
+              },
+              "check": {
+                "type": "boolean",
+                "description": "append checks: lone pixels, colour budget, near-duplicate colours, shimmer between frames, feet off the baseline (default true)"
+              }
+            },
+            "required": [
+              "file",
+              "code"
+            ]
+          }
+        },
+        {
+          "name": "look",
+          "description": "See a sprite. mode grid: text, one key per pixel, with rulers and a legend (cheap, exact). png: an image (scale defaults to fit ~256px). strip: every frame side by side. onion: this frame over the previous (red) and next (green) frames, to check motion.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "grid",
+                  "png",
+                  "strip",
+                  "onion"
+                ]
+              },
+              "crop": {
+                "type": "string",
+                "description": "x,y,w,h: reply with a paste-ready grid X Y ... end block for that rectangle"
+              },
+              "frame": {
+                "type": "integer"
+              },
+              "layer": {
+                "type": "string"
+              },
+              "scale": {
+                "type": "integer"
+              },
+              "bare": {
+                "type": "boolean",
+                "description": "grid mode: rows only, no rulers or legend (~30% fewer tokens; rows paste straight into a grid block)"
+              }
+            },
+            "required": [
+              "file"
+            ]
+          }
+        },
+        {
+          "name": "tx",
+          "description": "Snapshots. undo: revert the last eval. snap: save a named snapshot. restore: go back to one. list: show them.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "undo",
+                  "snap",
+                  "restore",
+                  "list"
+                ]
+              },
+              "tag": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "op"
+            ]
+          }
+        },
+        {
+          "name": "export",
+          "description": "Write game-ready files. .gif: animation. .png: the image, or a horizontal sheet plus an Aseprite-style .json atlas when there are several frames.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "out": {
+                "type": "string"
+              },
+              "scale": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "file",
+              "out"
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

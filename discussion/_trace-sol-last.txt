@@ -1,0 +1,9 @@
+Redrew the 14-frame slash with the rig in **five rounds**. The glove covers the grip, and the sword keeps its length as the arm swings. Both checks ran successfully. Frame 13 is byte-identical to `standing.png`, and all eight idle frames are byte-identical to their originals. [Attack preview](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack.gif) · [Trace comparison](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/trace-check.png)
+
+| Frame | 00 | 01 | 02 | 03 | 04 | 05 | 06 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| IoU | 0.87 | 0.85 | 0.79 | 0.76 | 0.64 | 0.78 | 0.82 |
+| **Frame** | **07** | **08** | **09** | **10** | **11** | **12** | **13** |
+| IoU | 0.77 | 0.77 | 0.80 | 0.77 | 0.76 | 0.80 | 0.87 |
+
+Mean IoU was **0.79**. Frame 04 is the only frame below 0.75. Its underlay contains the broad slash smear, so I inferred the clean blade angle from the guard and adjacent poses. The raised-arm contour on frame 03 and the swept hair tip on frame 06 still differ slightly from the reference.

@@ -1,0 +1,13 @@
+**Attack trace.** Rebuilt all 14 Astra attack frames in three rounds. The eight idle frames are pixel-identical to the originals, frame 13 matches standing exactly, and the attack uses Astra’s existing palette. I reconstructed the obscured sword arm and blade in frame 05 from the adjacent poses. [Attack preview](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack.gif)
+
+Final silhouette IoU for frames `00–13` was `0.89, 0.82, 0.76, 0.78, 0.77, 0.59, 0.58, 0.75, 0.76, 0.81, 0.78, 0.81, 0.78, 0.89` (mean **0.77**). Frames 05 and 06 fell below 0.75 against underlays with large baked-in smears. Some of the hair curls still differ slightly from the reference. [Trace comparison](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/trace-check.png)
+
+**Slash effects.** Implemented and checked all three levels over three preview rounds. The main crescent lands on Astra’s frame 05, where the reference shows the cut. Every level uses solid pixels from Astra’s existing palette and leaves the face clear. [smear.py](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/smear.py)
+
+| Level | Effect frames | New colours |
+|---|---|---|
+| [Light](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack-smear-light.gif) | 05–06 | None |
+| [Normal](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack-smear.gif) | 05–08 | None |
+| [Heavy](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack-smear-heavy.gif) | 04–09 | None |
+
+The final heavy sparks are faint at 1×.

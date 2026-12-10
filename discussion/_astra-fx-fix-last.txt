@@ -1,0 +1,5 @@
+Fixed Astra’s slash across all three FX levels. The trail follows the blade tip from frames 04–08. Frame 05 draws an open crescent, and frame 06 sweeps across the front of the legs as the upper trail fades. Heavy now lands a 12 × 11 px burst at the blade tip on frame 06, with sparks that start at 2 × 2 px.
+
+Reviewed all three levels at 1× and 2× over three rounds using the bundled Python because the project’s virtual environment points to a missing interpreter. Verified tip contact, a clear face, the existing palette, and matching checksums for `build.py`, `anim.py`, and all attack frames. Light’s final trail on frame 08 is still faint at 1×.
+
+[Light strip](/G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack-smear-light-strip.png) · [Normal strip](/G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack-smear-strip.png) · [Heavy strip](/G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack-smear-heavy-strip.png)

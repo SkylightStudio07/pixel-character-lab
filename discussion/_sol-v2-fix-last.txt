@@ -1,0 +1,8 @@
+Fixed the standing sprite in four passes. I wrote the [design sheet](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/DESIGN.md) before editing `build.py`.
+
+- **Must keep** · Broad white blouse against blue lapels, white boots, silver hair and curled locks, the original ears and blue eyes, pale cuffs against dark gloves, and a gold guard against cool steel.
+- **Changed** · Reopened the jacket at the chest, restored white boot uppers with dark soles, shaped the ribbon into a bow with two tails, and separated the sword-side cuff from the glove.
+- **Verified** · **0.980 silhouette IoU, 24 colors, 104 orphans.** All 8 idle and 14 attack poses rendered. I ran the checker with bundled Python because the project venv points to a missing interpreter.
+- **Still visible** · The darker ribbon tail blends into the inner hair at native size.
+
+[Standing sprite](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/standing.png) · [Underlay and orphan comparison](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/check.png)

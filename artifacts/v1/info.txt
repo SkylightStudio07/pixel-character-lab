@@ -1,0 +1,33 @@
+48x48 Indexed, 20 colors (+ transparent), 8 frames
+layers:
+  0 far_arm (Normal) blend=Normal opacity=255
+  1 legs (Normal) blend=Normal opacity=255
+  2 cloak (Normal) blend=Normal opacity=255
+  3 coat (Normal) blend=Normal opacity=255
+  4 belt (Normal) blend=Normal opacity=255
+  5 hood (Normal) blend=Normal opacity=255
+  6 face_details (Normal) blend=Normal opacity=255
+  7 scarf_collar (Normal) blend=Normal opacity=255
+  8 near_arm (Normal) blend=Normal opacity=255
+  9 weapon (Normal) blend=Normal opacity=255
+  10 scarf_tail (Normal) blend=Normal opacity=255
+frames:
+  0 620ms: L0@26,23 6x8 L1@17,32 14x11 L2@14,20 15x11 L3@18,22 12x11 L4@19,31 11x3 L5@17,5 16x16 L6@23,15 5x3 L7@19,20 11x5 L8@16,24 9x9 L9@30,28 9x12 L10@10,23 13x7
+  1 180ms: L0@26,23 6x8 L1@17,32 14x11 L2@14,20 15x11 L3@18,22 12x11 L4@19,31 11x3 L5@17,5 16x16 L6@23,15 5x3 L7@19,20 11x5 L8@16,24 9x9 L9@30,28 9x12 L10@10,23 13x7
+  2 220ms: L0@26,22 6x8 L1@17,32 14x11 L2@14,19 15x11 L3@18,21 12x11 L4@19,30 11x3 L5@17,4 16x16 L6@23,14 5x3 L7@19,19 11x5 L8@16,23 9x9 L9@30,27 9x12 L10@10,22 13x7
+  3 340ms: L0@26,22 6x8 L1@17,32 14x11 L2@14,19 15x11 L3@18,21 12x11 L4@19,30 11x3 L5@17,4 16x16 L6@23,14 5x3 L7@19,19 11x5 L8@16,23 9x9 L9@30,27 9x12 L10@11,22 12x7
+  4 180ms: L0@26,22 6x8 L1@17,32 14x11 L2@14,19 15x11 L3@18,21 12x11 L4@19,30 11x3 L5@17,4 16x16 L6@23,14 5x3 L7@19,19 11x5 L8@16,23 9x9 L9@30,27 9x12 L10@11,22 12x7
+  5 180ms: L0@26,23 6x8 L1@17,32 14x11 L2@14,20 15x11 L3@18,22 12x11 L4@19,31 11x3 L5@17,5 16x16 L6@23,15 5x3 L7@19,20 11x5 L8@16,24 9x9 L9@30,28 9x12 L10@10,23 13x7
+  6 80ms: L0@26,23 6x8 L1@17,32 14x11 L2@14,20 15x11 L3@18,22 12x11 L4@19,31 11x3 L5@17,5 16x16 L6@23,15 5x3 L7@19,20 11x5 L8@16,24 9x9 L9@30,28 9x12 L10@10,23 13x7
+  7 500ms: L0@26,23 6x8 L1@17,32 14x11 L2@14,20 15x11 L3@18,22 12x11 L4@19,31 11x3 L5@17,5 16x16 L6@23,15 5x3 L7@19,20 11x5 L8@16,24 9x9 L9@30,28 9x12 L10@10,23 13x7
+bounds (opaque pixels of each frame):
+  0 x=10..38 y=5..42 (29x38)
+  1 x=10..38 y=5..42 (29x38)
+  2 x=10..38 y=4..42 (29x39)
+  3 x=11..38 y=4..42 (28x39)
+  4 x=11..38 y=4..42 (28x39)
+  5 x=10..38 y=5..42 (29x38)
+  6 x=10..38 y=5..42 (29x38)
+  7 x=10..38 y=5..42 (29x38)
+tag idle 0-7 Forward repeat=0
+keys: k=#202337 d=#244854 m=#327b7b l=#63b6a4 h=#a1dcc0 p=#b77969 s=#e6ad87 c=#ffe1af b=#594452 n=#343449 t=#575a73 u=#87859b r=#a34546 o=#e77948 y=#ffbf70 g=#84604f a=#bc8b63 w=#f1efd5 v=#91a9b2 f=#d4e1dd

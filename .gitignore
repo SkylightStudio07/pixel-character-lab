@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.bak
+.trash/
+
+# third-party material: reference captures, game data, other people's art
+refs/
+vendor/
+characters/knife-girl/pixelcore/engine/
+
+# bulky generated or local-only files
+gen/in/
+gen/out/
+sprites/
+discussion/_*.log
+*.zip
+characters/knife-girl/opus/out/compare.png
+discussion/compare-inari-*.png

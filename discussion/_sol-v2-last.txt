@@ -1,0 +1,7 @@
+Redrew the 128×128 standing sprite in four rounds and inspected the comparison after each. The final sprite has **98.46% silhouette IoU**, **25 colours**, and **106 orphan pixels**, meeting all three targets.
+
+I carried over the underlay’s deeper inner hair shadows, ribbon, jacket folds and lapel, cuffs, belt buckle, trouser shading, boot soles, and shaded steel blade with a gold guard. The original face, eyes, and ears are preserved. All 23 animation poses tested rendered with the existing pose parameters.
+
+At native size, the ribbon still reads more like a clip, and the sword-side cuff is hard to distinguish from the glove.
+
+[Standing sprite](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/standing.png) · [Side-by-side check](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/check.png) · [Build script](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/build.py)

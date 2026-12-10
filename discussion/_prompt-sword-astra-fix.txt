@@ -1,0 +1,6 @@
+Work in G:/111/pixel-character-lab. You drew `characters/bunny-swordsman/astra/build.py` earlier from `characters/bunny-swordsman/BRIEF.md` (same rules still apply). The user reviewed it and asked for two changes only; keep everything else as it is:
+
+1. Separate the FRONT hair (fringe, side locks around the face, hair on top of the head) from the BACK hair (the long locks behind the body) with a clear black outline. Right now they merge into one light mass at 1x. Make the front hair its own part drawn with a black ink ring so a 1 px black line runs wherever the front hair lies over the back hair. Keep the softer (non-black) seam only between the hair and the face skin.
+2. The top of the head is slightly too tall. Lower the top of the hair by about 2 px (the skull should look rounder and lower). The bunny ears move down with it and stay attached to the head.
+
+Check with: .venv/Scripts/python.exe -X utf8 characters/bunny-swordsman/preview.py astra  (any Python 3 with Pillow if that does not run) and LOOK at astra/out/preview.png after each change. 2 to 4 rounds. Edit only files in your folder. Report what you changed and what still looks wrong.

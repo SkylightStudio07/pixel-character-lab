@@ -1,0 +1,1 @@
+﻿Read characters/bunny-swordsman/SMEAR_LEVELS_BRIEF.md and do it with <FOLDER> = sol. Your existing smear.py in characters/bunny-swordsman/sol/ is the normal level; extend it.

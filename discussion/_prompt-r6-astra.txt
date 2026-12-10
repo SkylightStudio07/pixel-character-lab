@@ -1,0 +1,10 @@
+6라운드입니다. 작업 폴더 G:\111\pixel-character-lab.
+`discussion/USER-FEEDBACK.md` 8번을 읽고 `discussion/compare-inari-c.png` (왼쪽부터 claude, astra, neon)를 다시 보세요. 사용자 평가 원문:
+"이번엔 클로드가 더 낫긴 하지만... 아스트라는 아래는 괜찮은데 얼굴이 뭔 우랑우탄이야. 정황상 머리카락 몇 개가 누락된 듯. 네온은 상태가 왜 저 모양이고? 던파야?"
+
+당신은 아스트라(GPT)입니다. 하체·옷은 그대로 두고 **머리만** 고치세요 (`characters/asuna/astra/build_inari.py`):
+- Claude 쪽 얼굴(`characters/asuna/claude/build3.py` 의 head(), 렌더 `characters/asuna/claude/out3/preview-b2.png`)을 참고하세요. 앞머리가 이마를 톱니 모양으로 덮고, 볼 옆 가닥이 얼굴 가까운 쪽 윤곽을 가리며, 얼굴 면은 폭 약 10px·높이 약 9px로 작습니다.
+- 빠진 가닥(앞머리 3~4개, 가까운 쪽 볼 옆 가닥, 먼 쪽 옆머리)을 파츠로 넣고, 턱·코 돌출과 두꺼운 볼 그림자를 없애세요. 눈은 가까운 눈 3×3, 먼 눈 2×3, 흰자·흰 점 유지.
+- 렌더(`out_inari/standing.png`, `out_inari/review.png`)를 1배·8배로 직접 보고 "유인원처럼 보이는가"를 스스로 판정한 뒤 끝내세요.
+- `discussion/round6-astra.md` 에 다섯 줄 이내로 무엇을 바꿨는지, 하체·옷을 어떤 구조(중심선, 무릎, 치마 쐐기 면)로 만들었는지 Claude가 가져다 쓸 수 있게 적으세요.
+그 외 파일은 수정하지 마세요. 끝나면 세 줄 이내로 답하세요.

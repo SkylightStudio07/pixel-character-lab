@@ -1,0 +1,338 @@
+// Original character: Moss Courier / 이끼길 전령. No image generator.
+// 48x48 indexed; top-left light; baseline y=42; pivot (24,43).
+sprite 48 48 indexed
+color k #202337
+color d #244854
+color m #327b7b
+color l #63b6a4
+color h #a1dcc0
+color p #b77969
+color s #e6ad87
+color c #ffe1af
+color b #594452
+color n #343449
+color t #575a73
+color u #87859b
+color r #a34546
+color o #e77948
+color y #ffbf70
+color g #84604f
+color a #bc8b63
+color w #f1efd5
+color v #91a9b2
+color f #d4e1dd
+layer far_arm
+grid 26 23
+.kkk..
+kdddk.
+kdmmdk
+.kmmmk
+.kdmmk
+..kssk
+..kppk
+...kk.
+end
+
+layer legs
+grid 17 32
+.kkkkkkkkk....
+ktttknntttk...
+ktttknntttk...
+ktuuk.nnttk...
+ktttk..kntk...
+ktttk..knttk..
+kgggk..kgggk..
+kgaak..kgaak..
+kgggkk.kggggk.
+kggggak.kggaak
+.kkkkkk..kkkkk
+end
+
+layer cloak
+grid 14 20
+.....kkkkkk......
+....kddmmdk......
+...kddmmmdkk.....
+..kddmmmmmdk.....
+.kddmmmmmmmdk....
+.kddmmmdmmmdk....
+kddmmmdddmmmdk...
+kddmmdd.ddmmdk...
+kddmmd...ddmmdk..
+.kdddk....kdddk..
+..kkk......kkk...
+end
+
+layer coat
+grid 18 22
+...kkkkkk...
+..klllmmmk..
+.kllllmmmdk.
+klllllmmmmdk
+kllmlmmmdddk
+klmmlmmmdddk
+kllmmmmmdddk
+.kllmmmdddk.
+.kllmmmdddk.
+.kmmmmddddk.
+.kkkkkkkkkk.
+end
+
+layer belt
+grid 19 31
+kgggggggggk
+kggggaagggk
+.kkkkkkkkk.
+end
+
+layer hood
+grid 17 5
+......kkkkk......
+....kkllllmkk....
+...kllllllmmmk...
+..kllhhlllmmmmdk.
+.kllhllllmmmmmdk.
+.kllllmmmmmmmddk.
+kllllmmmmmmmdddk.
+klllmmkkkkkkdddk.
+kllmmkbbssccskdk.
+kllmkbssscccsskk.
+klmmkbsssscssssk.
+kmmmkbssssssssk..
+.kmmkbppsssssck..
+.kmmmkppssssk....
+..kdddkpppsk.....
+...kkkkkkkk......
+end
+
+layer face_details
+grid 23 14
+ppp.pp
+wwk.wk
+swk.sk
+ssspss
+..p...
+end
+
+layer scarf_collar
+grid 19 20
+.kkkkkkkkk...
+kyyooooorrk..
+kyoooorrork..
+.koorrrork...
+..kkkkkkk....
+end
+
+layer near_arm
+grid 16 24
+..kkkk...
+.kllmmk..
+kllllmdk.
+klllmmmk.
+.klmmmdk.
+..kmmmmdk
+...kssspk
+...kssppk
+....kkkk.
+end
+
+layer weapon
+grid 29 28
+..kk.......
+.kaak......
+..kgk......
+.kvfvk.....
+..kfvk.....
+...kfvk....
+...kvfvk...
+....kvfvk..
+.....kvfvk.
+......kvfk.
+.......kvk.
+........k..
+end
+
+layer grip_hand
+grid 29 28
+psk.
+spk.
+.pk.
+end
+
+layer scarf_tail
+grid 10 23
+........kkkkk
+....kkkkoyork
+..kkyyooorrk.
+.kyyoooorrk..
+kyyooorrkk...
+.koorrkk.....
+..kkkk.......
+end
+
+frame 0 dur=620
+frame 1 from 0 dur=180
+layer scarf_tail
+erase all()
+grid 10 23
+........kkkkk
+.....kkkoyork
+...kkyooorrk.
+..kyyooorrk..
+.kyyooorrk...
+kyoorrkkk....
+.kkkkk.......
+end
+
+frame 2 from 0 dur=220
+layer far_arm
+move 0 -1
+layer cloak
+move 0 -1
+layer coat
+move 0 -1
+layer belt
+move 0 -1
+layer hood
+move 0 -1
+layer face_details
+move 0 -1
+layer scarf_collar
+move 0 -1
+layer near_arm
+move 0 -1
+layer weapon
+move 0 -1
+layer grip_hand
+move 0 -1
+layer scarf_tail
+erase all()
+grid 10 23
+........kkkkk
+.....kkkoyork
+...kkyooorrk.
+..kyyooorrk..
+.kyyooorrk...
+kyoorrkkk....
+.kkkkk.......
+end
+
+move 0 -1
+frame 3 from 0 dur=340
+layer far_arm
+move 0 -1
+layer cloak
+move 0 -1
+layer coat
+move 0 -1
+layer belt
+move 0 -1
+layer hood
+move 0 -1
+layer face_details
+move 0 -1
+layer scarf_collar
+move 0 -1
+layer near_arm
+move 0 -1
+layer weapon
+move 0 -1
+layer grip_hand
+move 0 -1
+layer scarf_tail
+erase all()
+grid 10 23
+........kkkkk
+.....kkkoyork
+....kyooorrk.
+...kyooorrk..
+..kyyooorrk..
+.kyyoorrkk...
+..kkkkkk.....
+end
+
+move 0 -1
+frame 4 from 0 dur=180
+layer far_arm
+move 0 -1
+layer cloak
+move 0 -1
+layer coat
+move 0 -1
+layer belt
+move 0 -1
+layer hood
+move 0 -1
+layer face_details
+move 0 -1
+layer scarf_collar
+move 0 -1
+layer near_arm
+move 0 -1
+layer weapon
+move 0 -1
+layer grip_hand
+move 0 -1
+layer scarf_tail
+erase all()
+grid 10 23
+........kkkkk
+.....kkkoyork
+....kyooorrk.
+...kyooorrk..
+..kyyooorrk..
+.kyyoorrkk...
+..kkkkkk.....
+end
+
+move 0 -1
+frame 5 from 0 dur=180
+layer scarf_tail
+erase all()
+grid 10 23
+........kkkkk
+.....kkkoyork
+...kkyooorrk.
+..kyyooorrk..
+.kyyooorrk...
+kyoorrkkk....
+.kkkkk.......
+end
+
+frame 6 from 0 dur=80
+layer scarf_tail
+erase all()
+grid 10 23
+........kkkkk
+....kkkkoyork
+..kkyyooorrk.
+.kyyoooorrk..
+kyyooorrkk...
+.koorrkk.....
+..kkkk.......
+end
+
+layer face_details
+erase all()
+grid 23 14
+ppp.pp
+ppk.pk
+sss.ss
+ssspss
+..p...
+end
+
+frame 7 from 0 dur=500
+layer scarf_tail
+erase all()
+grid 10 23
+........kkkkk
+....kkkkoyork
+..kkyyooorrk.
+.kyyoooorrk..
+kyyooorrkk...
+.koorrkk.....
+..kkkk.......
+end
+
+tag idle 0 7 forward

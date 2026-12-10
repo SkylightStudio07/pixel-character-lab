@@ -1,0 +1,9 @@
+Extended [sol/smear.py](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/smear.py) and completed four visual review rounds at 1× and 2×. Running it without an argument still generates Normal.
+
+| Level | Frames | New colours | Previews |
+|---|---|---:|---|
+| Light | `04` thin crescent, `05` broken trail and one spark | 0 | [Strip](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear-light-strip.png) · [GIF](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear-light.gif) |
+| Normal | `04` crescent with a rounded outer tip, `05–07` original fade | 0 | [Strip](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear-strip.png) · [GIF](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear.gif) |
+| Heavy | `03` blade-tip glint, `04` impact, `05–08` fading trail and staggered sparks | 0 | [Strip](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear-heavy-strip.png) · [GIF](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear-heavy.gif) |
+
+Verified that all overlays are 160×128 RGBA with solid pixels and that every frame clears the face. The Heavy dust is the faintest detail at 1× against the preview background.

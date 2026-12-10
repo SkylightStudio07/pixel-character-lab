@@ -1,0 +1,5 @@
+[Standing sprite](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/standing.png) · [Side-by-side preview](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/preview.png) · [Build script](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/build.py)
+
+Completed **4 render-and-fix rounds**. The transparent 128×128 sprite uses 16 colors, stands 84 pixels tall on the original ground line, and has a black outline along the entire silhouette.
+
+At 1×, the blade, guard, and blue grip read clearly. The weakest detail is the raised free hand. Its fingers merge into a mitten shape.

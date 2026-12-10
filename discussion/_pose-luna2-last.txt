@@ -1,0 +1,6 @@
+**File:** [luna2.py](G:/111/pixel-character-lab/characters/asuna-bunny/poses/luna2.py)  
+**Render rounds:** 3
+
+**Final checklist:** 1 yes · 2 yes · 3 yes · 4 yes · 5 yes · 6 yes
+
+The support glove and forearm still look a little crowded against the rifle, though both hands appear to make contact. The project `.venv` launcher could not find its base Python, so I rendered with the available Python 3 runtime.

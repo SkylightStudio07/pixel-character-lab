@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pixelCharacterLab": {
+      "command": "G:\\111\\pixel-character-lab\\vendor\\pxl\\pxl.exe",
+      "args": [
+        "mcp",
+        "G:\\111\\pixel-character-lab"
+      ]
+    }
+  }
+}

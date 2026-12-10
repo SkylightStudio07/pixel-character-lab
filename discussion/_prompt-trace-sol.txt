@@ -1,0 +1,1 @@
+Work in G:/111/pixel-character-lab. Read `characters/bunny-swordsman/TRACE_BRIEF.md` and do exactly the task it describes, in your folder `characters/bunny-swordsman/sol/` (you wrote build.py and anim.py there earlier). Edit only files in that folder. Report as the brief asks.

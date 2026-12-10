@@ -1,0 +1,7 @@
+Added a 1 px black outline between the front and back hair, preserving the soft edge around the face. Lowered and rounded the crown by 2 px and moved both ears down with it. Both ears remain attached. 
+
+Rendered and visually checked three rounds at 6× and 1× using Python with Pillow because the project virtual environment points to a missing interpreter.
+
+At 1×, the seam still looks slightly heavier on the left where it meets the outer silhouette.
+
+[build.py](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/build.py) · [preview.png](/G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/preview.png)

@@ -1,0 +1,5 @@
+Created [characters/asuna-bunny/poses/sol62.py](G:/111/pixel-character-lab/characters/asuna-bunny/poses/sol62.py). I used **4 render rounds** and inspected the PNG after each one.
+
+In the final image, a strand of hair still interrupts the rifle silhouette and partly obscures where the support glove meets the handguard.
+
+I ran the supplied renderer with bundled Python 3.12 because the project virtual environment points to a missing interpreter.

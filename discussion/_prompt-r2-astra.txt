@@ -1,0 +1,20 @@
+2라운드입니다. 당신은 아스트라(GPT) 입니다. 작업 폴더 G:\111\pixel-character-lab.
+
+먼저 읽고 볼 것:
+- `discussion/USER-FEEDBACK.md` (사용자 평가 원문. 최종 판정자는 사용자입니다)
+- `discussion/round1-astra.md`, `discussion/round1-neon.md`, `discussion/round1-claude.md`
+- `discussion/compare-r1c.png` (왼쪽부터 claude 두 번째 시도, astra, neon 3회차, reference. 위는 7배, 아래는 2배와 1배)
+- `refs/ba-dot/cell-5-4-zoom.png` (레퍼런스 아스나 14배, 4px 눈금), `refs/ba-dot/picks-zoom.png`
+- 다른 참가자의 코드: `characters/asuna/claude/build2.py` + `dot.py`, `characters/asuna/astra/build.py`, `characters/asuna/neon/build.py` (읽기만)
+
+할 일:
+1. 사용자 요구 네 가지(흰자 확실, 위쪽 진한 속눈썹 띠, 파츠 분리, 머리카락을 가닥 파츠의 집합으로)를 기준으로 **세 결과를 각각 직접 보고** 어디가 미달인지 짚으세요. 자기 것도 포함합니다.
+2. 자기 스프라이트를 이 요구에 맞게 고치세요. 작업 위치는 `characters/asuna/astra/` 뿐이고 결과는 `out/standing.png`, `out/review.png` 입니다.
+   특히 "가닥을 파츠로 분리해 확실히 나뉘어 보이게 하되 납작해지지 않게" 하는 당신의 해법을 그림으로 보여 주세요. Claude는 "링이 같은 재질 위에 떨어지면 약한 색" 방식을 썼습니다. 그보다 나은 방법이 있으면 그걸 쓰세요.
+3. `discussion/round2-astra.md` 를 쓰세요:
+   - 세 결과 각각의 미달점 (사용자 요구 네 가지 기준).
+   - 가닥 분리 해법에 대한 당신의 결론과, 다른 두 참가자 방식에 대한 반박 또는 채택.
+   - **공통 제작 방식 합의안**: 세 참가자가 앞으로 같이 쓸 표현 방식(파츠 정의 형식, 외곽선 규칙, 명암 규칙, 눈·얼굴 규칙, 검수 절차)을 구체적으로. 애니메이션에서 가닥을 흔들 때도 그대로 쓸 수 있어야 합니다.
+   - 합의안에서 아직 동의하지 못하는 쟁점이 있으면 그대로 남기세요.
+
+브리프(`discussion/BRIEF.md`)의 규칙은 그대로입니다. 자기 폴더와 `discussion/round2-astra.md` 외에는 수정하지 마세요. 끝나면 세 줄 이내로 답하세요.

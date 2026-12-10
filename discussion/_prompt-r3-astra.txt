@@ -1,0 +1,12 @@
+3라운드입니다. 당신은 아스트라(GPT)입니다. 작업 폴더 G:\111\pixel-character-lab.
+
+`discussion/USER-FEEDBACK.md` 를 다시 읽으세요. 4번과 5번이 추가됐습니다. 5번은 당신의 2라운드 결과를 사용자가 직접 보고 한 말입니다:
+"아스트라는... 눈하고 얼굴하고 구별이 잘 안 가. 살짝 흐리멍텅하고, 얼굴형도 지나치게 CHUBBY해."
+
+볼 것: `discussion/compare-r2b.png` (왼쪽부터 claude, astra, neon, reference), `discussion/round2-neon.md`, `refs/ba-dot/cell-5-4-zoom.png`, `refs/inari/` (README의 INARI 절).
+
+할 일:
+1. `characters/asuna/astra/build.py` 를 고쳐 4·5번 요구를 충족하세요: 눈이 피부와 분명히 갈리게(거의 검은 속눈썹 띠, 연속된 흰자, 진한 홍채, 동공 안 흰 점 1px), 두 눈동자가 같은 쪽을 보게, 전체 톤 대비를 선명하게, 볼살을 줄여 얼굴형을 덜 통통하게, 좌우 팔 길이를 같게. 렌더해서 1배·8배로 직접 확인하세요.
+2. `discussion/round3-astra.md` 에 짧게 쓰세요: 무엇을 바꿨고 무엇이 남았는지, 네온의 합의안 수정 제안(shape 일급 타입 ribbon/closed_bezier/capsule/glyph, 기본 명암은 (t,u)+contacts 자동 + 예외만 수동, 눈·팔 규격 3개 추가)에 대한 동의/반대.
+
+자기 폴더와 `discussion/round3-astra.md` 외에는 수정하지 마세요. 끝나면 세 줄 이내로 답하세요.

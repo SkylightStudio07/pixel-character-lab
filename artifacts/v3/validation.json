@@ -1,0 +1,27 @@
+{
+  "canvas": [
+    48,
+    48
+  ],
+  "sourceFrames": 8,
+  "paletteBudget": 20,
+  "actualOpaqueColors": 20,
+  "binaryAlpha": true,
+  "footRegionUnchanged": true,
+  "exactClosedLoop": true,
+  "unchangedLayerChecks": 87,
+  "onlyExceptions": [
+    "scarf_tail shapes",
+    "face_details blink"
+  ],
+  "gifFrames": 8,
+  "gifTotalDurationMs": 2300,
+  "spriteTotalDurationMs": 2300,
+  "sourceSha256": "093bc50cac25d9232f890a181465aee5fb2038698b5efa10bb8f35377dcb99e3",
+  "generatedBy": "LLM-authored pxl script; deterministic CPU rasterization",
+  "imageModelUsed": false,
+  "browserUIVerified": false,
+  "browserNote": "In-app browser disallows file URLs; no local server or workaround was started.",
+  "artisticQualityAutomaticallyCertified": false,
+  "mcpReadExistingSpriteVerified": true
+}

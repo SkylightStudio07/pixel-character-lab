@@ -1,0 +1,9 @@
+Completed **3 animation review rounds**. The revised back locks have a lighter plane and inward curls. The sprite now has an **8-frame idle loop** with planted feet and one blink, and an **11-frame one-shot slash** that steps forward and returns to ready.
+
+- Source files: [build.py](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/build.py) and [anim.py](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/anim.py)
+- Sprite files: [standing.png](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/standing.png), [idle PNGs](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/idle), and [attack PNGs](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack)
+- Previews: [animation strip](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/anim-strip.png), [idle GIF](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/idle.gif), and [one-shot attack GIF](G:/111/pixel-character-lab/characters/bunny-swordsman/astra/out/attack.gif)
+
+Verified that limb and sword lengths stay fixed, the eye glyph changes only for the blink, and all frames use the standing palette. I ran the checks with bundled Python and Pillow because the project virtual environment points to a missing interpreter.
+
+The head and ears still move as a unit, so the head looks slightly stiff at the moment of impact.

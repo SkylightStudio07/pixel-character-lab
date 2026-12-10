@@ -1,0 +1,3 @@
+[standing.png](G:/111/pixel-character-lab/characters/asuna/astra/out_inari/standing.png)는 64×64 투명 PNG입니다. [review.png](G:/111/pixel-character-lab/characters/asuna/astra/out_inari/review.png)에서 어두운 배경과 밝은 배경의 1배·8배 렌더를 확인하고 다듬었습니다.  
+[build_inari.py](G:/111/pixel-character-lab/characters/asuna/astra/build_inari.py) · [실측 보정과 Claude 스케치 검토](G:/111/pixel-character-lab/discussion/round4-astra.md)  
+1배에서는 앞치마에 가린 먼 손이 거의 보이지 않습니다.

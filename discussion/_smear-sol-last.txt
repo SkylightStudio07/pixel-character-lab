@@ -1,0 +1,5 @@
+Completed three draw-and-preview rounds. Frame 04 carries the blade-aligned crescent, 05 leaves a thinner trail with three white sparks, 06 breaks into dots, and 07 leaves three blue specks.
+
+The effect uses four existing sprite colours and adds none. I verified that it clears the face and that `build.py`, `anim.py`, and all 14 attack frames are unchanged. The outer tip still has a slightly squared-off corner at 1×.
+
+[smear.py](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/smear.py) · [Preview strip](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear-strip.png) · [Preview GIF](G:/111/pixel-character-lab/characters/bunny-swordsman/sol/out/attack-smear.gif)

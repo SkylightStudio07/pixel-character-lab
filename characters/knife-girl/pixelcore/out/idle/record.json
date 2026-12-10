@@ -1,0 +1,38 @@
+{
+  "url": "index.html?paused=1&nohud=1&mute=1",
+  "mode": "time",
+  "fps": 10,
+  "frames": 16,
+  "seconds": 1.6,
+  "from": 0,
+  "internal": [
+    128,
+    128
+  ],
+  "view": "final",
+  "captureMs": 12502,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "outputs": {
+    "frames": "G:\\111\\pixel-character-lab\\characters\\knife-girl\\pixelcore\\out\\idle",
+    "sheet": "G:\\111\\pixel-character-lab\\characters\\knife-girl\\pixelcore\\out\\idle\\sheet.png"
+  },
+  "hud": false,
+  "sha1": [
+    "a4b3b58525a03ba95adfe8adbdf90d18c80ca7a1",
+    "f2ad5bc4a72da7d87e2467c1ef49f8c0527a0322",
+    "cef64f09c47fd898ba77fc781ab0a3e7c35b05f3",
+    "7fa1f1b819c67e51324ac32790eabd4efbb04364",
+    "ee36a51a7f447c419fd2ac95cf24fe60bd330082",
+    "199a65d8b2f23c78a3b3d7bcc5981295a10d85cd",
+    "cef64f09c47fd898ba77fc781ab0a3e7c35b05f3",
+    "262e19773f163d1988fc077cf68de86f5b84a927",
+    "a4b3b58525a03ba95adfe8adbdf90d18c80ca7a1",
+    "84388b7c8b33ac18816ab3c68ed87beb3cfd163f",
+    "0857a00d329af0e20f7770f1190d5d900310d4c1",
+    "b00498f39d8271f4b01bc62fb54419d8366ebadb",
+    "96644ab0fa94826a9eee5822c360b304af2e5109",
+    "357c58cde931d2cc541dfd699f5a12a4a1ce33ec",
+    "0857a00d329af0e20f7770f1190d5d900310d4c1",
+    "d38e567781855f84e8f4c9ba38446fc4cc0337ce"
+  ]
+}

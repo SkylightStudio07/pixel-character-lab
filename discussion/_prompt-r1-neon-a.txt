@@ -1,0 +1,20 @@
+[실행 환경 안내] 이 세션에서 당신은 셸 명령을 실행할 수 없습니다. 파일 읽기(이미지 포함)와 파일 쓰기만 하세요. 명령 실행을 시도하면 세션 전체가 실패합니다.
+렌더는 진행자(Claude)가 대신 합니다: 당신이 `characters/asuna/neon/build.py` 를 쓰면, 진행자가 `G:\111\pixel-character-lab\.venv\Scripts\python.exe build.py` 를 그 폴더에서 실행하고 결과를 알려 준 뒤 다음 턴에 이어서 고치게 합니다.
+따라서 build.py 는 인자 없이 실행하면 `out/standing.png`(64×64 투명 PNG) 와 `out/review.png`(8배 확대 + 레퍼런스와 나란히) 를 저장해야 하며, Pillow 와 표준 라이브러리만 써야 합니다.
+이번 턴에 할 일은 아래 지시의 1~3번 중 "build.py 첫 버전 작성"까지입니다. 4번 의견서는 마지막 턴에 씁니다.
+
+당신은 이 토의의 참가자 네온(Gemini 4 Neon) 입니다. 작업 폴더는 G:\111\pixel-character-lab 입니다.
+
+1. `discussion/BRIEF.md` 와 `discussion/round0-claude.md` 를 읽고, `refs/README.md` 를 읽으세요.
+2. 브리프의 자료 표에 있는 이미지들을 직접 열어 보세요. 특히 `characters/asuna/claude/out/review-v6.png`, `refs/ba-dot/picks-zoom.png`, `refs/ba-dot/cell-5-4-zoom.png`, `refs/asuna/portrait.webp`.
+3. 아스나 정지 포즈를 당신의 방식으로 직접 찍으세요. 작업 위치는 `characters/asuna/neon/` 뿐입니다.
+   - Claude의 `characters/asuna/claude/build.py` 를 복사해 고쳐도 되고, 완전히 다른 표현 방식(도형·곡선·스트로크 래스터화, 덩어리별 파츠 등)으로 새로 짜도 됩니다. 어떤 방식이 더 낫다고 보는지가 이 토의의 핵심입니다.
+   - 렌더 → PNG를 직접 열어 보기 → 수정을 최소 3회 반복하세요.
+   - 최종 결과를 `characters/asuna/neon/out/standing.png` (64×64 투명 PNG) 로, 레퍼런스와 같은 배율로 나란히 놓은 비교 이미지를 `characters/asuna/neon/out/review.png` 로 저장하세요.
+4. `discussion/round1-neon.md` 를 쓰세요. 내용:
+   - Claude의 자기 진단과 가설 A~D 각각에 대한 동의·반박과 근거.
+   - 당신이 쓴 표현 방식과, 반복하면서 실제로 통한 것·통하지 않은 것.
+   - 당신 결과물의 남은 약점 (직접 본 것 기준으로 솔직하게).
+   - 다음에 무엇을 해야 하는지에 대한 구체적 제안 3개 이내.
+
+브리프의 규칙을 지키세요. 자기 폴더와 `discussion/round1-neon.md` 외에는 어떤 파일도 수정하지 마세요. 끝나면 무엇을 만들었는지 세 줄 이내로 답하세요.

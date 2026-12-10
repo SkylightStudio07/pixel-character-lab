@@ -1,0 +1,5 @@
+Fixed the back-of-head flap in `sol-v2`. Hiding the attack-only crown layer confirmed it drew the pointed flap. Tinting the rear locks showed that the left lock’s root also lifted above the ribbon. I removed the extra crown layer and made both lock roots follow the head’s position and tilt, blending into the existing swing farther down the tails.
+
+I reviewed all 14 attack frames and all 8 idle frames at 4×. I found no remaining flap or gap at the crown. The poses, face, ribbon, and palette were preserved. All eight idle frames match the originals pixel for pixel, and attack frame 13 matches the standing sprite.
+
+The regenerated light, normal, and heavy effects still line up with the blade. [Attack preview](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/attack.gif) · [Light](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/attack-smear-light.gif) · [Normal](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/attack-smear.gif) · [Heavy](G:/111/pixel-character-lab/characters/bunny-swordsman/sol-v2/out/attack-smear-heavy.gif)

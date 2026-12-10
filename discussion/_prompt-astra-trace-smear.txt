@@ -1,0 +1,6 @@
+﻿Two jobs in a row, both in characters/bunny-swordsman/astra/ (this sprite was designed by another model; you wrote its anim.py earlier).
+
+1. Read characters/bunny-swordsman/TRACE_BRIEF.md and do it for the astra folder: everywhere it says characters/bunny-swordsman/sol/, use characters/bunny-swordsman/astra/ instead, and run the checks with `astra` instead of `sol`. The underlays and astra/underlay/SELECT.txt are ready (14 frames). Underlay 13 (attack frame 05) is covered by the video's big smear; trace the body and arms under it, and put the sword where the swing would be. Keep this design's own look (outlines, face, palette) exactly.
+2. Then read characters/bunny-swordsman/SMEAR_BRIEF.md (for the normal level, with astra in place of sol) and characters/bunny-swordsman/SMEAR_LEVELS_BRIEF.md with <FOLDER> = astra, and write astra/smear.py with all three levels.
+
+Report both parts.

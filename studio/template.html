@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>Pixel Studio · __NAME__</title>
+<style>
+  body { margin: 0; font: 13px/1.4 system-ui, sans-serif; background: #1e1f24; color: #ddd; display: flex; height: 100vh; overflow: hidden; }
+  #side { width: 290px; padding: 10px; overflow-y: auto; background: #26282f; box-sizing: border-box; }
+  #main { flex: 1; overflow: auto; padding: 14px; }
+  h3 { margin: 12px 0 6px; font-size: 12px; color: #9aa; font-weight: 600; }
+  button, select { background: #3a3d47; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 3px 8px; cursor: pointer; font: inherit; }
+  button.on { background: #4a7bd0; border-color: #7aa6f0; }
+  .row { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+  #layers div { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 3px; cursor: pointer; }
+  #layers div.sel { background: #3d5a94; }
+  #layers span.n { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #layers span.o { color: #8a8; font-size: 11px; }
+  .sw { width: 20px; height: 20px; border: 2px solid #26282f; box-sizing: border-box; cursor: pointer; }
+  .sw.sel { border-color: #fff; }
+  canvas { image-rendering: pixelated; }
+  #view { cursor: crosshair; background: #000; }
+  #small { border: 1px solid #555; margin-left: 12px; vertical-align: top; }
+  #info { color: #9aa; margin-top: 6px; }
+  kbd { background: #3a3d47; border-radius: 3px; padding: 0 4px; }
+</style></head><body>
+<div id="side">
+  <b>Pixel Studio</b> · __NAME__
+  <h3>도구</h3>
+  <div class="row" id="tools">
+    <button data-t="pen">연필 <kbd>B</kbd></button><button data-t="erase">지우개 <kbd>E</kbd></button><button data-t="pick">스포이드 <kbd>I</kbd></button><button data-t="move">이동 <kbd>V</kbd></button>
+  </div>
+  <div class="row"><button id="undo">되돌리기 <kbd>Ctrl+Z</kbd></button><button id="redo">다시</button></div>
+  <h3>색</h3>
+  <div class="row" id="pal"></div>
+  <div class="row"><input type="color" id="custom"> <span id="curcol"></span></div>
+  <h3>레이어 (위가 앞) — 선택 후 방향키로 1px 이동</h3>
+  <div id="layers"></div>
+  <div class="row" style="margin-top:6px"><button id="up">▲ 앞으로</button><button id="down">▼ 뒤로</button><button id="add">+ 새 레이어</button><button id="del">삭제</button></div>
+  <div class="row"><label><input type="checkbox" id="ink"> 외곽선(1px 링)</label><label><input type="checkbox" id="solo"> 선택 레이어만 보기</label></div>
+  <h3>보기</h3>
+  <div class="row">확대 <select id="zoom"><option>4</option><option selected>6</option><option>8</option><option>12</option></select><label><input type="checkbox" id="grid"> 격자</label></div>
+  <h3>저장</h3>
+  <div class="row"><button id="png1">PNG 1배</button><button id="png8">PNG 8배</button><button id="json">JSON 저장</button><button id="load">JSON 열기</button><button id="reset">처음 상태로</button></div>
+  <input type="file" id="file" accept=".json" style="display:none">
+  <div id="info"></div>
+</div>
+<div id="main"><canvas id="view"></canvas><canvas id="small"></canvas></div>
+<script>
+__CORE__
+const ORIGINAL = __DATA__;
+const KEY = 'pixel-studio:__NAME__';
+let doc = JSON.parse(localStorage.getItem(KEY) || 'null') || JSON.parse(JSON.stringify(ORIGINAL));
+let sel = doc.layers.length - 1, tool = 'pen', colour = '#000000', zoom = 6, undoStack = [], redoStack = [], drag = null;
+const $ = id => document.getElementById(id), view = $('view'), small = $('small'), N = doc.size;
+const buf = document.createElement('canvas'); buf.width = buf.height = N;
+
+function snapshot() { undoStack.push(JSON.stringify(doc.layers)); if (undoStack.length > 80) undoStack.shift(); redoStack = []; }
+function save() { localStorage.setItem(KEY, JSON.stringify(doc)); }
+function hexToRgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+
+function render() {
+  const solo = $('solo').checked, px = composite(doc, solo ? L => L === doc.layers[sel] : null);
+  const ctx = buf.getContext('2d'), img = ctx.createImageData(N, N), bg = hexToRgb(doc.bg);
+  for (let i = 0; i < N * N; i++) { const c = px.has(i) ? hexToRgb(px.get(i)) : bg; img.data.set([c[0], c[1], c[2], 255], i * 4); }
+  ctx.putImageData(img, 0, 0);
+  view.width = view.height = N * zoom; const v = view.getContext('2d'); v.imageSmoothingEnabled = false; v.drawImage(buf, 0, 0, N * zoom, N * zoom);
+  if ($('grid').checked && zoom >= 6) { v.strokeStyle = 'rgba(0,0,0,.12)'; v.beginPath(); for (let i = 0; i <= N; i++) { v.moveTo(i * zoom + .5, 0); v.lineTo(i * zoom + .5, N * zoom); v.moveTo(0, i * zoom + .5); v.lineTo(N * zoom, i * zoom + .5); } v.stroke(); }
+  small.width = small.height = N; small.getContext('2d').drawImage(buf, 0, 0);
+  window._px = px;
+}
+function listLayers() {
+  const box = $('layers'); box.innerHTML = '';
+  for (let i = doc.layers.length - 1; i >= 0; i--) {
+    const L = doc.layers[i], d = document.createElement('div'); if (i === sel) d.className = 'sel';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !L.hidden;
+    cb.onclick = e => { e.stopPropagation(); snapshot(); L.hidden = !cb.checked; refresh(); };
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = L.name; n.ondblclick = () => { const t = prompt('레이어 이름', L.name); if (t) { L.name = t; refresh(); } };
+    const o = document.createElement('span'); o.className = 'o'; o.textContent = (L.dx || L.dy) ? `${L.dx || 0},${L.dy || 0}` : '';
+    d.append(cb, n, o); d.onclick = () => { sel = i; refresh(false); }; box.append(d);
+  }
+  $('ink').checked = !!doc.layers[sel].ink;
+}
+function refresh(persist = true) { listLayers(); render(); if (persist) save(); }
+function setTool(t) { tool = t; document.querySelectorAll('#tools button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
+function setColour(c) { colour = c; $('custom').value = c; $('curcol').textContent = c; document.querySelectorAll('.sw').forEach(s => s.classList.toggle('sel', s.dataset.c === c)); }
+function palette() {
+  const box = $('pal'), seen = new Set(Object.values(doc.palette));
+  for (const L of doc.layers) for (const k in L.px) seen.add(L.px[k]);
+  box.innerHTML = '';
+  for (const c of seen) { const s = document.createElement('div'); s.className = 'sw'; s.style.background = c; s.dataset.c = c; s.title = c; s.onclick = () => setColour(c); box.append(s); }
+}
+function at(e) { const r = view.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / zoom), Math.floor((e.clientY - r.top) / zoom)]; }
+function paint(x, y) {
+  const L = doc.layers[sel], k = `${x - (L.dx || 0)},${y - (L.dy || 0)}`;
+  if (tool === 'pen') L.px[k] = colour; else if (tool === 'erase') delete L.px[k];
+}
+view.onpointerdown = e => {
+  const [x, y] = at(e); view.setPointerCapture(e.pointerId);
+  if (tool === 'pick') { const c = window._px.get(y * N + x); if (c) { setColour(c); setTool('pen'); } return; }
+  snapshot(); drag = { x, y, dx: doc.layers[sel].dx || 0, dy: doc.layers[sel].dy || 0 };
+  if (tool !== 'move') { paint(x, y); render(); }
+};
+view.onpointermove = e => {
+  const [x, y] = at(e), p = window._px && window._px.get(y * N + x);
+  $('info').textContent = `x ${x}, y ${y}` + (p ? ` · ${p}` : '') + ` · 레이어: ${doc.layers[sel].name}`;
+  if (!drag) return;
+  if (tool === 'move') { const L = doc.layers[sel]; L.dx = drag.dx + x - drag.x; L.dy = drag.dy + y - drag.y; } else paint(x, y);
+  render();
+};
+view.onpointerup = () => { if (drag) { drag = null; refresh(); palette(); setColour(colour); } };
+document.querySelectorAll('#tools button').forEach(b => b.onclick = () => setTool(b.dataset.t));
+$('custom').oninput = e => setColour(e.target.value);
+$('zoom').onchange = e => { zoom = +e.target.value; render(); };
+$('grid').onchange = $('solo').onchange = () => render();
+$('ink').onchange = e => { snapshot(); const L = doc.layers[sel]; if (e.target.checked) L.ink = L._ink || '#000000'; else { L._ink = L.ink; L.ink = null; } refresh(); };
+function undo(from, to) { if (!from.length) return; to.push(JSON.stringify(doc.layers)); doc.layers = JSON.parse(from.pop()); sel = Math.min(sel, doc.layers.length - 1); refresh(); }
+$('undo').onclick = () => undo(undoStack, redoStack); $('redo').onclick = () => undo(redoStack, undoStack);
+function swap(d) { const j = sel + d; if (j < 0 || j >= doc.layers.length) return; snapshot(); [doc.layers[sel], doc.layers[j]] = [doc.layers[j], doc.layers[sel]]; sel = j; refresh(); }
+$('up').onclick = () => swap(1); $('down').onclick = () => swap(-1);
+$('add').onclick = () => { snapshot(); doc.layers.splice(sel + 1, 0, { name: '새 레이어', ink: null, soft: null, px: {} }); sel++; refresh(); };
+$('del').onclick = () => { if (doc.layers.length < 2 || !confirm(`"${doc.layers[sel].name}" 레이어를 삭제할까요?`)) return; snapshot(); doc.layers.splice(sel, 1); sel = Math.max(0, sel - 1); refresh(); };
+function download(name, href) { const a = document.createElement('a'); a.download = name; a.href = href; a.click(); }
+function png(scale) {
+  const px = composite(doc), c = document.createElement('canvas'); c.width = c.height = N; const ctx = c.getContext('2d'), img = ctx.createImageData(N, N);
+  for (const [i, h] of px) { const r = hexToRgb(h); img.data.set([r[0], r[1], r[2], 255], i * 4); }
+  ctx.putImageData(img, 0, 0); const o = document.createElement('canvas'); o.width = o.height = N * scale; const q = o.getContext('2d'); q.imageSmoothingEnabled = false; q.drawImage(c, 0, 0, N * scale, N * scale);
+  download(`__NAME__${scale > 1 ? '-' + scale + 'x' : ''}.png`, o.toDataURL());
+}
+$('png1').onclick = () => png(1); $('png8').onclick = () => png(8);
+$('json').onclick = () => download('__NAME__.studio.json', URL.createObjectURL(new Blob([JSON.stringify(doc)], { type: 'application/json' })));
+$('load').onclick = () => $('file').click();
+$('file').onchange = async e => { const f = e.target.files[0]; if (!f) return; snapshot(); doc = JSON.parse(await f.text()); sel = doc.layers.length - 1; palette(); refresh(); };
+$('reset').onclick = () => { if (!confirm('편집 내용을 버리고 처음 상태로 돌릴까요?')) return; snapshot(); doc = JSON.parse(JSON.stringify(ORIGINAL)); sel = doc.layers.length - 1; palette(); refresh(); };
+document.onkeydown = e => {
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') return;
+  const k = e.key.toLowerCase();
+  if (e.ctrlKey && k === 'z') { e.preventDefault(); undo(undoStack, redoStack); return; }
+  if (e.ctrlKey && k === 'y') { e.preventDefault(); undo(redoStack, undoStack); return; }
+  const t = { b: 'pen', e: 'erase', i: 'pick', v: 'move' }[k]; if (t) { setTool(t); return; }
+  const m = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
+  if (m) { e.preventDefault(); snapshot(); const L = doc.layers[sel]; L.dx = (L.dx || 0) + m[0]; L.dy = (L.dy || 0) + m[1]; refresh(); }
+};
+palette(); setTool('pen'); setColour('#000000'); refresh(false);
+</script></body></html>

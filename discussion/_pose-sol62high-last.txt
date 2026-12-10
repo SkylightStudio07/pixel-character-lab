@@ -1,0 +1,5 @@
+Created [sol62high.py](/G:/111/pixel-character-lab/characters/asuna-bunny/poses/sol62high.py). I inspected the PNG after each of **4 render rounds**. The final render used only palette colors.
+
+The front elbow still blends into the torso, so its bend reads less clearly than the rear elbow’s.
+
+I ran the supplied renderer with bundled Python because the project virtual environment points to a missing installation.
