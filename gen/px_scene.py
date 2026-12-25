@@ -1,6 +1,7 @@
 """Demo film for any px_actor character: run, dash, three-hit combo against drones on a pier at dusk.
 
-  px_scene.py <character folder>      -> <folder>/out/scene.gif, scene-sheet.png  (320x180, all drawn in code)
+  px_scene.py <character folder>          -> <folder>/out/scene.gif, scene-sheet.png  (320x180, all drawn in code)
+  px_scene.py <character folder> skills   -> skills.gif, skills-sheet.png: every skill of the folder's moves.py, one after another
 """
 import random
 import sys
@@ -17,7 +18,9 @@ from px_actor import CX, GROUND, SIZE, Actor
 from px_moves import Moves, both, ease
 from px_rig import mix, rgb, rows_of
 
-M_ = Moves(parts); C = M_.c
+try: from moves import MOVES                                      # the character's own skills, if it has any
+except ModuleNotFoundError: MOVES = Moves
+M_ = MOVES(parts); C = M_.c
 W, H, FLOOR = 320, 180, 148
 T = {k: rgb(v) for k, v in dict(sky0='#2f3a5e', sky1='#435279', sky2='#676f94', sky3='#9a8399', sky4='#cf9f8d', sun='#f2d6ab', far='#56628a', far2='#4b567d',
      c1='#46557d', c2='#3d4a70', c3='#52638c', rib='#364264', dock='#2a3250', dock1='#353f63', dock2='#1f2640', sea='#4a5880', lamp='#f6d58c', red='#e2604f',
@@ -135,7 +138,7 @@ def lit(im, sun='#ffe0ae', shade='#5a4a78', mood=.13):
 
 class Film:
     def __init__(self, spots):
-        self.kills = []; self.body = Actor(parts, M_.run_pose(0)); self.last = M_.run_pose(0); self.x = 62.; self.cam = -36.; self.out = []; self.t = 0; self.shake = 0
+        self.kills = []; self.body = Actor(parts, M_.run_pose(0)); self.last = M_.run_pose(0); self.x = 62.; self.cam = -36.; self.out = []; self.t = 0; self.shake = 0; self.raw = None; self.wave = 0
         self.sky = sky(); self.layers = [(strip(700, cranes), .15), (strip(1100, boxes), .45), (strip(1700, lamps), .8), (strip(1700, dock), 1.)]
         self.dr = [dict(x=x, y=y, st='fly', t=0, ph=i) for i, (x, y) in enumerate(spots)]
         self.im, self.hit = drone_img(), drone_img(True); self.cut = halves(self.im)
@@ -143,8 +146,8 @@ class Film:
     def kill(self, *ids):
         for i in ids: self.dr[i].update(st='hit', t=0); self.kills.append(self.x)
 
-    def add(self, pose, ms, dx=0, back=None, front=None, shake=0, stop=False, lead=62, **kw):
-        self.x += dx; im = self.body.frame(pose, 0 if stop else ms, **kw); q = self.body.q; im = im if pose.get('flash') else lit(im); self.last = pose; self.t += ms
+    def add(self, pose, ms, dx=0, back=None, front=None, shake=0, stop=False, lead=62, body=None, **kw):
+        self.x += dx; im = self.body.frame(pose, 0 if stop else ms, **kw); q = self.body.q; im = self.raw = body(q) if body else im; im = im if pose.get('flash') else lit(im); self.last = pose; self.t += ms
         spr = Image.new('RGBA', SIZE)
         if back: spr.alpha_composite(back(q))
         spr.alpha_composite(im)
@@ -164,10 +167,12 @@ class Film:
 
     def drones(self, low, top, cam, ms):
         for o in self.dr:
+            if o.get('wave', 0) > self.wave: continue                                  # its turn has not come yet
             act = low if o['st'] == 'fly' else top
             x, y = o['x'] - cam, o['y'] + 2.5 * sin(self.t / 260 + o['ph'] * 2)
             put = lambda im, a, b: act.alpha_composite(im, (round(a), round(b))) if 0 <= round(a) <= W - 20 and 0 <= round(b) <= H - 17 else None
-            if o['st'] == 'fly': put(self.im, x, y)
+            if o['st'] == 'fly':
+                k = max(0, 1 - o.get('age', 9e9) / 450) ** 2; o['age'] = o.get('age', 9e9) + ms; put(self.im, x + 110 * k, y - 46 * k)
             elif o['st'] == 'hit': put(self.hit, x + 2, y); o['t'] += ms; o['st'] = 'cut' if o['t'] >= 70 else 'hit'; o['y'] = y if o['st'] == 'cut' else o['y']; o['t'] = 0 if o['st'] == 'cut' else o['t']
             elif o['st'] == 'cut':
                 k = o['t'] / 100; g = 2.6 * k * k
@@ -209,8 +214,52 @@ def film(spots=((900, 0),) * 3):
     return F
 
 
+class Act:
+    """Runs a skill inside the film. Without a film it only notes where the skill will need drones."""
+
+    def __init__(self, film=None): self.F = film; self.x = 62.; self.last = M_.run_pose(0); self.raw = Image.new('RGBA', SIZE); self.spots = []; self.n = 0; self.wave = 0
+
+    def add(self, pose, ms, back=None, front=None, kill=(), dx=0, **kw):
+        self.x += dx; self.spots += [(self.x + a - 10, FLOOR - up - 8, self.wave) for a, up in kill]
+        if self.F:
+            for _ in kill: self.F.dr[self.n].update(st='hit', t=0); self.n += 1
+            self.F.add(pose, ms, dx, back, front, lead=62 + pose['x'], **kw); self.raw = self.F.raw
+        self.last = pose; return self
+
+    def to(self, pose, n, ms, **kw):
+        a = self.last
+        for k in range(1, n + 1): self.add(mix(a, pose, ease(k / n)), ms, **kw)
+        return self
+
+    def settle(self):
+        """Make the place where the skill ended the new origin."""
+        dx = self.last['x']; self.last = {**self.last, 'x': 0}; self.x += dx
+        if self.F: self.F.x += dx; self.F.body.shift(-dx)
+
+
+def skills(c, order):
+    M = M_
+    for i, n in enumerate(order):
+        c.wave = i
+        if c.F: c.F.wave = i
+        for f in range(18 if i == 0 else 9): p, k = M.run_step(f); c.add(p, 60, dx=8, **k)
+        c.add({**M.SKID, 'x': 0}, 50, dx=6, back=M.puff(14, 0, 1)); getattr(M, n)(c); c.to({**M.ready, 'x': c.last['x']}, 4, 50); c.add(c.last, 120); c.settle()
+    for f in range(14): w = 2 * pi * f / 16; c.add(M.idle_pose(f), 80, air=(-.018 - .016 * sin(w), -.006 * sin(w)))
+    return c
+
+
+def film_skills(out, z=3):
+    order = getattr(M_, 'REEL', M_.SKILLS); F = Film(()); spots = skills(Act(), order).spots
+    F.dr = [dict(x=x, y=y, st='fly', t=0, ph=i, wave=g, age=0) for i, (x, y, g) in enumerate(spots)]; skills(Act(F), order); fr = F.out
+    big = [f.resize((W * z, H * z), Image.NEAREST) for f, _ in fr]; big[0].save(out / 'skills.gif', save_all=True, append_images=big[1:], duration=[m for _, m in fr], loop=0)
+    s = Image.new('RGB', (W * 6, H * -(-len(fr) // 12))); [s.paste(fr[q][0], (i % 6 * W, i // 6 * H)) for i, q in enumerate(range(0, len(fr), 2))]; s.save(out / 'skills-sheet.png')
+    print(len(fr), 'drawings', sum(m for _, m in fr) / 1000, 's')
+
+
 if __name__ == '__main__':
-    OUT = Path(sys.argv[1]) / 'out'; OUT.mkdir(exist_ok=True); reach = len(M_.parts.WEAPON.strip('\n').split('\n')) - 14
+    OUT = Path(sys.argv[1]) / 'out'; OUT.mkdir(exist_ok=True)
+    if 'skills' in sys.argv[2:]: film_skills(OUT); sys.exit()
+    reach = len(M_.parts.WEAPON.strip('\n').split('\n')) - 14
     k = film().kills                                              # dry run: where the character stands at each hit
     fr = film(((k[0] + 42 + reach, FLOOR - 46), (k[1] + 40 + reach, FLOOR - 64), (k[2] + 48 + reach, FLOOR - 34))).out; z = 3; big = [f.resize((W * z, H * z), Image.NEAREST) for f, _ in fr]
     big[0].save(OUT / 'scene.gif', save_all=True, append_images=big[1:], duration=[m for _, m in fr], loop=0)

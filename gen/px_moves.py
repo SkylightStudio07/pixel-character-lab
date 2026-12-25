@@ -31,10 +31,11 @@ def both(*fs):
 
 
 class Clip:
-    def __init__(self, parts, start): self.actor = Actor(parts, start); self.frames = []; self.last = start
+    def __init__(self, parts, start): self.actor = Actor(parts, start); self.frames = []; self.last = start; self.raw = None
 
-    def add(self, pose, ms, back=None, front=None, **kw):
-        im = self.actor.frame(pose, ms, **kw); q = self.actor.q; out = Image.new('RGBA', SIZE)
+    def add(self, pose, ms, back=None, front=None, body=None, shake=0, kill=(), **kw):
+        """back, front: effects behind and over the body. body: drawing that replaces the actor for this step. shake and kill matter only in a scene."""
+        im = self.actor.frame(pose, ms, **kw); q = self.actor.q; im = self.raw = body(q) if body else im; out = Image.new('RGBA', SIZE)
         if back: out.alpha_composite(back(q))
         out.alpha_composite(im)
         if front: out.alpha_composite(front(q))
@@ -51,14 +52,14 @@ class Moves:
 
     def __init__(self, parts):
         from px_actor import Look
-        self.parts = parts; self.ready = Look(parts).ready; self.c = {k: rgb(parts.PALETTE[v]) for k, v in parts.ROLES.items()}; P = self.p
-        self.LUNGE = P(x=9, lean=30, near_leg=(-52, 4, 34), far_leg=(60, 62, 0), far_arm=(74, 4), blade=74, near_arm=(-78, 20), head=(2, 1), crown=(-4, 1))
+        self.parts = parts; self.look = Look(parts); self.ready = self.look.ready; self.c = {k: rgb(parts.PALETTE[v]) for k, v in parts.ROLES.items()}; P = self.p
+        self.LUNGE = P(x=9, lean=30, near_leg=(-52, 4, 34), far_leg=(60, 62, 0), far_arm=(74, 4), blade=74, near_arm=(-78, 20), head=(-1, 1), crown=(-4, 1))
         self.RISE = P(look='up', x=16, lean=-9, near_leg=(-30, 8, 26), far_leg=(14, 6, 0), far_arm=(146, 8), blade=150, near_arm=(-46, 26), crown=(1, 3))
-        self.SLAM = P(look='down', x=30, lean=44, near_leg=(-38, 26, 42), far_leg=(66, 88, 0), far_arm=(52, 6), blade=62, near_arm=(-108, 14), head=(3, 3), crown=(-6, -1))
-        self.FLAT = P(look='up', lean=74, near_leg=(-66, 14, 50), far_leg=(20, 96, 40), near_arm=(-84, 12), far_arm=(-78, 8), blade=-86, head=(3, 5), crown=(-7, 3), air=5)
-        self.CROUCH = P(lean=38, near_leg=(-34, 40, 30), far_leg=(52, 82, 0), near_arm=(-60, 30), far_arm=(-30, 20), blade=-66, head=(2, 2))
+        self.SLAM = P(look='down', x=30, lean=44, near_leg=(-38, 26, 42), far_leg=(66, 88, 0), far_arm=(52, 6), blade=62, near_arm=(-108, 14), head=(0, 3), crown=(-6, -1))
+        self.FLAT = P(look='up', lean=74, near_leg=(-66, 14, 50), far_leg=(20, 96, 40), near_arm=(-84, 12), far_arm=(-78, 8), blade=-86, head=(0, 4), crown=(-7, 3), air=5)
+        self.CROUCH = P(lean=38, near_leg=(-34, 40, 30), far_leg=(52, 82, 0), near_arm=(-60, 30), far_arm=(-30, 20), blade=-66, head=(-1, 2))
         self.RAISE = P(x=-3, lean=-10, near_leg=(-10, 34, 0), far_leg=(30, 20, 0), far_arm=(168, 6), blade=202, near_arm=(34, 40), head=(-1, 0))
-        self.LOW = P(lean=40, near_leg=(-34, 40, 20), far_leg=(56, 88, 0), far_arm=(-40, -10), blade=-70, near_arm=(-20, 60), head=(2, 2))
+        self.LOW = P(lean=40, near_leg=(-34, 40, 20), far_leg=(56, 88, 0), far_arm=(-40, -10), blade=-70, near_arm=(-20, 60), head=(-1, 2))
         self.LEAP = P(look='down', air=17, lean=-14, near_leg=(-22, 78, 50), far_leg=(62, 92, 20), far_arm=(172, 8), blade=206, near_arm=(60, 40), head=(-1, 0), crown=(1, 3))
         self.HURT = P(x=-6, lean=-26, near_leg=(-34, 10, 10), far_leg=(26, 4, -14), near_arm=(50, 40), far_arm=(66, 30), blade=70, head=(-2, 1), crown=(5, 2), eye='shut')
         self.SKID = P(lean=-12, near_leg=(-8, 62, 20), far_leg=(52, 16, -8), near_arm=(-40, 60), far_arm=(20, 40), blade=60, head=(0, 1))
@@ -128,9 +129,9 @@ class Moves:
         for f in range(n * 3): w = 2 * pi * f / n; c.add(self.idle_pose(f, n), 80, air=(-.018 - .016 * sin(w), -.006 * sin(w)))
         c.frames = c.frames[-n:]; return c.frames                      # the first loops only settle the cloth
 
-    def run_pose(self, f, lean=27):
+    def run_pose(self, f, lean=25):
         a, b = RUN[f % 8], RUN[(f + 4) % 8]; w = 2 * pi * f / 8
-        return self.p(lean=lean + 2 * cos(2 * w), near_leg=a, far_leg=b, air=(0, 0, 0, 2)[f % 4], head=(1, 0), near_arm=(-52 + 16 * cos(w), 26),
+        return self.p(lean=lean + 2 * cos(2 * w), near_leg=a, far_leg=b, air=(0, 0, 0, 2)[f % 4], head=(-2, 1), near_arm=(-52 + 16 * cos(w), 26),
                       far_arm=(-40 - 10 * cos(w), 14), blade=-72 - 8 * cos(w), crown=(-3, 1 if f % 4 == 1 else 0))
 
     def run_step(self, f): return self.run_pose(f), dict(air=(-.20, -.035 + .02 * cos(pi * f / 2)), back=self.puff(-10, 1 + f % 4, big=.55) if f % 4 < 2 else None)
@@ -149,13 +150,13 @@ class Moves:
 
     def jump(self):
         P = self.p; c = self.clip(); c.add(self.ready, 150)
-        c.add(P(lean=22, near_leg=(-12, 62, 0), far_leg=(56, 82, 0), near_arm=(-60, 20), far_arm=(-40, 10), blade=-66, head=(1, 2)), 60)
+        c.add(P(lean=22, near_leg=(-12, 62, 0), far_leg=(56, 82, 0), near_arm=(-60, 20), far_arm=(-40, 10), blade=-66, head=(-1, 2)), 60)
         up = P(look='up', lean=8, near_leg=(-26, 16, 60), far_leg=(50, 92, 20), near_arm=(-34, 10), far_arm=(60, 60), blade=130, crown=(-1, 3))
         fl = P(look='down', lean=14, near_leg=(-20, 40, 40), far_leg=(34, 50, 16), near_arm=(-92, 20), far_arm=(96, 20), blade=120, crown=(0, -2))
         for k, h in enumerate((10, 19, 25, 28)): c.add({**up, 'air': h}, 50, air=(-.05, .10 - .03 * k), back=self.puff(-4, k))
         c.add({**mix(up, fl, .5), 'air': 29}, 60, air=(-.05, -.02))
         for k, h in enumerate((28, 24, 17, 7)): c.add({**fl, 'air': h}, 50, air=(-.05, -.12 - .05 * k))
-        land = P(look='down', lean=26, near_leg=(-20, 66, 10), far_leg=(60, 88, 0), near_arm=(-80, 20), far_arm=(40, 50), blade=104, head=(1, 2), crown=(0, -3))
+        land = P(look='down', lean=26, near_leg=(-20, 66, 10), far_leg=(60, 88, 0), near_arm=(-80, 20), far_arm=(40, 50), blade=104, head=(-1, 2), crown=(0, -3))
         c.add(land, 60, air=(0, -.1), back=both(self.puff(8, 0, 1), self.puff(-8, 0, -1)))
         c.add({**land, 'lean': 22, 'crown': (0, 0)}, 50, back=both(self.puff(8, 1.6, 1), self.puff(-8, 1.6, -1))); c.to(self.ready, 3, 50); c.add(self.ready, 150); return c.frames
 

@@ -256,3 +256,53 @@ def shards(im, at, age, colours, seed=1, n=9, speed=9., aim=0.):
         h = (i * 61 + seed * 29) % 23 / 23; g = (i * 41 + seed * 17) % 19 / 19; dx, dy = down(100 + 160 * h, speed * (.5 + g)); k = (age + 1) ** .8
         x = at[0] + dx * k + aim * age; y = at[1] + dy * k + 1.5 * age * age; r = (3.6 - .62 * age) * (.6 + .5 * g)
         if r > .7: d.polygon([(round(x + q[0]), round(y + q[1])) for q in (down(h * 360 + age * 50 + z, r) for z in (0, 130, 215))], fill=colours[i % len(colours)])
+
+
+def hoop(im, at, rx, ry, colour, thick=5., a0=0., a1=360., tilt=0.):
+    """A flat band along an ellipse: rings around the body, shock rings, rings pierced by a thrust. Angles: 0 right, 90 near side, 180 left, 270 far side.
+    A part of the ring is fat in the middle and pointed at both ends; a whole ring has an even width."""
+    whole = abs(a1 - a0) >= 360; c, s = cos(radians(tilt)), sin(radians(tilt)); n = 72; out, inn = [], []
+    for i in range(n + 1):
+        u = i / n; a = radians(a0 + (a1 - a0) * u); w = thick if whole else thick * sin(pi * u) ** .7; k = min(rx, ry) / max(rx, ry)
+        wx, wy = (w, w * max(k, .45)) if rx >= ry else (w * max(k, .45), w)
+        for lst, X, Y in ((out, rx, ry), (inn, max(rx - wx, 0), max(ry - wy, 0))):
+            x, y = X * cos(a), Y * sin(a); lst.append((round(at[0] + x * c - y * s), round(at[1] + x * s + y * c)))
+    ImageDraw.Draw(im).polygon(out + inn[::-1], fill=colour)
+
+
+def coil(im, path, a0, a1, width, colour, near=None, squash=.28, grow=0., n=150):
+    """A ribbon swept round the body, for spins: path(u) -> (centre x, centre y, radius), width(u) -> px, u from 0 (oldest) to 1 (at the blade).
+    One unbroken ribbon; near=True draws only the part in front of the body and near=False the part behind it, so call it twice.
+    grow widens it for a glow, mostly outwards, so the glow does not cover the body."""
+    d = ImageDraw.Draw(im); prev = None
+    for i in range(n + 1):
+        u = i / n; a = radians(a0 + (a1 - a0) * u); cx, cy, r = path(u); w = width(u); g = grow * min(1, u * 8, (1 - u) * 10 + .35)
+        q = ((round(cx + (r + g) * cos(a)), round(cy + (r * squash + g * .7) * sin(a))), (round(cx + max(0, r - w - g * .3) * cos(a)), round(cy + (r * squash - w * .5 - g * .2) * sin(a))))
+        if prev and w > 0 and (near is None or (sin(a) >= 0) == near): d.polygon([*prev, q[1], q[0]], fill=colour)
+        prev = q
+
+
+def splash(im, at, age, colours, seed=1, width=30, height=34, n=7):
+    """A crown of water thrown up from the ground: a few fat jets of uneven height that bend outwards, with drops above. age 0..5; colours: core, body."""
+    d = ImageDraw.Draw(im); up = (.7, 1., 1.05, .8, .45, .15)[min(int(age), 5)]
+    def jet(x, s, H, w, c):
+        L, R = [], []
+        for i in range(9):
+            u = i / 8; cx = x + s * H * .62 * u ** 1.8; cy = at[1] - H * (1 - (1 - u) ** 1.35); r = w * (1 - u) ** .8
+            L.append((round(cx - r), round(cy))); R.append((round(cx + r), round(cy)))
+        d.polygon(L + R[::-1], fill=c); return cx, cy
+    for i in range(n):
+        h = ((i * 47 + seed * 31) % 23) / 23; s = (i + .7 * h) / (n - .3) * 2 - 1; x = at[0] + s * width * (.55 + .13 * age); H = height * up * (.35 + .75 * h) * (1.15 - .45 * abs(s)); w = max(.8, (3.9 - .6 * age) * (.65 + .6 * h))
+        tip = jet(x, s, H, w, colours[1])
+        if age < 3 and w > 1.6: jet(x, s, H * .62, w * .45, colours[0])
+        for j in range(2):
+            q = (tip[0] + s * (4 + 3 * j) * age, tip[1] - (4 + 6 * h + 5 * j) + 1.6 * age * age)
+            if q[1] < at[1] and age < 5: r = 1 if (i + seed + j) % 3 else 2; d.rectangle([round(q[0]), round(q[1]), round(q[0]) + r - 1, round(q[1]) + r], fill=colours[(i + j) % 2])
+
+
+def rain(im, x0, x1, top, bottom, age, colour, seed=1, n=18):
+    """Thin falling lines between x0 and x1."""
+    d = ImageDraw.Draw(im)
+    for i in range(n):
+        h = ((i * 67 + seed * 19) % 31) / 31; g = ((i * 43 + seed * 7) % 29) / 29; x = x0 + (x1 - x0) * g; l = 7 + 15 * h; y = top + (bottom - top) * ((h * 1.7 + age * .23) % 1)
+        d.line([round(x), round(y), round(x), round(min(bottom, y + l))], fill=colour)

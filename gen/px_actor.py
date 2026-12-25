@@ -9,6 +9,8 @@ A parts module holds:
   HEAD_UP, HEAD_DOWN   the same head looking up and down, drawn by hand: a face this small must never be rotated or sheared
   HEAD_SHUT      optional closed-eye head;  CROWN / CROWN_AT optional halo, hat or antenna above the head
   NECK           (column, row) of HEAD that sits on the neck
+  HEAD_BACK, TORSO_BACK   optional back view for turns (pose view='back')
+  OPEN           optional second weapon grid, or any other name: a pose picks it with weapon='OPEN' (None = empty hand)
   BONES          optional overrides of the bone lengths below
   ROPES          hair, scarf, cloth: dict(grid, on='head'|'torso', at, length, links, aim, layer, ...)
                  on head: at = (column, row) of HEAD. on torso: at = (px down from the neck, px to the front)
@@ -16,6 +18,7 @@ A parts module holds:
                  layer: back, mid (between the legs) or front
                  drape: for long hair, px in front of the spine it may reach (negative = behind); keeps it on the back.
                  Outer locks need about -8, half the torso plus half the lock, or a bent body hides them
+                 turn: where the rope is pinned in the back view (default: mirrored)
   READY          pose values that differ from the default ready pose
 """
 from math import sin
@@ -28,7 +31,7 @@ READY = dict(
     x=0, air=0, lean=5, head=(0, 0), look='level',      # look: up, level, down
     near_leg=(-16, 3, 0), far_leg=(20, 18, 0),    # thigh, knee bend, foot pitch (+ = toe down)
     near_arm=(-14, 16), far_arm=(42, 48), blade=122,   # shoulder, elbow; blade is an absolute angle
-    crown=(0, 0), flash=None, eye='open')
+    crown=(0, 0), flash=None, eye='open', view='front', weapon='WEAPON', hide=False)
 ROPE = dict(links=5, stiff=.10, drag=.84, kink=32, air=.8, gust=.03, sag=.05, remap=None, layer='back', wall=None, back=.012, drape=None)
 
 
@@ -37,7 +40,7 @@ class Look:
 
     def __init__(self, parts):
         self.p = parts; g = lambda n: rows_of(getattr(parts, n)) if hasattr(parts, n) else None
-        self.g = {n: g(n) for n in 'HEAD HEAD_UP HEAD_DOWN HEAD_SHUT CROWN TORSO LEG FOOT ARM WEAPON'.split()}
+        self.g = {n: g(n) for n in 'HEAD HEAD_UP HEAD_DOWN HEAD_SHUT HEAD_BACK CROWN TORSO TORSO_BACK LEG FOOT ARM WEAPON OPEN'.split()}
         self.b = {**BONES, **getattr(parts, 'BONES', {})}; self.ready = {**READY, **getattr(parts, 'READY', {})}
         self.ropes = [{**ROPE, **r, 'rows': rows_of(getattr(parts, r['grid'])) if 'grid' in r else None} for r in parts.ROPES]
         self.roles = parts.ROLES
@@ -60,30 +63,30 @@ class Look:
         for n, s0 in (('near_arm', at(2.5, -3.5)), ('far_arm', at(3, 3.5))):
             e = down(p[n][0], b['upper'], s0); q[n + '_pts'] = [s0, e, down(p[n][0] + p[n][1], b['fore'], e)]
         back = down(p['blade'] + 180, b['grip'], q['far_arm_pts'][-1])
-        q['blade_pts'] = [back, down(p['blade'], len(self.g['WEAPON']), back)]; q['tip'] = q['blade_pts'][1]
+        q['blade_pts'] = [back, down(p['blade'], len(self.g[p['weapon'] or 'WEAPON']), back)]; q['tip'] = q['blade_pts'][1]
         nc, nr = self.p.NECK; q['head_at'] = (round(nk[0] - nc + p['head'][0]), round(nk[1] - nr + p['head'][1]))
         q['pins'] = [self.pin(q, r) for r in self.ropes]
         return q
 
     def pin(self, q, r):
         if r['on'] == 'torso': return q['at'](*r['at'])
-        c, row = r['at']; return q['head_at'][0] + c, q['head_at'][1] + row
+        c, row = r['at'] if q['view'] == 'front' else r.get('turn', (len(self.g['HEAD'][0]) - 1 - r['at'][0], r['at'][1])); return q['head_at'][0] + c, q['head_at'][1] + row
 
 
 class Actor:
     """A character with its ropes in motion. frame(pose, ms) advances them and returns the image."""
 
     def __init__(self, parts, pose=None):
-        self.look = L = Look(parts); q = L.solve(pose or {}); self.t = 0; self.pins = q['pins']; self.spine = (q['neck'], q['pelvis'])
+        self.look = L = Look(parts); q = L.solve(pose or {}); self.t = 0; self.pins = q['pins']; self.spine = (q['neck'], q['pelvis']); self.turned = False
         self.ropes = [Rope(at, r['aim'], r['links'], r['length'] / r['links'], stiff=r['stiff'], drag=r['drag'], kink=r['kink']) for at, r in zip(self.pins, L.ropes)]
         for _ in range(150): self.tick(self.pins, (0, 0), 0)
 
     def tick(self, pins, air, gust):
         self.t += 1; t = self.t
         for i, (o, r, at) in enumerate(zip(self.ropes, self.look.ropes, pins)):
-            k = r['air']; w = gust * r['gust']
-            o.step(at, r['aim'], (air[0] * k - r['back'] + w * sin(t / 12 + i * .8), r['sag'] + air[1] * min(1, k * 1.25) + w * .5 * sin(t / 9 + i)),
-                   floor=GROUND - 3, wall=r['wall'], spine=None if r['drape'] is None else self.back(r['drape']))
+            k = r['air']; w = gust * r['gust']; free = self.turned and r['on'] == 'head'; aim = (-r['aim'][0], r['aim'][1]) if free else r['aim']
+            o.step(at, aim, (air[0] * k - r['back'] + w * sin(t / 12 + i * .8), r['sag'] + air[1] * min(1, k * 1.25) + w * .5 * sin(t / 9 + i)),
+                   floor=GROUND - 3, wall=None if free else r['wall'], spine=None if free or r['drape'] is None else self.back(r['drape']))
 
     def back(self, d):
         """The spine moved d px towards the chest, square to the body (so a bent back carries the hair above it)."""
@@ -92,14 +95,20 @@ class Actor:
 
     def frame(self, pose, ms, air=(0, 0), gust=0, snap=2):
         """air: push on hair and cloth (negative x = the character moves forward); snap: ticks the pins take to arrive."""
-        q = self.look.solve(pose); old, new = self.pins, q['pins']; was, now = self.spine, (q['neck'], q['pelvis'])
+        q = self.look.solve(pose); self.turned = q['view'] == 'back'; old, new = self.pins, q['pins']; was, now = self.spine, (q['neck'], q['pelvis'])
         lerp = lambda A, B, u: [(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u) for a, b in zip(A, B)]
         for k in range(ms // 10):
             u = min(1, (k + 1) / snap); self.spine = lerp(was, now, u); self.tick(lerp(old, new, u), air, gust)
         self.pins = new; self.q = q; return self.draw(q)
 
+    def shift(self, dx):
+        """Move the whole actor sideways without disturbing its hair and cloth."""
+        for o in self.ropes: o.p[:, 0] += dx; o.q[:, 0] += dx
+        self.pins = [(x + dx, y) for x, y in self.pins]; self.spine = tuple((x + dx, y) for x, y in self.spine)
+
     def draw(self, q):
-        L, P = self.look, self.look.p; g = L.g; s = Sheet(SIZE, P.PALETTE); hx, hy = q['head_at']
+        L, P = self.look, self.look.p; g = L.g; s = Sheet(SIZE, P.PALETTE); hx, hy = q['head_at']; turned = q['view'] == 'back'
+        if q['hide']: return s.image()
         def ropes(layer):
             for o, r in zip(self.ropes, L.ropes):
                 if r['layer'] != layer: continue
@@ -107,10 +116,14 @@ class Actor:
                 else: s.lock(o.p, r['width'], r['tone'], **r.get('brush', {}))
         def leg(pts, m): s.skin(g['FOOT'], pts[2:], remap=m, bend=False); s.skin(g['LEG'], pts[:3], remap=m)
         if g['CROWN']: s.stamp(g['CROWN'], hx + P.CROWN_AT[0] + q['crown'][0], hy + P.CROWN_AT[1] + q['crown'][1])
-        ropes('back'); s.skin(g['WEAPON'], q['blade_pts'], bend=False); s.skin(g['ARM'], q['far_arm_pts'], remap=P.FAR)
+        if not turned: ropes('back')
+        if q['weapon']: s.skin(g[q['weapon']], q['blade_pts'], bend=False)
+        s.skin(g['ARM'], q['far_arm_pts'], remap=P.FAR)
         leg(q['far'], P.FAR_LEG); ropes('mid'); leg(q['near'], None)
-        s.skin(g['TORSO'], [q['neck'], q['pelvis']], bend=False)
-        s.stamp(g['HEAD_SHUT'] if q['eye'] == 'shut' and g['HEAD_SHUT'] else g.get('HEAD_' + q['look'].upper()) or g['HEAD'], hx, hy)
-        ropes('front'); s.skin(g['ARM'], q['near_arm_pts']); s.clean(); s.a[GROUND:] = 0
+        s.skin(g['TORSO_BACK' if turned else 'TORSO'], [q['neck'], q['pelvis']], bend=False)
+        s.stamp(g['HEAD_BACK'] if turned else g['HEAD_SHUT'] if q['eye'] == 'shut' and g['HEAD_SHUT'] else g.get('HEAD_' + q['look'].upper()) or g['HEAD'], hx, hy)
+        if turned: s.skin(g['ARM'], q['near_arm_pts']); ropes('back'); ropes('front')         # seen from behind, the long hair hangs over everything
+        else: ropes('front'); s.skin(g['ARM'], q['near_arm_pts'])
+        s.clean(); s.a[GROUND:] = 0
         if q['flash']: s.a[s.a > 0] = s.keys.index(q['flash']) + 1
         return s.image()
