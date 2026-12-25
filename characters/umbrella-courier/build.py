@@ -5,6 +5,6 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / 'gen')]
 import parts
-from moves import Courier
+from moves import MOVES
 
-if __name__ == "__main__": Courier(parts).save(HERE / 'out', sys.argv[1:] or None)
+if __name__ == "__main__": MOVES(parts).save(HERE / 'out', sys.argv[1:] or None)

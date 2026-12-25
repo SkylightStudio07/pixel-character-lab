@@ -20,8 +20,14 @@ A parts module holds:
                  Outer locks need about -8, half the torso plus half the lock, or a bent body hides them
                  turn: where the rope is pinned in the back view (default: mirrored)
   READY          pose values that differ from the default ready pose
+
+Long weapons held in two hands use three more pose values:
+  grip           px from the butt of the weapon to the far hand (None = BONES['grip']); change it from pose to pose to slide the hold
+  near_grip      px along the weapon from the far hand to the near hand, negative towards the butt. The near arm bends to reach it
+                 (near_arm is then ignored); a hold out of reach slides to the nearest point the hand can get to
+  over           True draws the weapon in front of the body, with both hands closed over it
 """
-from math import sin
+from math import acos, atan2, degrees, hypot, sin, sqrt
 
 from px_rig import Rope, Sheet, down, rows_of
 
@@ -31,7 +37,8 @@ READY = dict(
     x=0, air=0, lean=5, head=(0, 0), look='level',      # look: up, level, down
     near_leg=(-16, 3, 0), far_leg=(20, 18, 0),    # thigh, knee bend, foot pitch (+ = toe down)
     near_arm=(-14, 16), far_arm=(42, 48), blade=122,   # shoulder, elbow; blade is an absolute angle
-    crown=(0, 0), flash=None, eye='open', view='front', weapon='WEAPON', hide=False)
+    crown=(0, 0), flash=None, eye='open', view='front', weapon='WEAPON', hide=False,
+    grip=None, near_grip=None, over=False)
 ROPE = dict(links=5, stiff=.10, drag=.84, kink=32, air=.8, gust=.03, sag=.05, remap=None, layer='back', wall=None, back=.012, drape=None)
 
 
@@ -62,11 +69,19 @@ class Look:
         q['far'] = [(hx + 2, hy)] + list(self.leg((hx + 2, hy), p['far_leg']))
         for n, s0 in (('near_arm', at(2.5, -3.5)), ('far_arm', at(3, 3.5))):
             e = down(p[n][0], b['upper'], s0); q[n + '_pts'] = [s0, e, down(p[n][0] + p[n][1], b['fore'], e)]
-        back = down(p['blade'] + 180, b['grip'], q['far_arm_pts'][-1])
+        if p['near_grip'] is not None: q['near_arm_pts'] = self.grab(at(2.5, -3.5), q['far_arm_pts'][-1], p['blade'], p['near_grip'])
+        back = down(p['blade'] + 180, b['grip'] if p['grip'] is None else p['grip'], q['far_arm_pts'][-1])
         q['blade_pts'] = [back, down(p['blade'], len(self.g[p['weapon'] or 'WEAPON']), back)]; q['tip'] = q['blade_pts'][1]
         nc, nr = self.p.NECK; q['head_at'] = (round(nk[0] - nc + p['head'][0]), round(nk[1] - nr + p['head'][1]))
         q['pins'] = [self.pin(q, r) for r in self.ropes]
         return q
+
+    def grab(self, s, hand, angle, g):
+        """Shoulder, elbow and hand of an arm whose hand holds the weapon g px from the far hand; the elbow points down and back."""
+        a, c = self.b['upper'], self.b['fore']; R = a + c - .2; ux, uy = down(angle, 1); dx, dy = hand[0] - s[0], hand[1] - s[1]
+        near = -(dx * ux + dy * uy); off = hypot(dx + ux * near, dy + uy * near); w = sqrt(max(0, R * R - off * off)); g = max(near - w, min(near + w, g))
+        x, y = dx + ux * g, dy + uy * g; d = max(1., min(R, hypot(x, y))); way = degrees(atan2(x, y))
+        bend = degrees(acos(max(-1, min(1, (a * a + d * d - c * c) / (2 * a * d))))); e = down(way - bend, a, s); return [s, e, down(way, d, s)]
 
     def pin(self, q, r):
         if r['on'] == 'torso': return q['at'](*r['at'])
@@ -117,13 +132,19 @@ class Actor:
         def leg(pts, m): s.skin(g['FOOT'], pts[2:], remap=m, bend=False); s.skin(g['LEG'], pts[:3], remap=m)
         if g['CROWN']: s.stamp(g['CROWN'], hx + P.CROWN_AT[0] + q['crown'][0], hy + P.CROWN_AT[1] + q['crown'][1])
         if not turned: ropes('back')
-        if q['weapon']: s.skin(g[q['weapon']], q['blade_pts'], bend=False)
+        def weapon():
+            if q['weapon']: s.skin(g[q['weapon']], q['blade_pts'], bend=False)
+        if not q['over']: weapon()
         s.skin(g['ARM'], q['far_arm_pts'], remap=P.FAR)
         leg(q['far'], P.FAR_LEG); ropes('mid'); leg(q['near'], None)
         s.skin(g['TORSO_BACK' if turned else 'TORSO'], [q['neck'], q['pelvis']], bend=False)
         s.stamp(g['HEAD_BACK'] if turned else g['HEAD_SHUT'] if q['eye'] == 'shut' and g['HEAD_SHUT'] else g.get('HEAD_' + q['look'].upper()) or g['HEAD'], hx, hy)
         if turned: s.skin(g['ARM'], q['near_arm_pts']); ropes('back'); ropes('front')         # seen from behind, the long hair hangs over everything
-        else: ropes('front'); s.skin(g['ARM'], q['near_arm_pts'])
+        else:
+            ropes('front')
+            if q['over']:                                                    # the pole crosses the body; the far hand closes over it
+                weapon(); (ex, ey), (x, y) = q['far_arm_pts'][1:]; k = 4 / L.b['fore']; s.skin(g['ARM'][-4:], [(x + (ex - x) * k, y + (ey - y) * k), (x, y)], remap=P.FAR, bend=False)
+            s.skin(g['ARM'], q['near_arm_pts'])
         s.clean(); s.a[GROUND:] = 0
         if q['flash']: s.a[s.a > 0] = s.keys.index(q['flash']) + 1
         return s.image()

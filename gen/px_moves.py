@@ -30,6 +30,13 @@ def both(*fs):
     return f
 
 
+def paint(*fs):
+    """Effect from drawing functions f(image, solved pose); nothing is drawn below the ground."""
+    def f(q):
+        im = Image.new('RGBA', SIZE); [g(im, q) for g in fs if g]; im.paste((0, 0, 0, 0), (0, GROUND, *SIZE)); return im
+    return f
+
+
 class Clip:
     def __init__(self, parts, start): self.actor = Actor(parts, start); self.frames = []; self.last = start; self.raw = None
 
@@ -49,6 +56,8 @@ class Clip:
 
 class Moves:
     CLIPS = 'idle run dash jump hurt attack1 attack2 attack3 combo'.split()
+    SKILLS = []                                                                  # names of a character's big moves: methods skill(c), c is a Clip or a scene
+    HOME = {}                                                                    # skill -> start x on the canvas (0 = centre line)
 
     def __init__(self, parts):
         from px_actor import Look
@@ -96,9 +105,10 @@ class Moves:
             return im
         return f
 
-    def slash(self, start, reach, thick=.3, fan=FAN, seed=1, spark=24):
+    def slash(self, start, reach, thick=.3, fan=FAN, seed=1, spark=24, flare=1.):
         """Six drawings of one strike as (behind, in front) pairs: white flash, full colour with a pale rim, then the path wears
-        away from the start of the swing. Flat see-through copies make the glow; needles, a star and shards sit on the blade tip."""
+        away from the start of the swing. Flat see-through copies make the glow; needles, a star and shards sit on the blade tip.
+        flare scales the needles: below 1 for a long weapon that ends high, or they leave the canvas."""
         C = self.c; soft = lambda k, a: C[k][:3] + (a,)
         def cut(colour, **k): return lambda q: smear(SIZE, q['far_arm_pts'][0], q['tip'], start, colour, floor=GROUND - 1, **{'reach': reach, 'thick': thick, **k})
         def glow(a, wide, **k): return [cut(soft('accent', a // 2), grow=wide * 2, **k), cut(soft('accent', a), grow=wide, **k)]
@@ -107,7 +117,8 @@ class Moves:
                 im = Image.new('RGBA', SIZE); (hx, hy), (x, y) = q['blade_pts']; a = q['blade']; at = down(a, 7, (x, y))
                 if star: burst(im, at, star, C['accent'], seed + 3); burst(im, at, star * .8, C['pale'], seed)
                 if long:
-                    needle(im, at, a + 6, reach * long * 1.25, wide, C['pale'], C['accent']); needle(im, at, a - 38, reach * long * .62, wide - 1, C['pale'], C['accent'], back=.8)
+                    long_ = reach * long * flare
+                    needle(im, at, a + 6, long_ * 1.25, wide, C['pale'], C['accent']); needle(im, at, a - 38, long_ * .62, wide - 1, C['pale'], C['accent'], back=.8)
                 if age: shards(im, at, age, (C['accent'], C['deep'], C['pale']), seed, aim=2.5)
                 im.paste((0, 0, 0, 0), (0, GROUND, *SIZE)); return im
             return f
@@ -199,9 +210,14 @@ class Moves:
     def attack3(self): return self.attack(self.hit3)
     def combo(self): return self.attack(self.hit1, self.hit2, self.hit3, back=6, hold=300)
 
+    def solo(self, name):
+        """A big move as a clip of its own: ready, the move, back to ready."""
+        c = self.clip({**self.ready, 'x': self.HOME.get(name, 0)}); c.add(c.last, 200); getattr(self, name)(c); e = {**self.ready, 'x': c.last['x']}; c.to(e, 5, 50); c.add(e, 260); return c.frames
+
     def save(self, out, only=None, bg=BG, zoom=4):
-        for n in only or self.CLIPS:
-            fr = getattr(self, n)(); bs = [im.getbbox() for im, _ in fr]
+        for n in only or self.CLIPS + self.SKILLS:
+            fr = self.solo(n) if n in self.SKILLS else getattr(self, n)(); bs = [im.getbbox() for im, _ in fr]
             box = (max(0, min(b[0] for b in bs) - 4), max(0, min(b[1] for b in bs) - 4), min(SIZE[0], max(b[2] for b in bs) + 4), GROUND + 4)
-            assert min(b[0] for b in bs) > 0 and max(b[2] for b in bs) < SIZE[0] and min(b[1] for b in bs) > 0, f'{n} touches the canvas edge'
+            bad = [f'{i:02d} {e}' for i, b in enumerate(bs) for e, hit in (('left', b[0] <= 0), ('right', b[2] >= SIZE[0]), ('top', b[1] <= 0)) if hit]
+            assert not bad, f'{n} touches the canvas edge: drawing ' + ', '.join(bad)
             save_clip(fr, out, n, box, bg, zoom, cols=4 if n == 'run' else 6)

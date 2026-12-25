@@ -5,15 +5,8 @@ from math import atan2, cos, hypot, pi, sin
 from PIL import Image, ImageDraw
 
 from px_actor import CX, GROUND, SIZE
-from px_moves import FAN, FAN_UP, Moves, both, ease
+from px_moves import FAN, FAN_UP, Moves, both, ease, paint
 from px_rig import Sheet, burst, coil, down, hoop, mix, needle, rain, rows_of, shards, splash
-
-
-def paint(*fs):
-    """Effect from drawing functions f(image, solved pose); nothing is drawn below the ground."""
-    def f(q):
-        im = Image.new('RGBA', SIZE); [g(im, q) for g in fs if g]; im.paste((0, 0, 0, 0), (0, GROUND, *SIZE)); return im
-    return f
 
 
 def tint(im, colour, dx=0, dy=0):
@@ -24,7 +17,6 @@ def tint(im, colour, dx=0, dy=0):
 
 class Courier(Moves):
     SKILLS = 'flurry whirl boomerang blink dive'.split()
-    CLIPS = Moves.CLIPS + SKILLS
     REEL = 'flurry boomerang whirl blink dive'.split()                           # order in skills.gif
 
     def __init__(self, parts):
@@ -269,16 +261,8 @@ class Courier(Moves):
                   back=both((lambda _: drop) if k == 0 else None, hit(k, 1), self.puff(X + 40 + 4 * k, k, 1, 1.6) if k else None, self.puff(X - 14 - 4 * k, k, -1, 1.6) if k else None), front=hit(k, 0))
         return c
 
-    def solo(self, name):
-        c = self.clip({**self.ready, 'x': self.HOME[name]}); c.add(c.last, 200); getattr(type(self), name)(self, c); e = {**self.ready, 'x': c.last['x']}; c.to(e, 5, 50); c.add(e, 260); return c.frames
 
     HOME = dict(flurry=-46, whirl=-10, boomerang=-62, blink=-60, dive=-24)
-
-    def save(self, out, only=None, **k):
-        for n in only or self.CLIPS:
-            if n in self.SKILLS: setattr(self, n, (lambda n=n: self.solo(n)))          # as a clip: start, skill, back to ready
-            super().save(out, [n], **k)
-            if n in self.SKILLS: delattr(self, n)
 
 
 MOVES = Courier                                                                 # px_scene.py looks for this name

@@ -2,6 +2,9 @@
 
   px_scene.py <character folder>          -> <folder>/out/scene.gif, scene-sheet.png  (320x180, all drawn in code)
   px_scene.py <character folder> skills   -> skills.gif, skills-sheet.png: every skill of the folder's moves.py, one after another
+
+A moves class may set, all optional: WIND1 (pose values of the wind-up of the first hit), SPOTS (where the three drones hang),
+REEL (order of the skills), STAGE {skill: x} (start x on the canvas; the canvas ends 194 px in front of x = 0, so long skills need about -76).
 """
 import random
 import sys
@@ -192,7 +195,7 @@ def film(spots=((900, 0),) * 3):
     for f in range(26): p, k = M.run_step(f); F.add(p, 60, 8, **k)
     F.add(M.CROUCH, 60, 4, air=(-.2, -.03))
     for k in range(5): F.add({**M.FLAT, 'flash': parts.ROLES['pale'] if k == 0 else None}, 40, (30, 34, 32, 28, 24)[k], air=(-.6, -.04), snap=1, back=both(M.streak(6, k, 70), puff(-8, k * 1.1, big=1.1)))
-    up = {**M.SKID, 'far_arm': (168, 6), 'blade': 202}
+    up = {**M.SKID, **getattr(M, 'WIND1', dict(far_arm=(168, 6), blade=202))}      # WIND1: a character's own wind-up of the first hit
     F.add(up, 50, 12, back=puff(14, 0, 1)); F.add({**up, 'lean': -9}, 50, 5, back=puff(14, 1.5, 1))
 
     def strike(i, pose, hit, dx, stop, tail, shake, dust, pull):
@@ -231,9 +234,9 @@ class Act:
         for k in range(1, n + 1): self.add(mix(a, pose, ease(k / n)), ms, **kw)
         return self
 
-    def settle(self):
-        """Make the place where the skill ended the new origin."""
-        dx = self.last['x']; self.last = {**self.last, 'x': 0}; self.x += dx
+    def settle(self, x=0):
+        """Make the place where the skill ended the new origin (or put the character at pose value x without moving it in the film)."""
+        dx = self.last['x'] - x; self.last = {**self.last, 'x': x}; self.x += dx
         if self.F: self.F.x += dx; self.F.body.shift(-dx)
 
 
@@ -243,7 +246,9 @@ def skills(c, order):
         c.wave = i
         if c.F: c.F.wave = i
         for f in range(18 if i == 0 else 9): p, k = M.run_step(f); c.add(p, 60, dx=8, **k)
-        c.add({**M.SKID, 'x': 0}, 50, dx=6, back=M.puff(14, 0, 1)); getattr(M, n)(c); c.to({**M.ready, 'x': c.last['x']}, 4, 50); c.add(c.last, 120); c.settle()
+        c.add({**M.SKID, 'x': 0}, 50, dx=6, back=M.puff(14, 0, 1)); h = getattr(M, 'STAGE', {}).get(n, 0)
+        if h: c.settle(h)                                               # a skill that needs more canvas in front of her says so
+        getattr(M, n)(c); c.to({**M.ready, 'x': c.last['x']}, 4, 50); c.add(c.last, 120); c.settle()
     for f in range(14): w = 2 * pi * f / 16; c.add(M.idle_pose(f), 80, air=(-.018 - .016 * sin(w), -.006 * sin(w)))
     return c
 
@@ -259,9 +264,10 @@ def film_skills(out, z=3):
 if __name__ == '__main__':
     OUT = Path(sys.argv[1]) / 'out'; OUT.mkdir(exist_ok=True)
     if 'skills' in sys.argv[2:]: film_skills(OUT); sys.exit()
-    reach = len(M_.parts.WEAPON.strip('\n').split('\n')) - 14
+    reach = len(M_.parts.WEAPON.strip('\n').split('\n')) - M_.look.b['grip'] - 11                    # how far the weapon sticks out of the hand
     k = film().kills                                              # dry run: where the character stands at each hit
-    fr = film(((k[0] + 42 + reach, FLOOR - 46), (k[1] + 40 + reach, FLOOR - 64), (k[2] + 48 + reach, FLOOR - 34))).out; z = 3; big = [f.resize((W * z, H * z), Image.NEAREST) for f, _ in fr]
+    at = getattr(M_, 'SPOTS', ((42 + reach, 46), (40 + reach, 64), (48 + reach, 34)))       # drones: px in front of the character, px above the ground
+    fr = film(tuple((x + dx, FLOOR - up) for x, (dx, up) in zip(k, at))).out; z = 3; big = [f.resize((W * z, H * z), Image.NEAREST) for f, _ in fr]
     big[0].save(OUT / 'scene.gif', save_all=True, append_images=big[1:], duration=[m for _, m in fr], loop=0)
     pick = [4, 27, 29, 34, 36, 38, 43, 45, 47, 52, 55, 57]
     s = Image.new('RGB', (W * 3, H * 4)); [s.paste(fr[min(q, len(fr) - 1)][0], (i % 3 * W, i // 3 * H)) for i, q in enumerate(pick)]

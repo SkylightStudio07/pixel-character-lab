@@ -14,26 +14,42 @@ render every move. Look at each result and correct it; the tools do not judge qu
 | `gen/px_actor.py` | a parts module + a pose -> one sprite (its docstring lists what a parts module holds) |
 | `gen/px_moves.py` | the shared moves and effects |
 | `gen/px_scene.py` | demo film: run, dash, combo against drones |
+| `gen/px_look.py` | enlarge chosen drawings, several characters side by side |
 | `gen/px_measure.py` | measure sprites and compare with a reference range |
 
-Worked examples: `characters/umbrella-courier` (long hair, bow, skirt, umbrella) and `characters/lamp-ronin` (short
-spiky hair, scarf, coat, long sword). They share no drawing and no motion code.
+Worked examples: `characters/umbrella-courier` (long hair, bow, skirt, umbrella), `characters/lamp-ronin` (short spiky hair, scarf,
+coat, long sword) and `characters/gate-lancer` (twin tails, tail coat, spear in two hands, own attack effects). They share no drawing.
+
+Run from the repository root with any Python that has numpy and Pillow (here `.venv/Scripts/python.exe`). Clips are independent, so
+start several builds at once.
+
+```bash
+python characters/<name>/build.py idle              # chosen clips; without names: all
+python gen/px_look.py look.png -z 6 characters/<name>/idle:0 characters/umbrella-courier/idle:0
+python gen/px_look.py look.png -z 3 characters/<name>/attack1:2-7
+python gen/px_scene.py characters/<name>            # out/scene.gif;  add "skills" for out/skills.gif
+python gen/px_measure.py check gen/range_small_action.json characters/<name>/out/idle/00.png
+```
 
 ## Steps
 
 1. **Design sheet first.** Write `DESIGN.md` before any pixel: MUST KEEP features, colour groups, what is invented,
    which parts move most. Study the reference picture part by part; zoom in on the face and check which way the
-   head and the body face.
+   head and the body face. For an original character without a picture, write that everything is invented and add a table of how
+   it differs from the existing characters: hair, outline, grip, hits.
 2. **Reference numbers.** Use native-size sprites of ONE style. `px_measure.py range` makes the target range;
    never mix outlined and outline-free sprites. `gen/range_small_action.json` is the outline-free action range.
-   Video frames and scaled screenshots give mood only.
+   Video frames and scaled screenshots give mood only. Without sprites of your own use that file as it is.
 3. **Draw the grids** in `parts.py`: copy the nearest example and redraw every grid. Keep the head at 16 to 17 rows and
-   the leg at 19 rows unless you also change `BONES`.
-4. **Render and look** at the standing pose at 6x or more on a mid-tone background: `build.py idle`. Fix the face first.
-5. **All moves:** `build.py`, then read every `out/*-sheet.png`. Then `gen/px_scene.py <folder>`.
+   the leg at 19 rows unless you also change `BONES`; the 13 torso and 14 arm rows follow it too. `WEAPON`: first row is the butt,
+   last row the tip. `FOOT`: left column is the sole, last row the toe. Compare 4 or 5 hair palettes in one picture first.
+4. **Render and look** at the standing pose at 6x with `px_look.py`, next to an existing character. Fix the face first.
+5. **All moves:** `build.py`, then look at every clip with `px_look.py -z 3`; attack sheets are too wide to judge whole. Then the film.
 6. **Compare:** `px_measure.py check` on `out/idle/00.png`. Use it to find causes (too much light, too few
-   mid-tones), not as a score to chase. The range came from one game.
-7. **Show the user the GIFs** and ask for the parts they dislike. Add what you learn to "Corrections" below.
+   mid-tones), not as a score to chase. The range came from one game, and the courier herself is flagged as too light. A long
+   weapon distorts height, area and edges.
+7. **Show the user the GIFs** and ask for the parts they dislike. Add what you learn to "Corrections" below,
+   or report it if you may not edit this file.
 
 ## Look
 
@@ -67,9 +83,12 @@ Hair decides whether the character looks like anime. Give it as much time as the
 - **Shine:** one short slanted stroke of about 7 px on the cap, plus the lit edges of the locks. Two matching strokes look like a
   sticker, one continuous arch like a headband.
 - **Fringe:** one nearly plain block that covers the forehead down to the lashes, with one dark wedge (1 px, then 3 px
-  wide) between the eyes, or two for spiky hair. No skin between the clumps: a bare gap in the middle looks like a cap, and single skin pixels look like extra eyes. A lock in front
+  wide) between the eyes, or two for spiky hair. The lash row may show 2 or 3 px of skin between the eyes; the fringe rows above it
+  show none: a bare gap in the middle looks like a cap, and single skin pixels look like extra eyes. A lock in front
   of the ear goes on the `front` layer; do not light it with the pale hair tone, or it looks like skin.
 - **Cap:** at most 17 px wide. Let a loose strand or a dark edge pixel stick out at the front, or the cap turns into a helmet.
+- **Twin tails:** pin one rope on each side of the head. The far one aims sideways with `kink` about 46, so wind can fold it behind the head;
+  the near one gets `wall=1`, so wind from behind does not blow it over the face. A round tie is a rope with a grid, 1 link, `stiff` 1.
 - A bow or hair tie in the accent colour at the root of the back hair gives the head a second shape.
 
 ## Motion
@@ -83,19 +102,31 @@ Hair decides whether the character looks like anime. Give it as much time as the
   a star, two long needles of light and thrown shards on the blade tip. Size without the layers still looks weak.
 - **Slash drawings:** all white for 30 ms, full colour with everything on, tail bitten, thin, dark sliver, crumbs. It wears away from the
   start of the swing, so what is left stays by the blade.
+- **Thrust:** no ring. One long blade of light through the line of the weapon, at least 2.5 x body height long and widest just behind the real tip,
+  with two short shock arcs in front. It wears away from the back. Not an arrow, and no square rear end (`thrust` in the lancer's `moves.py`).
+- **Low rising swing:** start it at about -190 or beyond for a full wheel. A start near -96 leaves a lone fin behind the body.
+- In the white drawing put the accent star behind the pale shape, or it looks like coloured cracks.
 - The body holds the end pose while the smear wears away, then 3 to 6 drawings back to ready.
 - Times: wind-up 40 to 50 ms, white flash 30 ms, wearing 40 to 60 ms each. In a scene hold the second slash drawing 80 to 120 ms
   as hit-stop.
 - **Run:** 8 drawings of 60 ms, body leaning about 25 degrees, head tucked into the shoulders, arms trailing. **Dash:** body almost flat, first
-  drawing one flat pale silhouette.
+  drawing one flat pale silhouette. If the hair in it still hangs, call `c.actor.frame(...)` once before it to lay the hair back.
 - **In a scene** light the sprite (`lit` in `px_scene.py`): mix in a little of the scene's shadow colour and add a 1 px edge on the side of
   the sun, weaker on dark parts. Without it the character looks pasted on. Exported clips stay unlit so the game can light them.
 - Going up pulls cloth down, falling lifts it. Use `air`, not hand-drawn cloth.
+- **What the demo film uses:** the poses `LUNGE`, `RISE`, `SLAM`, `FLAT`, `CROUCH`, `SKID` and `self.slash(**HIT1)` to `HIT3`, but never `hit1` to
+  `hit3`. So a character's own attack effects belong in an override of `slash`. Optional class values: `WIND1` (wind-up of the first hit) and
+  `SPOTS` (where the drones hang).
 
 ## Skills (big moves)
 
 Write them in the character folder as `moves.py`: a subclass of `Moves` with one method per skill and `MOVES = <class>` at the end.
 `characters/umbrella-courier/moves.py` is the example. `px_scene.py <folder> skills` films all of them against drones.
+
+- Class values: `SKILLS` (names, exported as clips too), `HOME` (start x of each clip), `REEL` (order in the film), `STAGE` (start x in the film for
+  a move that needs more room in front). The canvas is 340 x 178 with x = 0 at column 146 and the ground at row 156: 194 px in front.
+- A skill is `def name(self, c)`. Start from `c.last['x']`; add drawings with `c.add(pose, ms, back=, front=, body=, air=, snap=)` and blends with
+  `c.to(pose, n, ms)`. `kill=[(px from x = 0, px above the ground)]` and `shake=` matter only in the film. `paint(...)` turns drawing functions into an effect.
 
 - **One idea each.** List them in `DESIGN.md` first: the idea, the drawing no other move has, the quiet beat, the loud beat. Take the
   ideas from the character's own object and theme, not from a list of generic attacks.
@@ -110,6 +141,7 @@ Write them in the character folder as `moves.py`: a subclass of `Moves` with one
 - **Vanish:** flat silhouette, then a drawing without the body (`hide`) and one line, then a silhouette on the other side. Let the cuts
   arrive after the character has stopped, one new cut per drawing.
 - **Water and debris:** 5 to 8 jets of clearly different height that bend outwards. Many thin parallel spikes look like grass.
+  On dry ground use a flat shape on the floor and shards, with `splash` for 2 drawings at most.
 - Colours stay within `ROLES`, also for ghosts and glow (`tint`, see-through accent).
 
 ## Corrections
@@ -128,7 +160,9 @@ Write them in the character folder as `moves.py`: a subclass of `Moves` with one
 - Long hair falls through the body or between the legs when the character bends: set `drape` (about -1 for the inner lock
   to -8 for the outer ones) so it rests on the back.
 - Hanging hair looks like leaf veins: the light runs along the hair. Light it from the front, `light=(.85, -.5)`; for tufts
-  that point backwards use `(.5, -.85)`.
+  that point backwards use `(.5, -.85)`; for twin tails `(-.2, -1)` near and `(.7, -.75)` far, or their outer sides turn dark.
+- Long tails stick out while standing still: lower `stiff` to .012 to .02. Do not raise `sag`.
+- Two raised hands on a pole cover the face: let go with the near hand, or keep both hands below the chin.
 - Cloth and sleeves look dirty: remove inner fold pixels. Use one shade column on the side away from the light and a
   coloured hem.
 - A scarf looks like fur: keep its grid edges straight for at least 4 rows at a time.
@@ -139,5 +173,6 @@ Write them in the character folder as `moves.py`: a subclass of `Moves` with one
 ## Limits
 
 - Side view facing right only. A back view needs its own `HEAD_BACK` and `TORSO_BACK` grids (see Skills); there is no true front view.
-- One weapon in the far hand. Two-handed grips and guns need a change in `px_actor.py`.
+- One weapon, in the far hand or in both. Two hands: pose values `grip`, `near_grip` and `over` (see `px_actor.py`); a pole standing on the ground:
+  `plant` in the lancer's `moves.py`. Guns need a change in `px_actor.py`.
 - Reference sprites from games stay in `refs/` (not in the repo). Keep only numbers and general rules.
