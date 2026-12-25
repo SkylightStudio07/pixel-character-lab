@@ -5,6 +5,9 @@ description: Make a fast, snappy action-game melee attack for a rigged pixel cha
 
 # Snap attack
 
+For a new character use the `pixel-action` skill, which includes this attack style. This one is for the older
+parametric rigs such as bunny-swordsman/sol-v2.
+
 An attack reads as fast when the swing is never shown. The frame after the ready pose is already the
 follow-through, and the blade's whole path is drawn at once as one flat crescent. Everything after
 that is aftermath: the smear wears away while the body settles back. Implemented in
@@ -51,5 +54,5 @@ The character needs a parametric rig: `build.draw(pose)` and attack poses in `an
 
 ## Output
 
-`out/<name>/NN.png` (RGBA, 60 fps order), `out/<name>.gif` (60 fps preview on a flat backdrop) and
+`out/<name>/NN.png` (RGBA, 60 fps order), `out/<name>.gif` (50 fps preview at true speed; GIF cannot store 60 fps) and
 `out/<name>-strip.png` (every third frame, labelled by frames after the strike).

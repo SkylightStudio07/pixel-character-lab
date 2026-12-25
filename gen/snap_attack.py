@@ -114,6 +114,15 @@ def render(draw, ready, recovery, crescent, *, strike=12, tail=4, size, sprite_a
     return frames
 
 
+def save_gif(images, path):
+    """Write 60 fps RGB frames as a GIF at the right speed.
+
+    GIF delays are whole 1/100 s and most browsers slow a 10 ms delay down to 100 ms, so 60 fps cannot
+    be stored. Dropping every sixth frame and showing the rest for 20 ms keeps the real duration."""
+    keep = [im for i, im in enumerate(images) if i % 6 != 5]
+    keep[0].save(path, save_all=True, append_images=keep[1:], duration=20, loop=0)
+
+
 def save(frames, out_dir, name, bg=(146, 160, 211, 255), zoom=3, strike=12):
     out_dir.mkdir(parents=True, exist_ok=True)
     d = out_dir / name; d.mkdir(exist_ok=True)
@@ -123,7 +132,7 @@ def save(frames, out_dir, name, bg=(146, 160, 211, 255), zoom=3, strike=12):
         im.save(d / f'{i:02}.png')
         b = Image.new('RGBA', (W, H), bg); b.alpha_composite(im)
         gif.append(b.convert('RGB').resize((W * zoom, H * zoom), Image.NEAREST))
-    gif[0].save(out_dir / f'{name}.gif', save_all=True, append_images=gif[1:], duration=1000 // FPS, loop=0)
+    save_gif(gif, out_dir / f'{name}.gif')
     pick = list(range(strike - 1, len(frames), 3))
     sheet = Image.new('RGBA', (W * 5, H * ((len(pick) + 4) // 5)), bg)
     for k, f in enumerate(pick):
