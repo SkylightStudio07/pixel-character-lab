@@ -38,7 +38,15 @@ def paint(*fs):
 
 
 class Clip:
-    def __init__(self, parts, start): self.actor = Actor(parts, start); self.frames = []; self.last = start; self.raw = None
+    def __init__(self, parts, start): self.actor = Actor(parts, start); self.frames = []; self.last = start; self.raw = None; self.scenery = []
+
+    def prop(self, draw, x):
+        """A thing that stands in the scene for the whole move: draw(image) paints it as if x were 0. It is put behind every drawing."""
+        im = Image.new('RGBA', SIZE); draw(im); o = Image.new('RGBA', SIZE); o.paste(im, (round(x), 0)); self.scenery.append(o)
+
+    def staged(self):
+        def under(im): o = Image.new('RGBA', SIZE); [o.alpha_composite(s) for s in self.scenery]; o.alpha_composite(im); return o
+        return [(under(im), ms) for im, ms in self.frames] if self.scenery else self.frames
 
     def add(self, pose, ms, back=None, front=None, body=None, shake=0, kill=(), **kw):
         """back, front: effects behind and over the body. body: drawing that replaces the actor for this step. shake and kill matter only in a scene."""
@@ -216,7 +224,7 @@ class Moves:
 
     def solo(self, name):
         """A big move as a clip of its own: ready, the move, back to ready."""
-        c = self.clip({**self.ready, 'x': self.HOME.get(name, 0)}); c.add(c.last, 200); getattr(self, name)(c); e = {**self.ready, 'x': c.last['x']}; c.to(e, 5, 50); c.add(e, 260); return c.frames
+        c = self.clip({**self.ready, 'x': self.HOME.get(name, 0)}); c.add(c.last, 200); getattr(self, name)(c); e = {**self.ready, 'x': c.last['x']}; c.to(e, 5, 50); c.add(e, 260); return c.staged()
 
     def save(self, out, only=None, bg=BG, zoom=4):
         for n in only or self.CLIPS + self.SKILLS:

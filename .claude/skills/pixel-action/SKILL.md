@@ -175,7 +175,7 @@ Hair decides whether the character looks like anime. Give it as much time as the
 ## Skills (big moves)
 
 Write them in the character folder as `moves.py`: a subclass of `Moves` with one method per skill and `MOVES = <class>` at the end.
-`characters/umbrella-courier/moves.py` is the loud example, `characters/umbrella-courier-small/moves.py` the quiet one (walk, guard, pogo, glide, rest). `px_scene.py <folder> skills` films all of them against drones.
+`characters/umbrella-courier/moves.py` is the loud example, `characters/umbrella-courier-small/moves.py` the quiet one (walk, guard, pogo, glide, swing, rest). `px_scene.py <folder> skills` films all of them against drones.
 
 - Class values: `SKILLS` (names, exported as clips too), `HOME` (start x of each clip), `REEL` (order in the film), `STAGE` (start x in the film for
   a move that needs more room in front), method `travel` (how she gets to the next skill in the film, for example on foot). The canvas is 340 x 178 with x = 0 at column 146 and the ground at row 156: 194 px in front.
@@ -249,6 +249,10 @@ Found with an outside reviewer in three rounds; each one was visible at normal s
   about 5 degrees from upright or level makes its edge ragged at this size: keep the sway inside that, or draw a tilted grid.
 - A ring round an opening umbrella looks like a flying saucer: let a few short drops fly off the rim instead. Shock rings in front of the body: draw only the
   half that faces the enemy.
+- Hanging and swinging: solve the pose first, then move the whole body so that the hook sits in the ring (`hung` in the small courier's `moves.py`; `over` does the same for the
+  tip of the weapon). Arm and weapon in one straight line, legs late behind the swing, at most 45 degrees in front. Trail: thin arcs; a filled one is a surfboard.
+- A thing the character hangs from, sits on or stands on: `c.prop(draw, x)` at the start of the move. It stands in the clip and in the film; the film's own lamps scroll at another speed.
+- Sitting with stretched legs: give both legs nearly the same angles, or the boots turn into noise.
 - Walking cane: hold the tip on one spot of the ground while the body passes (`cane` in the small courier's `moves.py`) and lift it before it reaches the feet.
 - Dust looks like litter: use the shaded tones instead of white (`puff`) and leave out the smallest blobs (`SPECK`).
 

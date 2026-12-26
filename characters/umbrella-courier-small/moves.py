@@ -1,8 +1,8 @@
-"""The shared action set, sized for a body of 35 px, and five quiet moves for a game about walking through the night:
-walk (cane), guard (umbrella as a shield), pogo (bouncing on heads), glide (umbrella as a parachute), rest (sitting under it)."""
+"""The shared action set, sized for a body of 35 px, and six quiet moves for a game about walking through the night:
+walk (cane), guard (umbrella as a shield), pogo (bouncing on heads), glide (umbrella as a parachute), swing (from a street lamp), rest (sitting under it)."""
 from math import atan2, cos, degrees, hypot, pi, sin
 
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 from px_actor import CX, GROUND, SIZE
 from px_moves import FAN, FAN_LOW, FAN_UP, Moves, both, paint
@@ -14,8 +14,9 @@ WALK = [  # thigh, knee, foot pitch of one leg through a whole step; the other l
 
 class Small(Moves):
     CLIPS = Moves.CLIPS[:1] + ['walk'] + Moves.CLIPS[1:]
-    SKILLS = 'guard pogo glide rest'.split()
-    HOME = dict(guard=-40, pogo=-50, glide=-50)
+    SKILLS = 'guard pogo glide swing rest'.split()
+    REEL = 'guard pogo swing rest'.split()                                       # swing ends in a glide
+    HOME = dict(guard=-40, pogo=-50, glide=-50, swing=-96)
     LIGHT = dict(sun='#dbe6ff', shade='#33407e', mood=.12)                       # moonlight on her in the film
     MOOD = dict(sun='#ccd6f3', halo='#31427c', halo1='#4a5e9e', sky0='#141a3e', sky1='#1c2752', sky2='#273668', sky3='#34467c', sky4='#4a5f96', far='#2c3a6c', far2='#24305e',
                 c1='#212c58', c2='#1c264f', c3='#2b3868', rib='#182045', dock='#232d58', dock1='#8798d2', dock2='#161c3c', sea='#25325f')
@@ -32,7 +33,7 @@ class Small(Moves):
         self.SHIELD = P(lean=16, near_leg=(-40, 16, 20), far_leg=(50, 66, 0), far_arm=(86, 16), blade=90, grip=9, weapon='SHIELD', near_arm=(-30, 40), head=(0, 1))
         self.DROP = P(look='down', lean=5, near_leg=(-30, 90, 50), far_leg=(60, 112, 20), far_arm=(34, -10), blade=2, near_arm=(-60, -10), head=(-1, 1))
         self.SPRING = P(look='up', lean=-10, near_leg=(-40, 20, 50), far_leg=(30, 16, 40), far_arm=(80, 24), blade=76, near_arm=(-120, -10))
-        self.SIT = P(look='up', lean=-9, near_leg=(98, 24, -60), far_leg=(92, 8, -60), far_arm=(36, 112), blade=184, grip=1, weapon='OPEN', near_arm=(-34, 8))
+        self.SIT = P(look='up', lean=-9, near_leg=(94, 6, -62), far_leg=(96, 6, -62), far_arm=(36, 112), blade=184, grip=1, weapon='OPEN', near_arm=(-34, 8))
 
     SPECK = 1.5
 
@@ -154,13 +155,61 @@ class Small(Moves):
         rise = self.p(look='up', lean=6, near_leg=(-26, 16, 60), far_leg=(50, 92, 20), near_arm=(-34, 10), far_arm=(140, 20), blade=172)
         for k, h in enumerate((14, 28, 38, 43)): c.add({**rise, 'x': x + 4 * k + 3, 'air': h}, 40, air=(-.06, .10 - .03 * k), back=self.puff(x - 4, k))
         g = self.HANG; X = x + 17; c.add({**g, 'weapon': 'HALF', 'x': X, 'air': 45}, 50, air=(-.02, -.04)); c.add({**g, 'x': X + 1, 'air': 46}, 60, air=(0, -.10), snap=1, front=paint(self.pop(0))); n = 18
+        self.sink(c, X, 46, n, pop=1); return c
+
+    def sink(self, c, X, h, n, pop=1):
+        """Hanging from the open umbrella: down from h px in n drawings, from side to side, then the landing."""
+        g = self.HANG
         for k in range(n):
             u = (k + 1) / n; s = sin(2 * pi * k / 9); v = cos(2 * pi * k / 9)
-            p = {**g, 'look': 'up' if k < 4 else 'level' if k < 13 else 'down', 'x': X + 2 + 2.6 * k + 3 * s, 'air': 46 - 38 * u ** 1.15, 'lean': 3 - 7 * v, 'blade': 180 - 5 * v, 'near_leg': (-10 + 14 * v, 36 + 8 * s, 40), 'far_leg': (22 + 12 * v, 48 - 10 * s, 30), 'near_arm': (-34 + 12 * s, 20)}
-            c.add(p, 90, air=(-.03 - .05 * v, -.075), snap=5, front=paint(self.pop(k + 1)) if k < 2 else None)
-        L = {**g, 'look': 'down', 'x': X + 51, 'air': 0, 'lean': 10, 'near_leg': (-14, 40, 0), 'far_leg': (38, 56, 0), 'far_arm': (122, 44)}
-        c.add(L, 80, air=(0, -.06), back=both(self.puff(X + 57, 0, 1, .8), self.puff(X + 45, 0, -1, .8))); c.add({**L, 'look': 'level', 'lean': 5, 'near_leg': (-10, 18, 0), 'far_leg': (22, 26, 0)}, 90, back=both(self.puff(X + 57, 1.6, 1, .8), self.puff(X + 45, 1.6, -1, .8)))
-        c.add({**L, 'look': 'level', 'lean': 2, 'near_leg': (-7, 4, 0), 'far_leg': (12, 8, 0), 'far_arm': (110, 50), 'weapon': 'HALF'}, 70); return c
+            p = {**g, 'look': 'up' if k < 4 else 'level' if k < 13 else 'down', 'x': X + 2 + 2.6 * k + 3 * s, 'air': h - (h - 8) * u ** 1.15, 'lean': 3 - 7 * v, 'blade': 180 - 5 * v, 'near_leg': (-10 + 14 * v, 36 + 8 * s, 40), 'far_leg': (22 + 12 * v, 48 - 10 * s, 30), 'near_arm': (-34 + 12 * s, 20)}
+            c.add(p, 90, air=(-.03 - .05 * v, -.075), snap=5, front=paint(self.pop(k + pop)) if k < 2 else None)
+        L = {**g, 'look': 'down', 'x': X + 4.2 + 2.6 * n, 'air': 0, 'lean': 10, 'near_leg': (-14, 40, 0), 'far_leg': (38, 56, 0), 'far_arm': (122, 44)}
+        c.add(L, 80, air=(0, -.06), back=both(self.puff(X + 10.2 + 2.6 * n, 0, 1, .8), self.puff(X - 1.8 + 2.6 * n, 0, -1, .8))); c.add({**L, 'look': 'level', 'lean': 5, 'near_leg': (-10, 18, 0), 'far_leg': (22, 26, 0)}, 90, back=both(self.puff(X + 10.2 + 2.6 * n, 1.6, 1, .8), self.puff(X - 1.8 + 2.6 * n, 1.6, -1, .8)))
+        c.add({**L, 'look': 'level', 'lean': 2, 'near_leg': (-7, 4, 0), 'far_leg': (12, 8, 0), 'far_arm': (110, 50), 'weapon': 'HALF'}, 70)
+
+    # --- swing -------------------------------------------------------------------------------------------
+    def lamp(self, up):
+        """A street lamp she can hang from: a post, an arm to the right, a brass ring at x = 0, `up` px above the ground."""
+        c = {k: rgb(v) for k, v in self.parts.PALETTE.items()}
+        def f(im):
+            d = ImageDraw.Draw(im); y = GROUND - up - 7; box = lambda x0, y0, x1, y1, k: d.rectangle([CX + x0, y0, CX + x1, y1], fill=c[k])
+            for r, a in ((17, 26), (9, 56)): h = Image.new('RGBA', SIZE); ImageDraw.Draw(h).ellipse([CX + 15 - r, y + 3 - r, CX + 15 + r, y + 3 + r], fill=c['g'][:3] + (a,)); im.alpha_composite(h)
+            box(-15, y + 3, -13, GROUND - 1, 'M'); box(-13, y + 3, -13, GROUND - 1, 'v'); box(-17, GROUND - 6, -11, GROUND - 1, 'M'); box(-11, GROUND - 6, -11, GROUND - 1, 'v'); box(-18, GROUND - 2, -10, GROUND - 1, 'M')
+            box(-14, y + 1, 20, y + 2, 'M'); box(-13, y, 19, y, 'v'); box(-15, y + 1, -13, y + 3, 'M'); box(-12, y + 3, -10, y + 4, 'M'); box(-10, y + 3, -8, y + 3, 'M')
+            box(10, y + 3, 20, y + 3, 'M'); box(11, y + 4, 19, y + 5, 'g'); box(13, y + 4, 17, y + 4, 'W')
+            box(0, y + 3, 0, y + 4, 'M'); [box(*q, 'g') for q in ((-1, y + 5, 1, y + 5), (-2, y + 6, -2, y + 8), (2, y + 6, 2, y + 8), (-1, y + 9, 1, y + 9))]
+        return f
+
+    def hung(self, a, R, **k):
+        """Hanging from the ring R by the handle, a degrees behind it (negative: in front). The pose is moved until the hook sits in the ring."""
+        p = self.p(weapon='HOOK', grip=1, lean=a * .8, far_arm=(174 - a, 8), blade=180 - a, head=(-1, 1) if a > 15 else (0, 0), **k); q = self.look.solve({**p, 'x': 0, 'air': 0})
+        return {**p, 'x': R[0] - (q['tip'][0] - CX), 'air': R[1] - 1 - (GROUND - q['tip'][1])}
+
+    def swing(self, c):
+        """A leap, the handle catches a street lamp, she swings through under it, lets go and sails on under the open umbrella."""
+        x = c.last['x']; C = self.c; R = (x + 58, 80); c.prop(self.lamp(R[1]), R[0]); O = (CX + R[0], GROUND - R[1])
+        def trail(a0, a1):
+            """Three thin arcs behind her feet and coat. A filled one looks like a surfboard."""
+            def f(im, q):
+                d = ImageDraw.Draw(im)
+                for r, u0, u1, k in ((48, 0, .8, 'accent'), (43, .3, .9, 'pale'), (37, .1, .6, 'deep')):
+                    p = [down(-(a0 + (a1 - a0) * (u0 + (u1 - u0) * i / 12)), r, O) for i in range(13)]; d.line([(round(X), round(Y)) for X, Y in p], fill=C[k])
+            return paint(f)
+        rise = self.p(look='up', weapon='HOOK', grip=1, lean=14, near_leg=(-34, 16, 60), far_leg=(44, 88, 20), near_arm=(-40, 14), far_arm=(118, 34), blade=140); catch = self.hung(44, R, look='up', near_leg=(-40, 30, 50), far_leg=(-8, 62, 40), near_arm=(-70, 10))
+        c.add({**self.DIP, 'x': x}, 60)
+        for k, u in enumerate((.35, .68, .92)): c.add({**rise, 'x': x + (catch['x'] - x) * u, 'air': catch['air'] * (1 - (1 - u) ** 2), 'blade': (120, 134, 142)[k]}, 40, air=(-.14, .10 - .03 * k), back=self.puff(x - 4, k))
+        glint = lambda k: paint(lambda im, q: (burst(im, O, 6 - 2 * k, C['accent'], 3, 6), burst(im, O, 4 - 2 * k, C['pale'], 1, 6)))
+        c.add(catch, 40, snap=1, air=(-.10, .02), front=glint(0)); c.add(self.hung(47, R, look='level', near_leg=(-52, 34, 50), far_leg=(-22, 60, 40), near_arm=(-76, 10)), 80, air=(-.02, -.02), front=glint(1))      # the quiet beat
+        A = (34, 12, -12, -32, -42); L = (((-54, 30, 50), (-30, 52, 40)), ((-40, 26, 44), (-20, 46, 40)), ((-4, 14, 40), (18, 30, 36)), ((28, 8, 30), (52, 20, 20)), ((44, 12, 20), (68, 34, 10)))
+        for k, a in enumerate(A):
+            old = ((44,) + A)[max(0, k - 1)]
+            c.add(self.hung(a, R, look='level' if k < 3 else 'up', near_leg=L[k][0], far_leg=L[k][1], near_arm=(-66 + 6 * k, 14)), (50, 40, 40, 50, 60)[k], air=((-.10, 0), (-.30, .02), (-.34, .04), (-.20, .10), (-.05, .06))[k], back=trail(old + 6, a + 4) if 0 < k < 4 else None)
+        top = self.hung(-45, R, look='up', near_leg=(48, 18, 20), far_leg=(74, 44, 10), near_arm=(-34, 14)); c.add(top, 80, air=(.02, .01))
+        X, h = top['x'], top['air']; fly = self.p(look='up', lean=-14, near_leg=(20, 30, 40), far_leg=(56, 50, 20), near_arm=(-80, 0), far_arm=(110, 30), blade=150)
+        c.add({**fly, 'weapon': 'HOOK', 'grip': 1, 'x': X + 7, 'air': h + 7}, 40, air=(-.10, -.02), front=glint(0)); c.add({**fly, 'lean': -8, 'blade': 172, 'x': X + 13, 'air': h + 11}, 50, air=(-.08, -.03))
+        c.add({**self.HANG, 'weapon': 'HALF', 'x': X + 17, 'air': h + 12}, 50, air=(-.04, -.05)); c.add({**self.HANG, 'x': X + 19, 'air': h + 12}, 60, air=(-.02, -.10), snap=1, front=paint(self.pop(0)))
+        self.sink(c, X + 19, h + 12, 14); return c
 
     # --- rest --------------------------------------------------------------------------------------------
     def motes(self, t):
@@ -177,7 +226,7 @@ class Small(Moves):
         x = c.last['x']; low = self.p(x=x, look='down', lean=22, near_leg=(40, 96, 0), far_leg=(66, 104, 0), far_arm=(30, 60), blade=60, near_arm=(-20, 10), head=(0, 1)); s = {**self.SIT, 'x': x - 3}
         c.to(low, 2, 80); c.add({**s, 'lean': 4, 'look': 'level', 'near_leg': (84, 50, -30), 'far_leg': (84, 40, -30), 'weapon': 'WEAPON', 'grip': None, 'blade': 150}, 90, air=(0, -.04)); c.add({**s, 'weapon': 'HALF', 'look': 'level', 'lean': -4}, 80); c.add(s, 80, front=paint(self.pop(0)))
         for k in range(n):
-            w = 2 * pi * k / 17; c.add({**s, 'lean': -9 + .9 * sin(w), 'blade': 184 + 1.2 * sin(w - .8), 'near_leg': (98 + 2 * sin(w), 24, -60 + (14 if k % 17 in (6, 8) else 0)), 'eye': 'shut' if k % 17 == 12 else 'open'}, 100, air=(-.02 - .02 * sin(w), 0), front=self.motes(k))
+            w = 2 * pi * k / 17; c.add({**s, 'lean': -9 + .9 * sin(w), 'blade': 184 + 1.2 * sin(w - .8), 'near_leg': (94, 6, -62 + (14 if k % 17 in (6, 8) else 0)), 'eye': 'shut' if k % 17 == 12 else 'open'}, 100, air=(-.02 - .02 * sin(w), 0), front=self.motes(k))
         c.add({**s, 'weapon': 'HALF', 'look': 'level'}, 80); c.add({**s, 'lean': 4, 'look': 'level', 'near_leg': (84, 50, -30), 'far_leg': (84, 40, -30), 'weapon': 'WEAPON', 'grip': None, 'blade': 60, 'far_arm': (30, 60)}, 80); c.to({**low, 'x': x}, 1, 80); return c
 
     # --- film --------------------------------------------------------------------------------------------
@@ -188,7 +237,7 @@ class Small(Moves):
             c.to({**self.ready, 'x': 0}, 2, 70)
         else:
             for f in range(12): p, k = self.run_step(f); c.add(p, 60, dx=6.5, **k)
-            c.add({**self.SKID, 'x': 0}, 60, dx=4, back=self.puff(14, 0, 1))
+            if name != 'swing': c.add({**self.SKID, 'x': 0}, 60, dx=4, back=self.puff(14, 0, 1))           # into the swing she runs without stopping
 
 
 MOVES = Small

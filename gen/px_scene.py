@@ -145,7 +145,7 @@ def lit(im, sun='#ffe0ae', shade='#5a4a78', mood=.13):
 
 class Film:
     def __init__(self, spots):
-        self.kills = []; self.body = Actor(parts, M_.run_pose(0)); self.last = M_.run_pose(0); self.x = 62.; self.cam = -36.; self.out = []; self.t = 0; self.shake = 0; self.raw = None; self.wave = 0
+        self.props = []; self.kills = []; self.body = Actor(parts, M_.run_pose(0)); self.last = M_.run_pose(0); self.x = 62.; self.cam = -36.; self.out = []; self.t = 0; self.shake = 0; self.raw = None; self.wave = 0
         self.sky = sky(); self.layers = [(strip(700, cranes), .15), (strip(1100, boxes), .45), (strip(1700, lamps), .8), (strip(1700, dock), 1.)]
         self.dr = [dict(x=x, y=y, st='fly', t=0, ph=i) for i, (x, y) in enumerate(spots)]
         self.im, self.hit = drone_img(), drone_img(True); self.cut = halves(self.im)
@@ -162,7 +162,11 @@ class Film:
         self.cam += (self.x - 160 + lead - self.cam) * min(1, ms / 170); self.shake = shake
         sx = (-1) ** len(self.out) * shake; cam = round(self.cam); f = self.sky.copy()
         for l, k in self.layers[:-1]: f.alpha_composite(l.crop((round(cam * k) + 60 + sx, 0, round(cam * k) + 60 + W + sx, H)))
-        act = Image.new('RGBA', (W, H)); top = Image.new('RGBA', (W, H)); self.drones(act, top, cam - sx, ms)
+        act = Image.new('RGBA', (W, H)); top = Image.new('RGBA', (W, H))
+        for x, im in self.props:                                                        # things a skill hangs from or stands on
+            a = round(x) - cam - CX + sx
+            if -SIZE[0] < a < W: act.alpha_composite(im.crop((max(0, -a), GROUND - FLOOR - 1, *SIZE)), (max(0, a), 0))
+        self.drones(act, top, cam - sx, ms)
         px = round(self.x) - cam - CX + sx; py = FLOOR - GROUND + 1; act.alpha_composite(spr.crop((max(0, -px), max(0, -py), *SIZE)), (max(0, px), max(0, py))); act.alpha_composite(top)
         f.alpha_composite(self.layers[-1][0].crop((cam + 60 + sx, 0, cam + 60 + W + sx, H)))
         ref = act.crop((0, FLOOR - 19, W, FLOOR + 1)).transpose(Image.FLIP_TOP_BOTTOM)          # wet floor: squeezed, faint, broken rows
@@ -224,7 +228,10 @@ def film(spots=((900, 0),) * 3):
 class Act:
     """Runs a skill inside the film. Without a film it only notes where the skill will need drones."""
 
-    def __init__(self, film=None): self.F = film; self.x = 62.; self.last = M_.run_pose(0); self.raw = Image.new('RGBA', SIZE); self.spots = []; self.n = 0; self.wave = 0
+    def __init__(self, film=None): self.F = film; self.x = 62.; self.last = M_.run_pose(0); self.raw = Image.new('RGBA', SIZE); self.spots = []; self.props = []; self.n = 0; self.wave = 0
+
+    def prop(self, draw, x):
+        im = Image.new('RGBA', SIZE); draw(im); self.props.append((self.x + x, im))
 
     def add(self, pose, ms, back=None, front=None, kill=(), dx=0, **kw):
         self.x += dx; self.spots += [(self.x + a - 10, FLOOR - up - 8, self.wave) for a, up in kill]
@@ -261,7 +268,7 @@ def skills(c, order):
 
 
 def film_skills(out, z=3):
-    order = getattr(M_, 'REEL', M_.SKILLS); F = Film(()); spots = skills(Act(), order).spots
+    order = getattr(M_, 'REEL', M_.SKILLS); F = Film(()); dry = skills(Act(), order); spots = dry.spots; F.props = dry.props
     F.dr = [dict(x=x, y=y, st='fly', t=0, ph=i, wave=g, age=0) for i, (x, y, g) in enumerate(spots)]; skills(Act(F), order); fr = F.out
     big = [f.resize((W * z, H * z), Image.NEAREST) for f, _ in fr]; big[0].save(out / 'skills.gif', save_all=True, append_images=big[1:], duration=[m for _, m in fr], loop=0)
     s = Image.new('RGB', (W * 6, H * -(-len(fr) // 12))); [s.paste(fr[q][0], (i % 6 * W, i // 6 * H)) for i, q in enumerate(range(0, len(fr), 2))]; s.save(out / 'skills-sheet.png')
