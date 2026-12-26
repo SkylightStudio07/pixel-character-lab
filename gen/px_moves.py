@@ -77,13 +77,15 @@ class Moves:
     def clip(self, start=None): return Clip(self.parts, start or self.ready)
 
     # --- effects ---------------------------------------------------------------------------------------
+    SPECK = .6                             # dust blobs with a smaller radius are left out
+
     def puff(self, x, age, side=-1, big=1.):
         """Dust: a few flat blobs that shrink and rise. x is measured from the canvas centre line."""
         def f(q):
             im = Image.new('RGBA', SIZE); d = ImageDraw.Draw(im)
             for i, (dx, r) in enumerate(((0, 3.4), (5, 2.6), (9, 1.8), (13, 1.1))):
                 r = r * big * (1 - age / 5); cx = CX + x + side * (dx * big + age * 2.2 * (1 + i * .3)); cy = GROUND - r - age * (.4 + .3 * i)
-                if r > .6: d.ellipse([round(cx - r), round(cy - r * .8), round(cx + r), round(min(GROUND - 1, cy + r * .8))], fill=self.c['mid' if i % 2 else 'pale'])
+                if r > self.SPECK: d.ellipse([round(cx - r), round(cy - r * .8), round(cx + r), round(min(GROUND - 1, cy + r * .8))], fill=self.c['mid' if i % 2 else 'pale'])
             return im
         return f
 

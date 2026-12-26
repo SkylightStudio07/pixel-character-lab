@@ -4,7 +4,7 @@
   px_scene.py <character folder> skills   -> skills.gif, skills-sheet.png: every skill of the folder's moves.py, one after another
 
 A moves class may set, all optional: WIND1 (pose values of the wind-up of the first hit), SPOTS (where the three drones hang),
-MOOD {colour name of T: '#rrggbb'} (another time of day), LIGHT dict(sun, shade, mood) for lit(), REEL (order of the skills), STAGE {skill: x} (start x on the canvas; the canvas ends 194 px in front of x = 0, so long skills need about -76).
+MOOD {colour name of T: '#rrggbb'} (another time of day; halo and halo1 add a stepped glow to moon and lamps), LIGHT dict(sun, shade, mood) for lit(), REEL (order of the skills), STAGE {skill: x} (start x on the canvas; the canvas ends 194 px in front of x = 0, so long skills need about -76).
 """
 import random
 import sys
@@ -67,6 +67,7 @@ def strip(w, f):
 def sky():
     im = Image.new('RGBA', (W, H), T['sky0']); d = ImageDraw.Draw(im)
     for y, k in ((34, 'sky1'), (62, 'sky2'), (88, 'sky3'), (108, 'sky4')): d.rectangle([0, y, W, H], fill=T[k])
+    if 'halo' in T: [d.ellipse([206 - g, 58 - g, 266 + g, 118 + g], fill=T[k]) for g, k in ((18, 'halo'), (8, 'halo1'))]     # stepped glow round the moon
     d.ellipse([206, 58, 266, 118], fill=T['sun'])
     for y, x0, x1, k in ((66, 190, 250, 'sky2'), (70, 214, 284, 'sky2'), (92, 176, 238, 'sky3'), (96, 200, 292, 'sky3'), (30, 40, 120, 'sky1'), (27, 60, 98, 'sky1'), (58, 10, 90, 'sky2'), (55, 30, 66, 'sky2')):
         d.rectangle([x0, y, x1, y + 2], fill=T[k])
@@ -103,8 +104,9 @@ def boxes(d, r, w):
 
 def lamps(d, r, w):
     for x in range(60, w, 210):
+        if 'halo' in T: [d.ellipse([x - 10 - r, 42 - r, x - 10 + r, 42 + r], fill=T['lamp'][:3] + (a,)) for r, a in ((17, 26), (9, 56))]
         d.rectangle([x, 40, x + 1, FLOOR], fill=T['d']); d.rectangle([x - 12, 39, x + 1, 40], fill=T['d']); d.rectangle([x - 14, 41, x - 6, 42], fill=T['lamp'])
-        d.rectangle([x + 40, 86, x + 41, FLOOR], fill=T['d']); d.rectangle([x + 22, 70, x + 72, 86], fill=T['d']); d.rectangle([x + 23, 71, x + 71, 85], outline=C['deep']); text(d, x + 27, 75, 'PIER 04', C['accent'])
+        d.rectangle([x + 40, 86, x + 41, FLOOR], fill=T['d']); d.rectangle([x + 22, 70, x + 72, 86], fill=T['d']); d.rectangle([x + 23, 71, x + 71, 85], outline=C['deep']); text(d, x + 27, 75, 'PIER 04', C['deep' if 'halo' in T else 'accent'])
 
 
 def dock(d, r, w):

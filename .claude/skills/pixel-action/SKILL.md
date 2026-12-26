@@ -30,16 +30,17 @@ Choose one before drawing and keep it for the whole game; never mix them in one 
 |---|---|---|
 | For | action close to the camera, big effects | calm or exploring games, wide views, dark scenes |
 | Height without bow, build | 48 px, about 2.7 heads, slim | 35 px, 2.5 heads, soft |
-| Head grid | 18 rows, cap 17 to 18 px wide | 14 rows, cap 14 px wide |
+| Head grid | 18 rows, cap 17 to 18 px wide | 15 rows, cap 15 px wide |
 | Face | 10 px wide, 6 rows, turned the way she moves | 8 px wide, 4 rows, nearly frontal |
 | Lash | 4 px near, 2 px far, very dark shade of the eye colour, 1 px drop at the back | 3 px near with a 1 px drop at the back, 2 px far, near-black |
-| Iris | 2 px wide, 4 rows: dark, dark, mid, light from top to bottom, white behind it | 1 px wide, 2 rows, dark, 1 px of white behind each pupil |
-| Fringe | swept in two dark steps, one short shine | plain block, no shine, two dark steps; a dark vertical edge frames the face on both sides |
-| Hair | light, base, shade | base and shade, plus one darker violet for the inside |
+| Iris | 2 px wide, 4 rows: dark, dark, mid, light from top to bottom, white behind it | 1 px wide, 2 rows: near-black, then the eye colour; 1 px of white behind each pupil |
+| Fringe | swept in two dark steps, one short shine | plain block, no shine, one dark wedge; a parting line behind and a shaded lock in front frame the face |
+| Hair | light, base, shade | three broad flat bands: base next to the body, shade, darkest violet outside |
 | Shades | same hue, darker | shifted to violet and blue |
+| Clothes | see Look | upright columns of value: light near sleeve, mid front, one dark line for the opening; legs 3 px wide with a 2 px strap at the boot |
 | Bones | the defaults | thigh 6, shin 7, foot 4, upper 5, fore 4, torso 9 |
 | Slash radius | 57, 62, 70 | 40, 41, 48 |
-| Film | dusk (default) | night: `MOOD` and `LIGHT` in `moves.py`; the cool 1 px light edge comes from the scene |
+| Film | dusk (default) | night: `MOOD` and `LIGHT` in `moves.py`, with `halo` and `halo1` for stepped rings round moon and lamps; the cool 1 px light edge comes from the scene |
 
 Shared by both: no outline, no mouth, no blush, no nose, 13 to 16 colours, hair as locks on ropes, the whole Motion section.
 
@@ -83,7 +84,8 @@ python gen/px_measure.py check gen/range_small_action.json characters/<name>/out
   all over was the main fault of the first version. In style 1 keep the bright pixels of the far eye 1 px away from the front edge
   of the face, or they look like a tear. If the eye colour is as light as the skin (amber), make every row dark.
 - **Both eyes look ahead:** the white lies behind the pupil in the near eye and in the far eye. White on the outer side of both turns the pupils
-  towards each other; at this size she then looks past the enemy. Keep 1 px of skin between the far pupil and the dark hair in front of it.
+  towards each other; at this size she then looks past the enemy. Keep 1 px of skin between the far pupil and the dark hair in front of it,
+  and in style 2 shade that pixel: lit skin there reads as the white of the eye and turns the far eye inwards.
 - **A face of her own.** These numbers were counted from faces drawn in the style of known games, so following them to the letter gives a face
   that looks borrowed: straight lash bar over both eyes, nearly frontal white face, plain blunt fringe. Keep the sizes, change the build: turn the face
   the way she moves, give the lash its own shape (a 1 px drop at the back in the
@@ -209,6 +211,22 @@ Write them in the character folder as `moves.py`: a subclass of `Moves` with one
 - A wind-up blade is hidden by the head: point it at about 200 degrees (up and slightly back). The hand itself slips behind a bigger head:
   bend the elbow, `far_arm=(146, 22)` instead of `(168, 6)`, so the grip stays in front of the fringe.
 - GIF delays: multiples of 10 ms and at least 20 ms, or browsers play them slowly. `save_clip` refuses others.
+
+## Corrections for small sprites on a dark scene
+
+Found with an outside reviewer in three rounds; each one was visible at normal size.
+
+- The coat sinks into the night: make its mid tone clearly lighter than the background and keep the darkest tone for openings and the far sleeve. Then calm
+  the scene, not the character: darker, flatter boxes (`c1`, `c2`, `rib` in `MOOD`) and dim signs.
+- Back hair looks like a zebra: one flat tone per rope (`tone='kkk'`), three ropes, dark outside. Stripes inside a lock are only for the big style.
+- Ribbon tails over the hair look like scratches: at least 3 px wide, 5 to 7 px long, along the outer edge. The bow is a grid on a stiff rope with 1 link.
+- The tie under the chin looks like drool: first a white collar, then the tie, short and half in shade.
+- Cuff, hand, hem and tights melt into one pale patch: end the sleeve 1 px earlier and make the hem under the hand dark.
+- A pale weapon trailing behind pale legs looks like a third leg: point it ahead in the run (`run_pose`).
+- The weapon floats beside the hand: a dark shaft disappears on a dark scene. Give the shaft the metal colour.
+- Dust looks like litter: use the shaded tones instead of white (`puff`) and leave out the smallest blobs (`SPECK`).
+- Asking a second model for a review helps most with a side-by-side picture, a request for exact places and colours, and scores each round. Check its claims against the
+  pixels before changing anything, and write down what stays on purpose.
 
 ## Limits
 

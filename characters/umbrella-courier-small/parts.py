@@ -1,13 +1,13 @@
 """Hand-drawn grids. Limbs and cloth run top to bottom along the bone; right columns are the front."""
 PALETTE = dict(
-    L='#f2c6c6', b='#d8959f', k='#985879', K='#643c66',
-    s='#fbdfd3', d='#dc9f98', D='#9a5a6c',
-    n='#5a69a6', N='#384275', O='#1d1c38',
-    W='#eceffa', w='#a5add4',
-    t='#5adccb', T='#267d96', X='#1b2a4c',
-    g='#e0a24e')
-FAR = dict(n='N', N='O', W='w', s='d', d='D')
-FAR_LEG = dict(W='w', w='n', N='O', n='N')
+    L='#f3bfc4', b='#de8c9d', k='#a6547d', K='#6a3465',
+    s='#ffe4d6', d='#dfa093', D='#a35f74',
+    n='#788fd3', N='#4860a6', O='#2a3768',
+    W='#eef3ff', w='#b4c1e2', v='#7484b0',
+    t='#5cd6c4', T='#267e8c', X='#1a2246', E='#261a3c',
+    g='#e6b255', G='#a87646')
+FAR = dict(n='N', N='O', W='w', w='v', s='d', d='D')
+FAR_LEG = dict(W='w', w='v', N='O', n='N')
 ROLES = dict(pale='W', mid='w', accent='t', deep='T')
 
 HEAD = '''
@@ -15,16 +15,17 @@ HEAD = '''
 ...bbbbbbbbbb....
 ..bbbbbbbbbbbb...
 .bbbbbbbbbbbbbb..
-.bbbbbbbbbbbbbb..
-.bbbbbbbbbbbbbb..
-.kbbbbbbbbbbbbk..
-.kbbbbbkbbbbkbk..
-.kbbkbbkkbbbkkkb.
-.kbkkdOOOdOOdkkb.
-.kkbkOWXssWXsk...
-..kbksWTssWTsk...
-..kbkdssssssdk...
-...kkkddddd......'''
+.bbkbbbbbbbbbbb..
+.bbkbbbbbbbbbbbb.
+.bbkbbbbbbbbbbbb.
+.kbkbbbbkbbbbbkb.
+.kbkbbbkkkbbbkkb.
+.kbkkdEEEddEEkkb.
+.kkbkEWXssWXdkkb.
+..kbksWTssWTdkb..
+..kbkdssssssdkb..
+...kkk.ddd..kb...
+.............k...'''
 
 HEAD_DOWN = '''
 .....bbbbbb......
@@ -32,15 +33,16 @@ HEAD_DOWN = '''
 ..bbbbbbbbbbbb...
 .bbbbbbbbbbbbbb..
 .bbbbbbbbbbbbbb..
-.bbbbbbbbbbbbbb..
-.bbbbbbbbbbbbbb..
-.kbbbbbbbbbbbbk..
-.kbbbbbkbbbbkbkb.
-.kbbkbbkkbbbkkkb.
-.kbkkdOOOdOOdkk..
-.kkbkOWXssWXsk...
-..kbksWTssWTsk...
-...kkkkddddkN....'''
+.bbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbb.
+.kbbbbbbkbbbbbkb.
+.kbbbbbkkkbbbkkb.
+.kbkkdEEEddEEkkb.
+.kkbkEWXssWXdkkb.
+..kbksWTssWTdkb..
+...kkkddddddkb...
+.............k...'''
 
 HEAD_UP = '''
 ....bbbbbb.......
@@ -48,90 +50,91 @@ HEAD_UP = '''
 .bbbbbbbbbbbb....
 .bbbbbbbbbbbbb...
 .bbbbbbbbbbbbbb..
-.kbbbbbkbbbbkbk..
-.kbbkbbkkbbbkkkb.
-.kbkkdOOOdOOdkkb.
-.kkbkOWXssWXsk...
-..kbksWTssWTsk...
-..kbkssssssss....
-..kbkdsssssss....
-...kk.ddddss.....
-......dDDd.......'''
+.kbbbbbbkbbbbkb..
+.kbbbbbkkkbbbkkb.
+.kbkkdEEEddEEkkb.
+.kkbkEWXssWXdkkb.
+..kbksWTssWTdkb..
+..kbksssssssskb..
+..kbkdsssssss.k..
+...kk.dddddd.....
+......dDDd.......
+.................'''
 
 HEAD_SHUT = '''
 .....bbbbbb......
 ...bbbbbbbbbb....
 ..bbbbbbbbbbbb...
 .bbbbbbbbbbbbbb..
-.bbbbbbbbbbbbbb..
-.bbbbbbbbbbbbbb..
-.kbbbbbbbbbbbbk..
-.kbbbbbkbbbbkbk..
-.kbbkbbkkbbbkkkb.
+.bbkbbbbbbbbbbb..
+.bbkbbbbbbbbbbbb.
+.bbkbbbbbbbbbbbb.
+.kbkbbbbkbbbbbkb.
+.kbkbbbkkkbbbkkb.
 .kbkkddddddddkkb.
-.kkbkssssssssk...
-..kbksXXXsXXsk...
-..kbkdssssssdk...
-...kkkddddd......'''
+.kkbksssssssskkb.
+..kbksEEEssEEkb..
+..kbkdssssssdkb..
+...kkk.ddd..kb...
+.............k...'''
 
 NECK = (9.0, 13.0)
 
 TORSO = '''
-..nnNWwN..
-.nnnNWWnN.
-.nnnNNtnN.
-.nnnNNtnN.
-..nnNNnN..
-..OOOgOO..
-..nnNnnN..
-.nnnNnnNN.
-.nnnNnnNN.'''
+..nnWWwN..
+.nnnNWwNN.
+.nnnNNtNN.
+.nnnNNTNN.
+.nnnNNONN.
+.nnnNNgNN.
+..nnNNONN.
+.nnnNNONNN
+.nnnNNONNN'''
 
 LEG = '''
-.NNNNN.
-.NNNNN.
-.WWWWw.
-.WWWWw.
-.WWWw..
-.WWWw..
-.WWWw..
-.WWWWw.
-.WWWWw.
-.WWWw..
-.NNNNO.
-.NNNNO.
-..NNO..'''
+.nNNNO.
+.nNNNO.
+..WWw..
+..WWw..
+..WWw..
+..WWw..
+..WWw..
+..WWw..
+..Www..
+...gG..
+..NNn..
+..NNn..
+..NNn..'''
 
 FOOT = '''
-ONNN
-ONN.
+OnN.
+OnNN
 ONN.
 OO..'''
 
 ARM = '''
 .nnn..
-.nnnN.
-.nnnN.
-.nnnN.
-.nnnN.
-.nnnNN
-nnnnNN
-WWWWww
-..sd..
-..sd..'''
+.nnnO.
+.nnnO.
+.nnnO.
+.nnNO.
+.nnNO.
+.WWw..
+.ssd..
+.ssd..'''
 
 WEAPON = '''
 .gg..
-.g...
-.gg..
-.OO..
+..g..
+..g..
+..g..
 .WWw.
-WWWww
-WWWww
-WWWww
-tttTT
-WWWww
 WWWw.
+WWWw.
+WWWw.
+tttT.
+.WWw.
+.WWw.
 .WWw.
 .WWw.
 .Ww..
@@ -140,25 +143,30 @@ WWWw.
 ..g..'''
 
 SKIRT = '''
-..nnnNnnN..
-.nnnNnnnNN.
-.nnnNnnnNN.
-nnnNnnnNnNN
-tttttttTTTT
-.NN.NN.NN..'''
+..nnnNONN..
+.nnnnNONNN.
+.nnnnNONNN.
+.nnnnNONNNN
+.TTttTTTTTT'''
+
+BOW = '''
+.tt.tt.
+tttTttT
+tttTttT
+ttTTTtT
+.T.T.T.'''
 
 BONES = dict(thigh=6, shin=7, foot=4, upper=5, fore=4, torso=9, grip=2, sole=2)
 LOOP = dict(root=.3, belly=.72, power=2.6, shine=(.0, .9), lit=.05, dim=.25)
 BACK = dict(on='head', gust=.03, kink=20, drag=.82, sag=.045, back=.018, stiff=.07, links=5, width=6)
 ROPES = [
-    dict(BACK, at=(7, 10), length=17, drape=0, tone='kkK', aim=(-.2, 1), air=.9),
-    dict(BACK, at=(5, 10), length=23, drape=-2, tone='bkK', aim=(-.35, 1), air=1),
-    dict(BACK, at=(3, 8), length=21, drape=-4, tone='bbk', aim=(-.5, 1), air=1.05),
-    dict(BACK, at=(3, 6), length=24, drape=-5, tone='Lbk', aim=(-.7, 1), air=1.1),
-    dict(grid='SKIRT', on='torso', at=(7, .5), length=6, links=2, aim=(-.1, 1), stiff=.35, drag=.78, kink=16, air=.45, back=.004, sag=.05, layer='mid', remap=dict(n='N', N='O', t='T')),
-    dict(grid='SKIRT', on='torso', at=(7, -.5), length=6, links=2, aim=(-.15, 1), stiff=.35, drag=.78, kink=16, air=.5, back=.004, sag=.05, layer='front'),
-    dict(on='head', at=(2, 5), length=8, links=3, width=3, tone='tTT', aim=(-.6, .9), stiff=.2, drag=.8, kink=22, air=.9, wall=0, layer='front'),
-    dict(on='head', at=(3, 4), length=6, links=2, width=5, tone='tTT', aim=(-1, .1), stiff=.4, drag=.75, kink=14, air=.4, layer='front', brush=LOOP),
-    dict(on='head', at=(3, 4), length=6, links=2, width=5, tone='ttT', aim=(-.35, -1), stiff=.4, drag=.75, kink=14, air=.4, layer='front', brush=LOOP),
+    dict(BACK, at=(3, 7), length=23, drape=-5, width=7, tone='KKK', aim=(-.65, 1), air=1.1),
+    dict(BACK, at=(4, 8), length=23, drape=-3, width=8, tone='kkk', aim=(-.45, 1), air=1.05),
+    dict(BACK, at=(6, 9), length=15, drape=-1, width=7, tone='bbb', aim=(-.25, 1), air=1),
+    dict(grid='SKIRT', on='torso', at=(7, .5), length=5, links=2, aim=(.02, 1), stiff=.35, drag=.78, kink=16, air=.45, back=.004, sag=.05, layer='mid', remap=dict(n='N', t='T')),
+    dict(grid='SKIRT', on='torso', at=(7, -.5), length=5, links=2, aim=(0, 1), stiff=.35, drag=.78, kink=16, air=.5, back=.004, sag=.05, layer='front'),
+    dict(on='head', at=(1, 5), length=7, links=2, width=4, tone='tTT', aim=(-.8, 1), stiff=.12, drag=.82, kink=22, air=1, wall=0, layer='front'),
+    dict(on='head', at=(1.5, 5), length=5, links=2, width=3, tone='ttT', aim=(-.3, 1), stiff=.12, drag=.82, kink=22, air=.9, wall=1, layer='front'),
+    dict(grid='BOW', on='head', at=(1.5, 1), length=5, links=1, aim=(.12, 1), stiff=1, drag=.5, kink=5, air=0, sag=0, back=0, layer='front'),
     dict(on='head', at=(3, 9), length=12, links=3, width=4, tone='bbk', aim=(-.05, 1), stiff=.14, drag=.8, kink=18, air=.8, sag=.05, wall=2, layer='front')]
-READY = dict(lean=2, near_leg=(-13, 3, 0), far_leg=(18, 14, 0), near_arm=(-12, 26), far_arm=(24, 40), blade=66, shoulders=(-2.5, 2.5))
+READY = dict(lean=1, near_leg=(-7, 2, 0), far_leg=(10, 5, 0), near_arm=(-18, 40), far_arm=(40, 42), blade=4, shoulders=(-3, 2.5))
