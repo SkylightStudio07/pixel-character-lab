@@ -25,10 +25,10 @@
 
 ## 직접 해 보기
 
-작은 우산 배달부로 편지를 부두 끝 우체통까지 나르는 짧은 스테이지입니다. 설치할 것 없이 브라우저에서 돌아갑니다. 저장소를 받아(Code → Download ZIP) 압축을 풀고 `play/index.html`을 여세요.
+작은 우산 배달부로 편지를 부두 끝 우체통까지 나르는 짧은 스테이지입니다. **[브라우저에서 바로 하기](https://skylightstudio07.github.io/pixel-character-lab/play/)** (컴퓨터, 휴대폰). 인터넷 없이 하려면 저장소를 받아 `play/index.html`을 여세요.
 
 <p align="center">
-  <img src="docs/play.gif" width="640" alt="직접 해 보는 스테이지: 드론을 밟고 튀고, 총알을 되돌리고, 가로등 두 개에 차례로 매달린다">
+  <a href="https://skylightstudio07.github.io/pixel-character-lab/play/"><img src="docs/play.gif" width="640" alt="직접 해 보는 스테이지: 드론을 밟고 튀고, 총알을 되돌리고, 가로등 두 개에 차례로 매달린다"></a>
 </p>
 
 | 키 | |

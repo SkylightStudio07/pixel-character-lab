@@ -25,10 +25,10 @@ That is 29 clips and 612 drawings, not counting the films. All of them are in th
 
 ## Play it
 
-A short stage for the small courier: carry the letter to the box at the end of the pier. It runs in the browser, with nothing to install. Download the repository (Code → Download ZIP), unpack it and open `play/index.html`.
+A short stage for the small courier: carry the letter to the box at the end of the pier. **[Play in the browser](https://skylightstudio07.github.io/pixel-character-lab/play/)**, on a computer or a phone. To play offline, download the repository and open `play/index.html`.
 
 <p align="center">
-  <img src="docs/play.gif" width="640" alt="The playable stage: bouncing over drones, returning a shot, swinging from two street lamps">
+  <a href="https://skylightstudio07.github.io/pixel-character-lab/play/"><img src="docs/play.gif" width="640" alt="The playable stage: bouncing over drones, returning a shot, swinging from two street lamps"></a>
 </p>
 
 | Key | |
