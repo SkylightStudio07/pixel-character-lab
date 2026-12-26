@@ -243,10 +243,10 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 | `.claude/skills/pixel-action/` | 모델이 따르는 작업 지침과 지금까지의 수정 기록 |
 | `docs/` | 이 페이지의 그림과 첫 실험 기록 |
 
-`characters/`의 나머지 폴더는 시험용 캐릭터와 예전 연습작입니다.
+`characters/`의 나머지 폴더는 시험용 캐릭터입니다.
 
 ## 라이선스
 
 코드와 직접 만든 그림은 두 그림체의 우산 배달부까지 모두 [MIT 라이선스](LICENSE)입니다. 저작권 표시만 남기면 쓰고, 고치고, 팔아도 됩니다.
 
-`characters/`, `studio/`, `discussion/`에 있는 예전 연습작 일부는 다른 사람의 캐릭터나 그림을 바탕으로 한 것이라 이 라이선스에 포함되지 않습니다.
+초기 커밋에는 다른 사람의 캐릭터나 그림을 바탕으로 한 연습작도 있습니다. 이 라이선스에 포함되지 않습니다.

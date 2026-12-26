@@ -243,10 +243,10 @@ Neither has an outline, a mouth or a nose. The full rules are in the skill.
 | `.claude/skills/pixel-action/` | the instructions the model works from, with every correction so far |
 | `docs/` | pictures for this page and notes on the first experiment |
 
-The other folders in `characters/` hold test characters and earlier studies.
+The other folders in `characters/` hold test characters.
 
 ## License
 
 [MIT](LICENSE), for the code and the original art, including both versions of the Umbrella Courier. You may use, change and sell them as long as you keep the copyright notice.
 
-Some older studies in `characters/`, `studio/` and `discussion/` are based on other people's characters and pictures. The license does not cover those.
+Early commits also contain studies based on other people's characters and pictures. The license does not cover those.

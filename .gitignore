@@ -16,3 +16,13 @@ discussion/_*.log
 *.zip
 characters/knife-girl/opus/out/compare.png
 discussion/compare-inari-*.png
+
+# early studies after other people's characters and pictures: kept on the author's computer only
+characters/asuna/
+characters/asuna-bunny/
+characters/bunny-witch/
+characters/bunny-swordsman/
+characters/coat-girl/
+characters/knife-girl/
+studio/
+discussion/*.png

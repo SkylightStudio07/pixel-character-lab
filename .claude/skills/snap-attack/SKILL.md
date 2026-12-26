@@ -6,13 +6,13 @@ description: Make a fast, snappy action-game melee attack for a rigged pixel cha
 # Snap attack
 
 For a new character use the `pixel-action` skill, which includes this attack style. This one is for the older
-parametric rigs such as bunny-swordsman/sol-v2.
+parametric rigs, which are kept outside this repository.
 
 An attack reads as fast when the swing is never shown. The frame after the ready pose is already the
 follow-through, and the blade's whole path is drawn at once as one flat crescent. Everything after
 that is aftermath: the smear wears away while the body settles back. Implemented in
 [gen/snap_attack.py](../../../gen/snap_attack.py); the reference use is
-[characters/bunny-swordsman/sol-v2/snap_slash.py](../../../characters/bunny-swordsman/sol-v2/snap_slash.py).
+`characters/bunny-swordsman/sol-v2/snap_slash.py`, on the author's computer only.
 
 ## Rules
 
