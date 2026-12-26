@@ -23,6 +23,28 @@ No image generator is involved. Every pixel comes from a letter in a grid or fro
 
 That is 29 clips and 612 drawings, not counting the films. All of them are in this repository as transparent PNG files at their real size.
 
+## Play it
+
+A short stage for the small courier: carry the letter to the box at the end of the pier. It runs in the browser, with nothing to install. Download the repository (Code → Download ZIP), unpack it and open `play/index.html`.
+
+<p align="center">
+  <img src="docs/play.gif" width="640" alt="The playable stage: bouncing over drones, returning a shot, swinging from two street lamps">
+</p>
+
+| Key | |
+|---|---|
+| ← → | run, with V walk |
+| Z | jump; hold it in the air to open the umbrella or to hook a street lamp |
+| X | strike; in the air, bounce on a drone |
+| C | guard, and send shots back |
+| Shift | dash |
+| ↓ | sit down, post the letter |
+| M, R | sound on or off, restart |
+
+WASD with J, K, L, a gamepad and touch buttons work too.
+
+The page plays the same drawings as the clips below. `play/export.py` packs them into one picture and a list with the time, the position and the movement of every drawing, which another engine can read as well.
+
 ## Umbrella Courier, small
 
 The same girl redrawn for a quieter game about walking through the night. Her umbrella is a cane, a shield, a pogo stick, a parachute, a hook and a roof.
@@ -241,6 +263,7 @@ Neither has an outline, a mouth or a nose. The full rules are in the skill.
 | `characters/<name>/out/` | GIFs, contact sheets and the PNG drawings |
 | `gen/px_*.py` | the tools: grids on bones, shared moves, demo film, measuring, review |
 | `.claude/skills/pixel-action/` | the instructions the model works from, with every correction so far |
+| `play/` | the playable stage, its sounds and the scripts that pack both |
 | `docs/` | pictures for this page and notes on the first experiment |
 
 The other folders in `characters/` hold test characters.
@@ -248,5 +271,7 @@ The other folders in `characters/` hold test characters.
 ## License
 
 [MIT](LICENSE), for the code and the original art, including both versions of the Umbrella Courier. You may use, change and sell them as long as you keep the copyright notice.
+
+The sounds in `play/` were generated with Stable Audio 3 Medium and are not under MIT. You may use them, but not to train a generative AI model: that is a condition of the [Stability AI Community License](https://stability.ai/community-license-agreement).
 
 Early commits also contain studies based on other people's characters and pictures. The license does not cover those.

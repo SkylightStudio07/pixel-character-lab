@@ -256,6 +256,17 @@ Found with an outside reviewer in three rounds; each one was visible at normal s
 - Walking cane: hold the tip on one spot of the ground while the body passes (`cane` in the small courier's `moves.py`) and lift it before it reaches the feet.
 - Dust looks like litter: use the shaded tones instead of white (`puff`) and leave out the smallest blobs (`SPECK`).
 
+## Into a game
+
+`play/` is a small stage that uses the drawings; `play/export.py` is the example to copy for another character.
+
+- Export the body and its effects as separate pictures. The game flips effects, places them in the world and lets them finish after the character has moved on.
+- Light the body once for each direction she can face. A mirrored picture puts the moon on the wrong side.
+- Store for each drawing its time, its anchor at the feet, and how far the character moves (`dx`, `dy`). Take the movement out of the picture, or she slides back when the clip ends.
+- Anchor a hanging move at the hand, not at the feet, and store it by angle. The game then swings her with its own physics and picks the drawing for the angle.
+- Cut a long clip where the player can change their mind: crouch, rise, top, fall and land are separate. So are opening, holding and closing the umbrella.
+- A drawing that looks right in a film can be too slow under a key. Leave out the wind-up of a jump and let any later key cut off a recovery.
+
 ## Limits
 
 - Side view facing right only. A back view needs its own `HEAD_BACK` and `TORSO_BACK` grids (see Skills); there is no true front view.
