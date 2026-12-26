@@ -8,22 +8,20 @@
   <img src="docs/film-umbrella-courier-small-skills.gif" width="640" alt="작은 우산 배달부가 걷고, 탄을 막고, 드론을 밟고 튀고, 가로등에 매달렸다가 앉아 쉬는 영상">
 </p>
 
-액션 게임용 동작을 모두 갖춘 아니메풍 도트 캐릭터를 만드는 저장소입니다. 방향은 사람이 정하고, 언어 모델(Claude)이 캐릭터를 작은 글자 격자로 찍은 뒤 움직이는 코드까지 씁니다.
+액션 게임용 동작을 모두 갖춘 아니메풍 도트 캐릭터 '우산 배달부(Umbrella Courier)'를 두 가지 그림체로 만든 저장소입니다. 방향은 사람이 정하고, 언어 모델(Claude)이 캐릭터를 작은 글자 격자로 찍은 뒤 움직이는 코드까지 씁니다.
 
-이 캐릭터들은 이미지 생성 모델로 그리지 않았습니다. 모든 픽셀이 격자의 글자 하나나 짧은 그리기 코드에서 나오기 때문에, 어느 그림에서도 얼굴과 색과 비율이 그대로입니다.
+이미지 생성 모델은 쓰지 않았습니다. 모든 픽셀이 격자의 글자 하나나 짧은 그리기 코드에서 나오기 때문에, 어느 그림에서도 얼굴과 색과 비율이 그대로입니다.
 
 <p align="center">
-  <img src="docs/lineup.gif" width="784" alt="네 캐릭터가 같은 배율로 나란히 서 있는 모습">
+  <img src="docs/lineup.gif" width="696" alt="두 그림체의 우산 배달부가 같은 배율로 나란히 서 있는 모습">
 </p>
 
-| 캐릭터 | 키 | 무기 | 클립 |
+| 버전 | 키 | 어울리는 게임 | 클립 |
 |---|---|---|---|
-| **[작은 우산 배달부](#작은-우산-배달부)** | 35px | 접거나 펴서 쓰는 우산 | 15개 |
-| **[우산 배달부](#우산-배달부)** (Umbrella Courier) | 48px | 검처럼 쓰는 접은 우산 | 14개 |
-| **[건널목 창수](#건널목-창수)** (Gate Lancer) | 약 48px | 건널목 차단봉 | 10개 |
-| **[등불 낭인](#등불-낭인)** (Lamp Ronin) | 약 50px | 장검 | 9개 |
+| **[작은 우산 배달부](#작은-우산-배달부)** | 35px | 넓고 어두운 화면의 조용한 게임 | 15개 |
+| **[우산 배달부](#우산-배달부)** | 48px | 카메라가 가까운 빠른 액션 | 14개 |
 
-영상을 빼고도 클립 48개, 그림 930장입니다. 모두 실제 크기의 투명 PNG로 저장소에 들어 있습니다.
+영상을 빼고도 클립 29개, 그림 612장입니다. 모두 실제 크기의 투명 PNG로 저장소에 들어 있습니다.
 
 ## 작은 우산 배달부
 
@@ -50,7 +48,7 @@
   </tr>
 </table>
 
-액션 동작도 전부 있습니다.
+액션 동작도 전부 있고, 이어서 쓰는 데모 영상도 있습니다.
 
 <table align="center">
   <tr>
@@ -75,9 +73,6 @@
   </tr>
 </table>
 
-<details>
-<summary>달리기, 대시, 연속 공격 데모 영상</summary>
-
 <table align="center">
   <tr>
     <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/combo.gif" width="302" alt="작은 우산 배달부, 연속 공격"><br><b>연속 공격</b></td>
@@ -87,8 +82,6 @@
 <p align="center">
   <img src="docs/film-umbrella-courier-small-scene.gif" width="640" alt="달리기, 대시, 3단 공격으로 드론을 부수는 데모 영상">
 </p>
-
-</details>
 
 ## 우산 배달부
 
@@ -121,8 +114,7 @@
   </tr>
 </table>
 
-<details>
-<summary>나머지 동작 모두 보기</summary>
+기본 액션 동작도 전부 있습니다.
 
 <table align="center">
   <tr>
@@ -157,99 +149,9 @@
   <img src="docs/film-umbrella-courier-scene.gif" width="640" alt="달리기, 대시, 3단 공격으로 드론을 부수는 데모 영상">
 </p>
 
-</details>
-
-## 건널목 창수
-
-한밤중 철길의 건널목지기입니다. 차단봉을 그대로 창으로 씁니다. 필살기를 쓰면 머리에 단 등이 번갈아 깜빡이고, 차단봉이 내려오고, 야간 급행이 지나갑니다.
-
-<p align="center">
-  <img src="characters/gate-lancer/out/express.gif" width="680" alt="건널목 창수가 빛으로 된 열차를 부르는 장면">
-</p>
-
-<details>
-<summary>나머지 동작 모두 보기</summary>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/idle.gif" width="140" alt="건널목 창수, 대기"><br><b>대기</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/run.gif" width="154" alt="건널목 창수, 달리기"><br><b>달리기</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/jump.gif" width="182" alt="건널목 창수, 점프"><br><b>점프</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/hurt.gif" width="154" alt="건널목 창수, 피격"><br><b>피격</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/dash.gif" width="346" alt="건널목 창수, 대시"><br><b>대시</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack1.gif" width="456" alt="건널목 창수, 공격 1"><br><b>공격 1</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack2.gif" width="356" alt="건널목 창수, 공격 2"><br><b>공격 2</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack3.gif" width="492" alt="건널목 창수, 공격 3"><br><b>공격 3</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/combo.gif" width="518" alt="건널목 창수, 연속 공격"><br><b>연속 공격</b></td>
-  </tr>
-</table>
-
-<p align="center">
-  <img src="docs/film-gate-lancer-scene.gif" width="640" alt="달리기, 대시, 3단 공격으로 드론을 부수는 데모 영상">
-</p>
-
-</details>
-
-## 등불 낭인
-
-짧고 뾰족한 머리, 넓은 소매, 아주 긴 목도리가 특징입니다. 배달부와 닮은 데가 하나도 없는 캐릭터도 같은 도구로 만들 수 있는지 확인하려고 그렸습니다.
-
-<p align="center">
-  <img src="docs/film-lamp-ronin-scene.gif" width="640" alt="달리기, 대시, 3단 공격으로 드론을 부수는 데모 영상">
-</p>
-
-<details>
-<summary>나머지 동작 모두 보기</summary>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/idle.gif" width="158" alt="등불 낭인, 대기"><br><b>대기</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/run.gif" width="130" alt="등불 낭인, 달리기"><br><b>달리기</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/jump.gif" width="168" alt="등불 낭인, 점프"><br><b>점프</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/hurt.gif" width="192" alt="등불 낭인, 피격"><br><b>피격</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/dash.gif" width="296" alt="등불 낭인, 대시"><br><b>대시</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack1.gif" width="346" alt="등불 낭인, 공격 1"><br><b>공격 1</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack2.gif" width="296" alt="등불 낭인, 공격 2"><br><b>공격 2</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack3.gif" width="332" alt="등불 낭인, 공격 3"><br><b>공격 3</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/combo.gif" width="354" alt="등불 낭인, 연속 공격"><br><b>연속 공격</b></td>
-  </tr>
-</table>
-
-</details>
-
 ## 만드는 방법
 
-캐릭터 하나는 작은 글자 격자 11개에서 15개로 되어 있습니다. 글자 하나가 픽셀 하나이고, 글자마다 색이 하나씩 정해져 있습니다. 색은 모두 14가지에서 20가지입니다. 아래는 작은 배달부의 머리를 실제로 입력한 그대로입니다.
+버전마다 작은 글자 격자 13개나 15개로 되어 있습니다. 글자 하나가 픽셀 하나이고, 글자마다 색이 하나씩 정해져 있습니다. 색은 큰 버전이 15가지, 작은 버전이 20가지입니다. 아래는 작은 배달부의 머리를 실제로 입력한 그대로입니다.
 
 ```text
 .....bbbbbb......
@@ -307,7 +209,7 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 
 > 새 도트 캐릭터 만들어 줘. 작살을 든 등대지기로.
 
-그다음은 [pixel-action 스킬](.claude/skills/pixel-action/SKILL.md)이 이끕니다. 모델이 디자인 시트부터 쓰고, 격자를 그리고, 모든 동작을 뽑아서 살펴본 뒤 GIF를 보여 줍니다. 건널목 창수도 처음에는 별도의 에이전트가 이 스킬을 보고 만들었습니다.
+그다음은 [pixel-action 스킬](.claude/skills/pixel-action/SKILL.md)이 이끕니다. 모델이 디자인 시트부터 쓰고, 격자를 그리고, 모든 동작을 뽑아서 살펴본 뒤 GIF를 보여 줍니다.
 
 직접 만들 수도 있습니다. `characters/`에서 가장 비슷한 폴더를 복사해 `parts.py`의 격자를 다시 그리세요. 큰 기술은 `moves.py`에 넣습니다.
 
@@ -328,7 +230,6 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 - 오른쪽을 보는 옆모습만 됩니다.
 - 무기는 하나이고, 한 손이나 두 손으로 듭니다. 총을 쓰려면 코드를 고쳐야 합니다.
 - 도구는 그리고 재기만 할 뿐 잘 그렸는지는 판단하지 못합니다. 누군가 직접 봐야 합니다.
-- 등불 낭인과 건널목 창수는 아직 예전의 좁은 눈 모양입니다.
 
 ## 폴더 안내
 
@@ -342,16 +243,10 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 | `.claude/skills/pixel-action/` | 모델이 따르는 작업 지침과 지금까지의 수정 기록 |
 | `docs/` | 이 페이지의 그림과 첫 실험 기록 |
 
-`characters/`의 나머지 폴더는 예전 연습작이고, 일부는 기존 캐릭터를 보고 그린 것입니다. 지금 도구에서는 쓰지 않습니다.
-
-## 처음 모습
-
-약 3주 전의 첫 시험작은 두건을 쓰고 서 있는 전령이었습니다. 48×48px, 그림 8장입니다.
-
-<img src="artifacts/v3/idle.gif" width="144" alt="Moss Courier">
-
-그때의 기록은 [docs/first-experiment.md](docs/first-experiment.md)에 있습니다.
+`characters/`의 나머지 폴더는 시험용 캐릭터와 예전 연습작입니다.
 
 ## 라이선스
 
-아직 라이선스 파일이 없습니다. 그림이나 코드를 가져다 쓰기 전에 먼저 물어봐 주세요.
+코드와 직접 만든 그림은 두 그림체의 우산 배달부까지 모두 [MIT 라이선스](LICENSE)입니다. 저작권 표시만 남기면 쓰고, 고치고, 팔아도 됩니다.
+
+`characters/`, `studio/`, `discussion/`에 있는 예전 연습작 일부는 다른 사람의 캐릭터나 그림을 바탕으로 한 것이라 이 라이선스에 포함되지 않습니다.

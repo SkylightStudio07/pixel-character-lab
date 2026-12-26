@@ -8,22 +8,20 @@
   <img src="docs/film-umbrella-courier-small-skills.gif" width="640" alt="The small Umbrella Courier strolls, blocks a shot, bounces on drones, swings from a street lamp and rests">
 </p>
 
-Anime pixel characters with full action-game move sets. A person gives the direction; a language model (Claude) types the characters as small text grids and writes the code that moves them.
+The Umbrella Courier is an anime pixel character with a full action-game move set, drawn in two styles. A person gives the direction; a language model (Claude) types the character as small text grids and writes the code that moves her.
 
-No image generator draws these characters. Every pixel comes from a letter in a grid or from a few lines of drawing code, so face, colours and proportions stay the same in every drawing.
+No image generator is involved. Every pixel comes from a letter in a grid or from a few lines of drawing code, so face, colours and proportions stay the same in every drawing.
 
 <p align="center">
-  <img src="docs/lineup.gif" width="784" alt="Four characters standing side by side at the same scale">
+  <img src="docs/lineup.gif" width="696" alt="The Umbrella Courier in both styles, side by side at the same scale">
 </p>
 
-| Character | Height | Weapon | Clips |
+| Version | Height | Made for | Clips |
 |---|---|---|---|
-| **[Umbrella Courier, small](#umbrella-courier-small)** | 35 px | an umbrella, closed or open | 15 |
-| **[Umbrella Courier](#umbrella-courier)** | 48 px | closed umbrella, used like a sword | 14 |
-| **[Gate Lancer](#gate-lancer)** | about 48 px | the barrier pole of a level crossing | 10 |
-| **[Lamp Ronin](#lamp-ronin)** | about 50 px | long sword | 9 |
+| **[Umbrella Courier, small](#umbrella-courier-small)** | 35 px | a calm game with dark, wide scenes | 15 |
+| **[Umbrella Courier](#umbrella-courier)** | 48 px | fast action close to the camera | 14 |
 
-That is 48 clips and 930 drawings, not counting the films. All of them are in this repository as transparent PNG files at their real size.
+That is 29 clips and 612 drawings, not counting the films. All of them are in this repository as transparent PNG files at their real size.
 
 ## Umbrella Courier, small
 
@@ -50,7 +48,7 @@ The same girl redrawn for a quieter game about walking through the night. Her um
   </tr>
 </table>
 
-She has the full action set too.
+She has the full action set too. The film below puts it together.
 
 <table align="center">
   <tr>
@@ -75,9 +73,6 @@ She has the full action set too.
   </tr>
 </table>
 
-<details>
-<summary>Demo film with run, dash and combo</summary>
-
 <table align="center">
   <tr>
     <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/combo.gif" width="302" alt="Umbrella Courier, small, combo"><br><b>combo</b></td>
@@ -87,8 +82,6 @@ She has the full action set too.
 <p align="center">
   <img src="docs/film-umbrella-courier-small-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
 </p>
-
-</details>
 
 ## Umbrella Courier
 
@@ -121,8 +114,7 @@ The first one: closer to the camera, longer hair, bigger effects. Her five skill
   </tr>
 </table>
 
-<details>
-<summary>All other moves</summary>
+And the full action set:
 
 <table align="center">
   <tr>
@@ -157,99 +149,9 @@ The first one: closer to the camera, longer hair, bigger effects. Her five skill
   <img src="docs/film-umbrella-courier-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
 </p>
 
-</details>
-
-## Gate Lancer
-
-She keeps a level crossing on a midnight railway line and fights with the barrier itself. In her big move the hair lamps blink, the bar comes down and the night express goes through.
-
-<p align="center">
-  <img src="characters/gate-lancer/out/express.gif" width="680" alt="The Gate Lancer calls a train made of light">
-</p>
-
-<details>
-<summary>All other moves</summary>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/idle.gif" width="140" alt="Gate Lancer, idle"><br><b>idle</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/run.gif" width="154" alt="Gate Lancer, run"><br><b>run</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/jump.gif" width="182" alt="Gate Lancer, jump"><br><b>jump</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/hurt.gif" width="154" alt="Gate Lancer, hurt"><br><b>hurt</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/dash.gif" width="346" alt="Gate Lancer, dash"><br><b>dash</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack1.gif" width="456" alt="Gate Lancer, attack 1"><br><b>attack 1</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack2.gif" width="356" alt="Gate Lancer, attack 2"><br><b>attack 2</b></td>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack3.gif" width="492" alt="Gate Lancer, attack 3"><br><b>attack 3</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/combo.gif" width="518" alt="Gate Lancer, combo"><br><b>combo</b></td>
-  </tr>
-</table>
-
-<p align="center">
-  <img src="docs/film-gate-lancer-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
-</p>
-
-</details>
-
-## Lamp Ronin
-
-Short spiky hair, wide sleeves and a very long scarf. He was made to check that the tools work for someone who shares nothing with the courier.
-
-<p align="center">
-  <img src="docs/film-lamp-ronin-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
-</p>
-
-<details>
-<summary>All other moves</summary>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/idle.gif" width="158" alt="Lamp Ronin, idle"><br><b>idle</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/run.gif" width="130" alt="Lamp Ronin, run"><br><b>run</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/jump.gif" width="168" alt="Lamp Ronin, jump"><br><b>jump</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/hurt.gif" width="192" alt="Lamp Ronin, hurt"><br><b>hurt</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/dash.gif" width="296" alt="Lamp Ronin, dash"><br><b>dash</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack1.gif" width="346" alt="Lamp Ronin, attack 1"><br><b>attack 1</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack2.gif" width="296" alt="Lamp Ronin, attack 2"><br><b>attack 2</b></td>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack3.gif" width="332" alt="Lamp Ronin, attack 3"><br><b>attack 3</b></td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/combo.gif" width="354" alt="Lamp Ronin, combo"><br><b>combo</b></td>
-  </tr>
-</table>
-
-</details>
-
 ## How it works
 
-A character is 11 to 15 small text grids. One letter is one pixel, and each letter stands for one of 14 to 20 colours. This is the head of the small courier, exactly as it is typed:
+Each version is 13 or 15 small text grids. One letter is one pixel, and each letter stands for one colour: 15 in the big version, 20 in the small one. This is the head of the small courier, exactly as it is typed:
 
 ```text
 .....bbbbbb......
@@ -307,7 +209,7 @@ Open this repository in [Claude Code](https://claude.com/claude-code) and ask fo
 
 > Make a new pixel character: a lighthouse keeper with a harpoon.
 
-The [pixel-action skill](.claude/skills/pixel-action/SKILL.md) takes over from there. The model writes a design sheet first, then draws the grids, renders all moves, looks at them and shows you the GIFs. The Gate Lancer was first made this way, by a separate agent that worked from the skill.
+The [pixel-action skill](.claude/skills/pixel-action/SKILL.md) takes over from there. The model writes a design sheet first, then draws the grids, renders all moves, looks at them and shows you the GIFs.
 
 You can also do it by hand: copy the nearest folder in `characters/` and redraw the grids in `parts.py`. Big moves go into `moves.py`.
 
@@ -328,7 +230,6 @@ Neither has an outline, a mouth or a nose. The full rules are in the skill.
 - Side view only, facing right.
 - One weapon, held in one hand or two. Guns need changes to the code.
 - The tools render and measure, but they do not judge quality. Someone has to look.
-- Lamp Ronin and Gate Lancer still have an older, narrower eye design.
 
 ## What is where
 
@@ -342,16 +243,10 @@ Neither has an outline, a mouth or a nose. The full rules are in the skill.
 | `.claude/skills/pixel-action/` | the instructions the model works from, with every correction so far |
 | `docs/` | pictures for this page and notes on the first experiment |
 
-The other folders in `characters/` are earlier studies, some of them after existing characters. The current tools do not use them.
+The other folders in `characters/` hold test characters and earlier studies.
 
-## Where it started
+## License
 
-About three weeks earlier, the first test was a standing courier in a hood, 48 × 48 px, 8 drawings:
+[MIT](LICENSE), for the code and the original art, including both versions of the Umbrella Courier. You may use, change and sell them as long as you keep the copyright notice.
 
-<img src="artifacts/v3/idle.gif" width="144" alt="Moss Courier">
-
-The notes on that experiment are in [docs/first-experiment.md](docs/first-experiment.md) (Korean).
-
-## Licence
-
-There is no licence file yet. Please ask before you reuse the art or the code.
+Some older studies in `characters/`, `studio/` and `discussion/` are based on other people's characters and pictures. The license does not cover those.

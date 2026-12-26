@@ -1,4 +1,4 @@
-"""Pictures for the README: docs/lineup.gif (four characters at the same scale), docs/how.png (grids -> bones -> sprite) and
+"""Pictures for the README: docs/lineup.gif (both styles at the same scale), docs/how.png (grids -> bones -> sprite) and
 docs/film-*.gif (the demo films at exactly twice their real size, so that they stay sharp on the page)."""
 import sys
 from pathlib import Path
@@ -16,7 +16,7 @@ from px_rig import rgb, rows_of
 BG, FLOOR, LINE, INK, DESK = '#1c2752', '#25325f', '#8798d2', '#c9d3f2', '#161d40'
 
 
-def lineup(cast=(('umbrella-courier', 74), ('umbrella-courier-small', 158), ('lamp-ronin', 246), ('gate-lancer', 330)), size=(392, 92), ground=80, zoom=4):
+def lineup(cast=(('umbrella-courier', 82), ('umbrella-courier-small', 158)), size=(232, 72), ground=62, zoom=6):
     """cast: folder name and the x where the character stands. All idles have 16 drawings of 80 ms."""
     out = []
     for k in range(16):
@@ -50,7 +50,7 @@ def how(z=7, panel=(66, 54)):
     o.convert('RGB').save(HERE / 'how.png'); print(o.size)
 
 
-def films(names=(('umbrella-courier-small', 'skills'), ('umbrella-courier-small', 'scene'), ('umbrella-courier', 'skills'), ('umbrella-courier', 'scene'), ('lamp-ronin', 'scene'), ('gate-lancer', 'scene'))):
+def films(names=(('umbrella-courier-small', 'skills'), ('umbrella-courier-small', 'scene'), ('umbrella-courier', 'skills'), ('umbrella-courier', 'scene'))):
     for name, film in names:
         g = Image.open(ROOT / f'characters/{name}/out/{film}.gif'); out, ms = [], []
         for k in range(g.n_frames): g.seek(k); out.append(g.convert('RGB').resize((320, 180), Image.NEAREST).resize((640, 360), Image.NEAREST)); ms.append(g.info['duration'])
