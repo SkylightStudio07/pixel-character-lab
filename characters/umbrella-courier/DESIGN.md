@@ -15,7 +15,9 @@ hair 3 (light, base, shade), skin 3, navy 3, white 2, teal 2, brass 1. Effects: 
 ## Shape
 - Pale hair / dark coat / pale legs / dark boots: values alternate from top to bottom.
 - The hair is the biggest moving shape. Tips are single points, never a comb.
-- Three head drawings (level, up, down) plus closed eyes. No mouth. Small face: 4 rows, pupils 1 px wide. The fringe is one block with dark wedges inside.
+- Three head drawings (level, up, down) plus closed eyes. No mouth. Small face: 4 rows, pupils 1 px wide.
+- The face is turned the way she moves: round cheek at the back, near eye whole, far eye a sliver at the front edge without any white.
+  Lash of 3 px that drops 1 px at the back, never a straight bar. The fringe is swept forward in two dark steps.
 
 ## Skills (moves.py)
 

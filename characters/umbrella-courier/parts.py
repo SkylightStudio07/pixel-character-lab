@@ -19,14 +19,14 @@ HEAD = '''
 .bbbbbbbbbbbbbbbbb..
 .bbbbbbbbbbbbbbbbb..
 .bbbbbbbbbbbbbbbbk..
-.bbbbbkbbbbbbbbbbkb.
-.kbbbbkbbbbkbbbbkkb.
-.kbbbbkbbbkkkbbbkkb.
-.kbbbkkOOOOssOOOkkb.
-.kkbbkdWOsssssOWk.b.
-..kbbkdWTsssssTWk.k.
-..kbbkkdssssssk..k..
-..kkb..kdddd.....k..'''
+.bbbbbbbbbbkbbbbbk..
+.kbbbbbkbbbkkbbbkkb.
+.kbbbbbkkbbbkkbbkkb.
+.kbbbbbksOOOkskOO.k.
+.kkbbbkdsOWOsssOs.k.
+..kbbbkdssWTsssTs...
+..kbbbkkdssssssss...
+..kkbb.kkddddss.....'''
 HEAD_DOWN = '''
 .......bbbbbb.......
 .....bbbbbbbbbb.....
@@ -37,13 +37,13 @@ HEAD_DOWN = '''
 .bbbbbbbbbbbbbbbbb..
 .bbbbbbbbbbbbbbbbb..
 .bbbbbbbbbbbbbbbbk..
-.bbbbbkbbbbbbbbbbkb.
-.kbbbbkbbbbkbbbbkkb.
-.kbbbbkbbbkkkbbbkkb.
-.kbbbkkOOOOkssOOkkb.
-.kkbbkkWTdsssTWk.b..
-..kbbk.kdssssk...k..
-..kkb...kdd......k..'''
+.bbbbbbbbbbkbbbbbkb.
+.kbbbbbkbbbkkbbbkkb.
+.kbbbbbkkbbbkkbbkkb.
+.kbbbbbksOOOkskOOk..
+.kkbbbkdsOWTsssTsk..
+..kbbbk.kdsssssdNNk.
+..kkbb...kdddNNNN...'''
 HEAD_UP = '''
 ......bbbbbb........
 ....bbbbbbbbbb......
@@ -52,15 +52,15 @@ HEAD_UP = '''
 .bbbbbbLbbbbbbbbb...
 .bbbbbbbbbbbbbbbb...
 .bbbbbbbbbbbbbbbbk..
-.kbbbbkbbbbkbbbbkkb.
-.kbbbbkbbbkkkbbbkkb.
-.kbbbkkOOOOssOOOkb..
-.kkbbkdWOsssssOWkb..
-.kkbbkdWTsssssTWk...
-..kbbkdsssssssssk...
-..kbbkkddsssssss....
-..kkb.kkdddssss.....
-..kk....dDDd........'''
+.kbbbbbkbbbkkbbbkkb.
+.kbbbbbkkbbbkkbbkkb.
+.kbbbbbksOOOkskOOk..
+.kkbbbkdsOWOsssOs.k.
+.kkbbbkdssWTsssTs...
+..kbbbkdsssssssss...
+..kbbbkkddsssssss...
+..kkbb.kkddddsss....
+..kk.....dDDd.......'''
 HEAD_SHUT = '''
 .......bbbbbb.......
 .....bbbbbbbbbb.....
@@ -70,14 +70,14 @@ HEAD_SHUT = '''
 .bbbbbbbbbbbbbbbbb..
 .bbbbbbbbbbbbbbbbb..
 .bbbbbbbbbbbbbbbbk..
-.bbbbbkbbbbbbbbbbkb.
-.kbbbbkbbbbkbbbbkkb.
-.kbbbbkbbbkkkbbbkkb.
-.kbbbkkdddkssdddkkb.
-.kkbbkdsssssssssk.b.
-..kbbkOOOOsssOOOk.k.
-..kbbkkdssssssk..k..
-..kkb..kdddd.....k..'''
+.bbbbbbbbbbkbbbbbk..
+.kbbbbbkbbbkkbbbkkb.
+.kbbbbbkkbbbkkbbkkb.
+.kbbbbbksdddkskdd.k.
+.kkbbbkdsssssssss.k.
+..kbbbkdsOOOsssOO...
+..kbbbkkdssssssss...
+..kkbb.kkddddss.....'''
 HEAD_BACK = '''
 .......bbbbbb.......
 .....bbbbbbbbbb.....
@@ -95,15 +95,16 @@ HEAD_BACK = '''
 ..kbbkkbkkkbkkbbk...
 ..kkbbkbbkkbbkbkk...
 ...kkbbkbkkbbkkk....'''
-NECK = (9.0, 15.0)
+NECK = (11.0, 15.0)                                                             # head set back over the hips, or she cranes her neck
+NECK_BACK = (8.0, 15.0)
 
 TORSO = '''
-...nnWwNN...
-..nnnWWWNn..
-.nnnnWWNnN..
-.nnnNWwNnN..
-.nnnNNtnnN..
-.nnnnNtnnN..
+...nnNWwN...
+..nnnNWWWn..
+.nnnnNWWnN..
+.nnnNNWwnN..
+.nnnNNNtnN..
+.nnnnNNtnN..
 ..nnnNNnN...
 ..nnnNNnN...
 ..NnnNNNN...
@@ -128,9 +129,9 @@ TORSO_BACK = '''
 nnnnNnnnnNN.'''
 
 LEG = '''
-.WWWWWw..
-.WWWWWw..
-.WWWWWw..
+.NNNNNN..
+.NNNNNN..
+.NNNNNN..
 .WWWWww..
 .WWWWw...
 ..WWWw...
@@ -252,4 +253,4 @@ ROPES = [
     dict(on='head', at=(4, 5), turn=(10, 5), length=8, links=2, width=6, tone='tTT', aim=(-1, .1), stiff=.4, drag=.75, kink=14, air=.4, layer='front', brush=LOOP),
     dict(on='head', at=(4, 5), turn=(9, 5), length=8, links=2, width=6, tone='ttT', aim=(-.35, -1), stiff=.4, drag=.75, kink=14, air=.4, layer='front', brush=LOOP),
     dict(on='head', at=(4, 10), turn=(16, 11), length=17, links=4, width=5, tone='bbk', aim=(-.05, 1), stiff=.14, drag=.8, kink=18, air=.8, sag=.05, wall=2, layer='front')]
-READY = dict(lean=5, near_leg=(-15, 3, 0), far_leg=(20, 16, 0), near_arm=(-12, 26), far_arm=(24, 40), blade=66)
+READY = dict(lean=2, near_leg=(-15, 3, 0), far_leg=(20, 16, 0), near_arm=(-12, 26), far_arm=(24, 40), blade=66)

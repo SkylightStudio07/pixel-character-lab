@@ -17,10 +17,12 @@ def tint(im, colour, dx=0, dy=0):
 
 class Courier(Moves):
     SKILLS = 'flurry whirl boomerang blink dive'.split()
+    HIT2 = dict(start=-200, fan=FAN_UP, reach=62, seed=2, gone=.44)              # the second hit goes all the way round her
     REEL = 'flurry boomerang whirl blink dive'.split()                           # order in skills.gif
 
     def __init__(self, parts):
         super().__init__(parts); P = self.p; C = self.c; self.soft = lambda k, a: C[k][:3] + (a,); self.brown = tuple(int(parts.PALETTE['O'][i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+        self.FLAT = P(self.FLAT, head=(2, 4))                                    # flying flat, the head leads; further back the arm hides her eyes
         self.COIL = P(lean=-6, near_leg=(-34, 20, 10), far_leg=(34, 40, 0), far_arm=(-62, 128), blade=86, near_arm=(40, 50), head=(-1, 1))
         self.STAB = P(lean=20, near_leg=(-46, 8, 26), far_leg=(50, 54, 0), far_arm=(84, 4), blade=88, near_arm=(-70, 24), head=(-1, 1))
         self.LANCE = P(lean=34, near_leg=(-58, 4, 38), far_leg=(66, 72, 0), far_arm=(86, 2), blade=89, near_arm=(-96, 10), head=(-1, 2))
@@ -32,6 +34,10 @@ class Courier(Moves):
         self.DROP = P(look='down', lean=12, near_leg=(-34, 96, 50), far_leg=(64, 118, 20), far_arm=(40, -22), blade=2, near_arm=(56, -10), head=(-1, 2))
         self.PLANT = P(look='down', lean=24, near_leg=(-52, 60, 60), far_leg=(74, 104, 0), far_arm=(74, 14), blade=4, near_arm=(-70, 30), head=(-1, 2))
         self.PARASOL = P(lean=-3, near_leg=(-10, 6, 0), far_leg=(14, 10, 0), far_arm=(30, 128), blade=208, weapon='OPEN', near_arm=(-10, 20))
+
+    def run_pose(self, f, lean=18):
+        """Upright back, chin on the collar, narrow shoulders; the near arm swings against the near leg."""
+        return {**super().run_pose(f, lean), 'head': (0, 1), 'shoulders': (-1.5, 2), 'near_arm': (-14 - 30 * cos(2 * pi * f / 8), 58)}
 
     # --- small drawings ----------------------------------------------------------------------------------
     def disc(self, at, turn, rx, ry):

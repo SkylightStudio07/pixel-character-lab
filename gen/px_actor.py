@@ -9,7 +9,7 @@ A parts module holds:
   HEAD_UP, HEAD_DOWN   the same head looking up and down, drawn by hand: a face this small must never be rotated or sheared
   HEAD_SHUT      optional closed-eye head;  CROWN / CROWN_AT optional halo, hat or antenna above the head
   NECK           (column, row) of HEAD that sits on the neck
-  HEAD_BACK, TORSO_BACK   optional back view for turns (pose view='back')
+  HEAD_BACK, TORSO_BACK   optional back view for turns (pose view='back');  NECK_BACK its neck, if NECK is not in the middle
   OPEN           optional second weapon grid, or any other name: a pose picks it with weapon='OPEN' (None = empty hand)
   BONES          optional overrides of the bone lengths below
   ROPES          hair, scarf, cloth: dict(grid, on='head'|'torso', at, length, links, aim, layer, ...)
@@ -37,6 +37,7 @@ READY = dict(
     x=0, air=0, lean=5, head=(0, 0), look='level',      # look: up, level, down
     near_leg=(-16, 3, 0), far_leg=(20, 18, 0),    # thigh, knee bend, foot pitch (+ = toe down)
     near_arm=(-14, 16), far_arm=(42, 48), blade=122,   # shoulder, elbow; blade is an absolute angle
+    shoulders=(-3.5, 3.5),                        # px of the near and far shoulder from the spine; closer together = seen more from the side
     crown=(0, 0), flash=None, eye='open', view='front', weapon='WEAPON', hide=False,
     grip=None, near_grip=None, over=False)
 ROPE = dict(links=5, stiff=.10, drag=.84, kink=32, air=.8, gust=.03, sag=.05, remap=None, layer='back', wall=None, back=.012, drape=None)
@@ -67,12 +68,12 @@ class Look:
         q['at'] = at = lambda s, f: (nk[0] + ax[0] * s + fr[0] * f, nk[1] + ax[1] * s + fr[1] * f)
         q['near'] = [(hx - 1.5, hy)] + list(self.leg((hx - 1.5, hy), p['near_leg']))
         q['far'] = [(hx + 2, hy)] + list(self.leg((hx + 2, hy), p['far_leg']))
-        for n, s0 in (('near_arm', at(2.5, -3.5)), ('far_arm', at(3, 3.5))):
+        for n, s0 in (('near_arm', at(2.5, p['shoulders'][0])), ('far_arm', at(3, p['shoulders'][1]))):
             e = down(p[n][0], b['upper'], s0); q[n + '_pts'] = [s0, e, down(p[n][0] + p[n][1], b['fore'], e)]
-        if p['near_grip'] is not None: q['near_arm_pts'] = self.grab(at(2.5, -3.5), q['far_arm_pts'][-1], p['blade'], p['near_grip'])
+        if p['near_grip'] is not None: q['near_arm_pts'] = self.grab(at(2.5, p['shoulders'][0]), q['far_arm_pts'][-1], p['blade'], p['near_grip'])
         back = down(p['blade'] + 180, b['grip'] if p['grip'] is None else p['grip'], q['far_arm_pts'][-1])
         q['blade_pts'] = [back, down(p['blade'], len(self.g[p['weapon'] or 'WEAPON']), back)]; q['tip'] = q['blade_pts'][1]
-        nc, nr = self.p.NECK; q['head_at'] = (round(nk[0] - nc + p['head'][0]), round(nk[1] - nr + p['head'][1]))
+        nc, nr = getattr(self.p, 'NECK_BACK', self.p.NECK) if p['view'] == 'back' else self.p.NECK; q['head_at'] = (round(nk[0] - nc + p['head'][0]), round(nk[1] - nr + p['head'][1]))
         q['pins'] = [self.pin(q, r) for r in self.ropes]
         return q
 

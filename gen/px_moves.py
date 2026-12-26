@@ -105,10 +105,11 @@ class Moves:
             return im
         return f
 
-    def slash(self, start, reach, thick=.3, fan=FAN, seed=1, spark=24, flare=1.):
+    def slash(self, start, reach, thick=.3, fan=FAN, seed=1, spark=24, flare=1., gone=0.):
         """Six drawings of one strike as (behind, in front) pairs: white flash, full colour with a pale rim, then the path wears
         away from the start of the swing. Flat see-through copies make the glow; needles, a star and shards sit on the blade tip.
-        flare scales the needles: below 1 for a long weapon that ends high, or they leave the canvas."""
+        flare scales the needles: below 1 for a long weapon that ends high, or they leave the canvas.
+        gone: share of the path that has vanished by the third drawing; a full wheel upwards needs about .42, or a lone fin stays behind the body."""
         C = self.c; soft = lambda k, a: C[k][:3] + (a,)
         def cut(colour, **k): return lambda q: smear(SIZE, q['far_arm_pts'][0], q['tip'], start, colour, floor=GROUND - 1, **{'reach': reach, 'thick': thick, **k})
         def glow(a, wide, **k): return [cut(soft('accent', a // 2), grow=wide * 2, **k), cut(soft('accent', a), grow=wide, **k)]
@@ -125,8 +126,8 @@ class Moves:
         s = lambda k: self.sparks(k, fan, r1=spark); echo = lambda t: cut(C['pale'], reach=reach + 7, thick=.02, tail=t)
         return [(both(*glow(110, 4), cut(C['pale'])), both(hit(0, reach * .36, .78, 6), s(0))),
                 (both(*glow(110, 5), cut(C['accent']), cut(C['pale'], tail=.1, thick=thick * .26), echo(.3)), both(hit(1, reach * .3, .95, 5), s(1.2))),
-                (both(*glow(70, 3, tail=.3, thin=.85), cut(C['accent'], tail=.26, thin=.85), cut(C['pale'], tail=.42, thick=thick * .2), echo(.6)), both(hit(2, 0, 1.0, 1), s(2.4))),
-                (cut(C['accent'], tail=.48, thin=.55), hit(3, 0, 0, 0)), (cut(C['deep'], tail=.68, thin=.32), hit(4, 0, 0, 0)), (cut(C['accent'], tail=.72, thin=0, dashes=3), None)]
+                (both(*glow(70, 3, tail=max(.3, gone), thin=.85), cut(C['accent'], tail=max(.26, gone), thin=.85), cut(C['pale'], tail=max(.42, gone), thick=thick * .2), echo(.6)), both(hit(2, 0, 1.0, 1), s(2.4))),
+                (cut(C['accent'], tail=max(.48, gone), thin=.55), hit(3, 0, 0, 0)), (cut(C['deep'], tail=.68, thin=.32), hit(4, 0, 0, 0)), (cut(C['accent'], tail=.72, thin=0, dashes=3), None)]
 
     # --- moves -----------------------------------------------------------------------------------------
     def idle_pose(self, f, n=16):

@@ -60,6 +60,10 @@ python gen/px_measure.py check gen/range_small_action.json characters/<name>/out
 - **Eyes:** a near-black lash touching the fringe, 4 px on the near eye and 3 on the far one. Below it a pupil **1 px wide**, 2 rows,
   with 1 px of white on its outer side. The pupil must be dark: near-black above, a deep shade of the eye colour below. Bright irises
   2 to 3 px wide were the main fault of the first version. If the eye colour is as light as the skin (amber), make both rows black.
+- **A face of her own.** These numbers were counted from faces drawn in the style of known games, so following them to the letter gives a face
+  that looks borrowed: straight lash bar over both eyes, nearly frontal white face, plain blunt fringe. Keep the sizes, change the build: turn the face
+  the way she moves (far eye a sliver at the front edge, no white), give the lash its own shape (3 px with a 1 px drop at the back in the
+  courier), and sweep or part the fringe. Draw 4 or 5 faces side by side and compare them with the references before choosing.
 - A quieter option is no eyes at all: a 2-row band of skin shadow under the fringe, then one row of lit skin.
 - A pale collar right under the chin makes the face look long. Put a row of skin shadow between them and keep the collar small.
 - **Never rotate or shear the head.** At this size the eyes slide off the face. Draw `HEAD`, `HEAD_UP` and `HEAD_DOWN` by hand:
@@ -104,7 +108,8 @@ Hair decides whether the character looks like anime. Give it as much time as the
   start of the swing, so what is left stays by the blade.
 - **Thrust:** no ring. One long blade of light through the line of the weapon, at least 2.5 x body height long and widest just behind the real tip,
   with two short shock arcs in front. It wears away from the back. Not an arrow, and no square rear end (`thrust` in the lancer's `moves.py`).
-- **Low rising swing:** start it at about -190 or beyond for a full wheel. A start near -96 leaves a lone fin behind the body.
+- **Low rising swing:** start it at about -190 or beyond for a full wheel. A start near -96 leaves a lone fin behind the body. Set
+  `gone` to about .44 so the part behind her is away by the third drawing (`HIT2` of the courier).
 - In the white drawing put the accent star behind the pale shape, or it looks like coloured cracks.
 - The body holds the end pose while the smear wears away, then 3 to 6 drawings back to ready.
 - Times: wind-up 40 to 50 ms, white flash 30 ms, wearing 40 to 60 ms each. In a scene hold the second slash drawing 80 to 120 ms
@@ -149,9 +154,16 @@ Write them in the character folder as `moves.py`: a subclass of `Moves` with one
 - Cloth balls up or folds forward: lower `drag`, lower `kink`, set `wall`. For long ropes start at drag .80, kink 20.
 - The smear melts into pale hair: fill it with the accent colour and keep only the rim pale.
 - A side lock looks like a beard in the dash: raise the lock's `air` so it blows back.
+- She looks like a turtle even while standing: check `READY` first. The middle of the skull (without hair and bow) sits within 1 px of the hips,
+  `lean` is 3 at most, and the collar is under the chin, not behind it. Move the head with `NECK` (a larger column sets it back), then look at every
+  clip again: a head set back shows the collar beside a lowered chin (shade it in `HEAD_DOWN`) and slips behind the arm in the dash.
+- Broad shoulders in the run: an arm thrown straight back is the same colour as the coat, so it adds to the torso. Coat and sleeves together should be
+  9 to 12 px wide under the chin, clearly less than the head. Bring the shoulders together with the pose value `shoulders=(-1.5, 2)`, bend the
+  elbow about 60 degrees and swing the near arm against the near leg. Do not sink the head to hide the neck: that widens the shoulders too.
+- White dots behind the hips: the hidden top of a pale leg. Draw its first 3 rows in the coat colour.
 - The runner cranes the neck like a turtle: the head sits upright on a leaning spine, so the chin ends up in front of the chest.
   In every forward-leaning pose move `head` back 1 to 2 px and down 1 to 2 px until no neck shows and the chin overlaps the collar.
-  Never push the head forward to add speed; use lean, hair and cloth for that.
+  If it still looks craned, straighten the back too (18 instead of 25 degrees in the courier's run). Never push the head forward to add speed; use lean, hair and cloth for that.
 - A rear leg floats in a deep crouch: only the lower foot is placed on the ground. Reduce the rear thigh angle
   until that foot reaches it too.
 - A blade or cloth goes through the floor: change the wind-up angle. Rows below the ground are cut off as a last resort.
