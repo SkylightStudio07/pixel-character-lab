@@ -1,64 +1,357 @@
-# Pixel Character Lab · 도트 캐릭터 테스트
+<h1 align="center">Pixel Character Lab</h1>
 
-2026-12-06 첫 실험. 기존 SpriteLab/ComfyUI/Live2D 서버를 기동하거나 수정하지 않는 별도 CPU 작업실입니다.
+<p align="center">
+  <b>English</b> · <a href="README.ko.md">한국어</a>
+</p>
 
-## 먼저 보기
+<p align="center">
+  <img src="docs/film-umbrella-courier-small-skills.gif" width="640" alt="The small Umbrella Courier strolls, blocks a shot, bounces on drones, swings from a street lamp and rests">
+</p>
 
-`open-preview.bat`를 더블클릭하거나 `preview.html`을 기본 브라우저로 여세요.
-이미지는 HTML 안에 포함되어 있어 인터넷·로컬 서버·fetch가 필요 없습니다.
-재생/정지, 프레임 이동, 배율, 밝은/어두운/체커 배경, 실루엣, 픽셀 격자를 제공합니다.
+Anime pixel characters with full action-game move sets. A person gives the direction; a language model (Claude) types the characters as small text grids and writes the code that moves them.
 
-- 현재 결과: `artifacts/v3/`
-- 정지 원본: `standing.png` (48×48, 투명)
-- Idle 시트: `idle.png` (384×48, 8프레임), `idle.json` (프레임 시간 포함)
-- Idle GIF: `idle.gif` (정수 6배, 2.30초 루프)
-- 편집본: `moss-courier.aseprite` (indexed, 12레이어)
-- 개별 PNG: `frames/`, 검수용 파츠 PNG: `layers/`
-- 소스: `source/moss-courier-v3.pxl`
-- 검증 결과: `artifacts/v3/validation.json`
-- 인계 묶음: `moss-courier-test.zip` (도구 실행 파일·가상환경 제외)
+No image generator draws these characters. Every pixel comes from a letter in a grid or from a few lines of drawing code, so face, colours and proportions stay the same in every drawing.
 
-## 캐릭터
+<p align="center">
+  <img src="docs/lineup.gif" width="784" alt="Four characters standing side by side at the same scale">
+</p>
 
-**이끼길 전령 / Moss Courier**. 청록 후드, 주황 스카프, 짧은 검을 든 오리지널 캐릭터입니다.
-캔버스48×48, 실제 기준 그림29×38, 불투명 색20개, 왼쪽 위 조명, 기준선y42, 피벗(24,43).
-코드와 명시적인 픽셀 배열을 LLM이 작성하고 pxl이 그대로 래스터화했습니다.
-이미지 모델·영상 모델·자동 도트화·배경 제거는 사용하지 않았습니다.
+| Character | Height | Weapon | Clips |
+|---|---|---|---|
+| **[Umbrella Courier, small](#umbrella-courier-small)** | 35 px | an umbrella, closed or open | 15 |
+| **[Umbrella Courier](#umbrella-courier)** | 48 px | closed umbrella, used like a sword | 14 |
+| **[Gate Lancer](#gate-lancer)** | about 48 px | the barrier pole of a level crossing | 10 |
+| **[Lamp Ronin](#lamp-ronin)** | about 50 px | long sword | 9 |
 
-PixelFX에서는 작은 픽셀 단위의 코드 제작과 렌더→관찰→수정 과정을 참고했습니다.
-PixelFX의 캐릭터 그림이나 효과 코드를 복사하지 않았으며, PixelFX 자체도 설치하지 않았습니다.
+That is 48 clips and 930 drawings, not counting the films. All of them are in this repository as transparent PNG files at their real size.
 
-## 다시 만들기
+## Umbrella Courier, small
 
-`rebuild.bat` 실행. 이 폴더의 `.venv`와 `vendor/pxl/pxl.exe`를 사용합니다.
+The same girl redrawn for a quieter game about walking through the night. Her umbrella is a cane, a shield, a pogo stick, a parachute, a hook and a roof.
 
-```powershell
-.venv/Scripts/python.exe build_character.py --revision v3
-.venv/Scripts/python.exe build_preview.py
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/walk.gif" width="96" alt="Umbrella Courier, small, walk"><br><b>walk</b><br>the umbrella is a cane</td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/rest.gif" width="188" alt="Umbrella Courier, small, rest"><br><b>rest</b><br>sitting under it, with fireflies</td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/glide.gif" width="240" alt="Umbrella Courier, small, glide"><br><b>glide</b><br>sinking under the open umbrella</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/guard.gif" width="288" alt="Umbrella Courier, small, guard"><br><b>guard</b><br>the umbrella throws a shot back</td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/pogo.gif" width="286" alt="Umbrella Courier, small, pogo"><br><b>pogo</b><br>bouncing from one enemy to the next</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/swing.gif" width="376" alt="Umbrella Courier, small, swing"><br><b>swing</b><br>hook the lamp, swing through, let go, open the umbrella</td>
+  </tr>
+</table>
+
+She has the full action set too.
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/idle.gif" width="82" alt="Umbrella Courier, small, idle"><br><b>idle</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/run.gif" width="108" alt="Umbrella Courier, small, run"><br><b>run</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/jump.gif" width="122" alt="Umbrella Courier, small, jump"><br><b>jump</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/hurt.gif" width="114" alt="Umbrella Courier, small, hurt"><br><b>hurt</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/dash.gif" width="286" alt="Umbrella Courier, small, dash"><br><b>dash</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/attack1.gif" width="270" alt="Umbrella Courier, small, attack 1"><br><b>attack 1</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/attack2.gif" width="258" alt="Umbrella Courier, small, attack 2"><br><b>attack 2</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/attack3.gif" width="272" alt="Umbrella Courier, small, attack 3"><br><b>attack 3</b></td>
+  </tr>
+</table>
+
+<details>
+<summary>Demo film with run, dash and combo</summary>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier-small/out/combo.gif" width="302" alt="Umbrella Courier, small, combo"><br><b>combo</b></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/film-umbrella-courier-small-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
+</p>
+
+</details>
+
+## Umbrella Courier
+
+The first one: closer to the camera, longer hair, bigger effects. Her five skills all come from the umbrella and the rain.
+
+<p align="center">
+  <img src="docs/film-umbrella-courier-skills.gif" width="640" alt="The big Umbrella Courier shows her five skills against drones">
+</p>
+
+<table>
+  <tr>
+    <td width="260"><b>flurry</b><br>Six fast thrusts, then one long lance of light.</td>
+    <td><img src="characters/umbrella-courier/out/flurry.gif" width="534" alt="Umbrella Courier, flurry"></td>
+  </tr>
+  <tr>
+    <td width="260"><b>whirl</b><br>Three turns rising off the ground, then a flat one at knee height.</td>
+    <td><img src="characters/umbrella-courier/out/whirl.gif" width="486" alt="Umbrella Courier, whirl"></td>
+  </tr>
+  <tr>
+    <td width="260"><b>boomerang</b><br>She opens the umbrella, throws it like a saw and catches it.</td>
+    <td><img src="characters/umbrella-courier/out/boomerang.gif" width="482" alt="Umbrella Courier, boomerang"></td>
+  </tr>
+  <tr>
+    <td width="260"><b>blink</b><br>She vanishes and stands on the other side. The cuts arrive late.</td>
+    <td><img src="characters/umbrella-courier/out/blink.gif" width="440" alt="Umbrella Courier, blink"></td>
+  </tr>
+  <tr>
+    <td width="260"><b>dive</b><br>A leap, a short glide, then she drops as a ball and the water jumps up.</td>
+    <td><img src="characters/umbrella-courier/out/dive.gif" width="510" alt="Umbrella Courier, dive"></td>
+  </tr>
+</table>
+
+<details>
+<summary>All other moves</summary>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/idle.gif" width="146" alt="Umbrella Courier, idle"><br><b>idle</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/run.gif" width="132" alt="Umbrella Courier, run"><br><b>run</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/jump.gif" width="178" alt="Umbrella Courier, jump"><br><b>jump</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/hurt.gif" width="164" alt="Umbrella Courier, hurt"><br><b>hurt</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/dash.gif" width="296" alt="Umbrella Courier, dash"><br><b>dash</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/attack1.gif" width="346" alt="Umbrella Courier, attack 1"><br><b>attack 1</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/attack2.gif" width="312" alt="Umbrella Courier, attack 2"><br><b>attack 2</b></td>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/attack3.gif" width="332" alt="Umbrella Courier, attack 3"><br><b>attack 3</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/umbrella-courier/out/combo.gif" width="364" alt="Umbrella Courier, combo"><br><b>combo</b></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/film-umbrella-courier-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
+</p>
+
+</details>
+
+## Gate Lancer
+
+She keeps a level crossing on a midnight railway line and fights with the barrier itself. In her big move the hair lamps blink, the bar comes down and the night express goes through.
+
+<p align="center">
+  <img src="characters/gate-lancer/out/express.gif" width="680" alt="The Gate Lancer calls a train made of light">
+</p>
+
+<details>
+<summary>All other moves</summary>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/idle.gif" width="140" alt="Gate Lancer, idle"><br><b>idle</b></td>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/run.gif" width="154" alt="Gate Lancer, run"><br><b>run</b></td>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/jump.gif" width="182" alt="Gate Lancer, jump"><br><b>jump</b></td>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/hurt.gif" width="154" alt="Gate Lancer, hurt"><br><b>hurt</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/dash.gif" width="346" alt="Gate Lancer, dash"><br><b>dash</b></td>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack1.gif" width="456" alt="Gate Lancer, attack 1"><br><b>attack 1</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack2.gif" width="356" alt="Gate Lancer, attack 2"><br><b>attack 2</b></td>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/attack3.gif" width="492" alt="Gate Lancer, attack 3"><br><b>attack 3</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/gate-lancer/out/combo.gif" width="518" alt="Gate Lancer, combo"><br><b>combo</b></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/film-gate-lancer-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
+</p>
+
+</details>
+
+## Lamp Ronin
+
+Short spiky hair, wide sleeves and a very long scarf. He was made to check that the tools work for someone who shares nothing with the courier.
+
+<p align="center">
+  <img src="docs/film-lamp-ronin-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
+</p>
+
+<details>
+<summary>All other moves</summary>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/idle.gif" width="158" alt="Lamp Ronin, idle"><br><b>idle</b></td>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/run.gif" width="130" alt="Lamp Ronin, run"><br><b>run</b></td>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/jump.gif" width="168" alt="Lamp Ronin, jump"><br><b>jump</b></td>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/hurt.gif" width="192" alt="Lamp Ronin, hurt"><br><b>hurt</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/dash.gif" width="296" alt="Lamp Ronin, dash"><br><b>dash</b></td>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack1.gif" width="346" alt="Lamp Ronin, attack 1"><br><b>attack 1</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack2.gif" width="296" alt="Lamp Ronin, attack 2"><br><b>attack 2</b></td>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/attack3.gif" width="332" alt="Lamp Ronin, attack 3"><br><b>attack 3</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="characters/lamp-ronin/out/combo.gif" width="354" alt="Lamp Ronin, combo"><br><b>combo</b></td>
+  </tr>
+</table>
+
+</details>
+
+## How it works
+
+A character is 11 to 15 small text grids. One letter is one pixel, and each letter stands for one of 14 to 20 colours. This is the head of the small courier, exactly as it is typed:
+
+```text
+.....bbbbbb......
+...bbbbbbbbbb....
+..bbbbbbbbbbbb...
+.bbbbbbbbbbbbbb..
+.bbkbbbbbbbbbbb..
+.bbkbbbbbbbbbbbb.
+.bbkbbbbbbbbbbbb.
+.kbkbbbbkbbbbbkb.
+.kbkbbbkkkbbbkkb.
+.kbkkdEEEddEEkkb.
+.kkbkEWXssWXdkkb.
+..kbksWTssWTdkb..
+..kbkdssssssdkb..
+...kkk.ddd..kb...
 ```
 
-첫 파일은 Python 표준 라이브러리와 pxl만 사용합니다.
-미리보기 생성·픽셀 검수는 Pillow12.0.0을 사용합니다(`requirements.txt`).
-설치 도구는 공식 pxl v0.2.3 Windows x64이며 공개 SHA256SUMS와 대조했습니다.
-기록: `vendor/pxl/install-record.json`. 시스템 PATH나 기존 AI 클라이언트 설정을 바꾸지 않았습니다.
+The tools bend the grids along bones and hang the hair and cloth on ropes:
 
-## LLM 연결
+<p align="center">
+  <img src="docs/how.png" width="763" alt="Left: the grids. Middle: bones and hair ropes. Right: the finished drawing.">
+</p>
 
-현재 제작은 LLM→터미널→pxl CLI 경로입니다. 별도 LLM API를 연결하거나 키를 등록하지 않았습니다.
-`mcp-config.example.json`에는 이 작업실 전용 MCP 설정 예제가 있습니다.
-실제 stdio 초기화와 도구 목록, 기존 그림 읽기를 점검하고 바로 종료합니다. 상주 웹 서버는 없습니다.
-다음 세션에서도 CLI로 곧바로 픽셀 수정이 가능하며, 전역 MCP 등록은 필수가 아닙니다.
+- **The head is never rotated.** At this size the eyes would slide off the face, so looking up, level and down are three separate drawings.
+- **Hair and cloth follow by physics.** Nobody draws them for each frame. They trail in a run, lift in a fall and settle when she stops.
+- **An attack does not show the swing.** After a short wind-up, one drawing shows the whole path of the blade, and then the slash wears away.
+- **Every drawing has its own duration.** A flash lasts 30 ms, the pause before a big hit 80 to 200 ms.
+- **Looking is part of the work.** After each change the model looks at the enlarged result and corrects it. For a new character or style, a second model reviews it as well.
 
-## 검수와 한계
+## Try it
 
-8프레임 공통20색·이진 알파·고정 발 영역·첫/끝 그림 동일·시트/개별 프레임 일치·GIF 표시시간을 확인합니다.
-움직임을 되돌렸을 때 깜빡임 이외 원본 파츠가 정확히 같은 픽셀인지87건 비교합니다.
-이 검사는 그림의 아름다움이나 애니메이션 자연스러움을 보증하지 않습니다.
-현재는 서 있는 캐릭터와 제한된 idle만 만든 첫 시제품이며 걷기·공격은 미제작입니다.
-자동 lint의 외딴 픽셀 경고는 눈·손·작은 하이라이트 등 의도한 세부를 포함하므로 별도 육안 판정이 필요합니다.
+You need Python (tested with 3.12), numpy and Pillow.
 
-첫 세 차례 수정과 다음 실험 항목은 `LESSONS.md`에 있습니다.
+```bash
+git clone https://github.com/SkylightStudio07/pixel-character-lab.git
+cd pixel-character-lab
+pip install -r requirements.txt
 
-참고: https://github.com/dunkbing/pxl · https://github.com/patch-gg/pixelfx/blob/main/docs/AUTHORING.md
+python characters/umbrella-courier-small/build.py walk swing      # chosen clips; without names: all
+python gen/px_scene.py characters/umbrella-courier-small skills   # the film at the top of this page
+```
 
-미리보기 UI의 실제 브라우저 조작은 미검증입니다. 앱 내 브라우저가 file URL을 허용하지 않아 자동 확인을 중단했습니다. PNG/프레임/레이어/GIF 파일을 직접 검수했고, preview.html은 사용자가 기본 브라우저에서 열 수 있습니다. 이를 우회하기 위한 서버는 켜지 않았습니다.
+The results are in `characters/<name>/out/`:
+
+- `walk.gif`: enlarged four times, for looking at
+- `walk/00.png`, `01.png`, ...: transparent drawings at real size, for a game
+- `walk/clip.json`: the duration of each drawing in milliseconds
+
+All PNG files of a character share one 340 × 178 canvas with the ground at row 156. The character stands at column 146; a few big moves start further left to have room in front.
+
+## Make your own character
+
+Open this repository in [Claude Code](https://claude.com/claude-code) and ask for one:
+
+> Make a new pixel character: a lighthouse keeper with a harpoon.
+
+The [pixel-action skill](.claude/skills/pixel-action/SKILL.md) takes over from there. The model writes a design sheet first, then draws the grids, renders all moves, looks at them and shows you the GIFs. The Gate Lancer was first made this way, by a separate agent that worked from the skill.
+
+You can also do it by hand: copy the nearest folder in `characters/` and redraw the grids in `parts.py`. Big moves go into `moves.py`.
+
+## Two styles
+
+| | Clear eyes | Small night |
+|---|---|---|
+| Example | Umbrella Courier | Umbrella Courier, small |
+| Good for | action close to the camera, big effects | calm or exploring games, wide views, dark scenes |
+| Height | 48 px, about 2.7 heads | 35 px, 2.5 heads |
+| Face | 10 px wide, turned the way she moves | 8 px wide, nearly frontal |
+| Hair | light, base and shade, with a short shine | three broad flat bands |
+
+Neither has an outline, a mouth or a nose. The full rules are in the skill.
+
+## Limits
+
+- Side view only, facing right.
+- One weapon, held in one hand or two. Guns need changes to the code.
+- The tools render and measure, but they do not judge quality. Someone has to look.
+- Lamp Ronin and Gate Lancer still have an older, narrower eye design.
+
+## What is where
+
+| Path | Content |
+|---|---|
+| `characters/<name>/parts.py` | palette, grids, bones and ropes of a character |
+| `characters/<name>/moves.py` | the character's own skills, if any |
+| `characters/<name>/DESIGN.md` | design sheet, written before the first pixel |
+| `characters/<name>/out/` | GIFs, contact sheets and the PNG drawings |
+| `gen/px_*.py` | the tools: grids on bones, shared moves, demo film, measuring, review |
+| `.claude/skills/pixel-action/` | the instructions the model works from, with every correction so far |
+| `docs/` | pictures for this page and notes on the first experiment |
+
+The other folders in `characters/` are earlier studies, some of them after existing characters. The current tools do not use them.
+
+## Where it started
+
+About three weeks earlier, the first test was a standing courier in a hood, 48 × 48 px, 8 drawings:
+
+<img src="artifacts/v3/idle.gif" width="144" alt="Moss Courier">
+
+The notes on that experiment are in [docs/first-experiment.md](docs/first-experiment.md) (Korean).
+
+## Licence
+
+There is no licence file yet. Please ask before you reuse the art or the code.
