@@ -34,7 +34,7 @@ const floorAt = (x, y, half = HALF) => solids.find(s => x + half > s.x && x - ha
 let p, drones, shots, bits, cam, time, clock, shake, stop, done, safe, note;
 
 function reset() {
-  p = { x: LEVEL.start, y: FLOOR, vx: 0, vy: 0, face: 1, state: 'idle', anim: 'idle', k: 0, t: 0, ground: true, off: 0, coyote: 0, dashed: false, hits: 0, queue: false, struck: null, ring: null, wait: 0, blink: 0, lift: 0, cool: 0, first: true };
+  p = { x: LEVEL.start, y: FLOOR, vx: 0, vy: 0, face: 1, state: 'idle', anim: 'idle', k: 0, t: 0, ground: true, off: 0, coyote: 0, dashed: false, hits: 0, queue: false, struck: null, ring: null, wait: 0, blink: 0, cool: 0, first: true };
   drones = LEVEL.drones.map((d, i) => ({ ...d, home: d.y, ph: i, st: 'fly', t: 0, gun: 900 })); shots = []; bits = [];
   cam = { x: 0, y: 0, ahead: 30 }; time = 0; clock = 0; shake = 0; stop = 0; done = false; safe = LEVEL.start; tell(TEXT.hello, 3200);
 }
@@ -53,7 +53,7 @@ function run(loop = true, root = false) {
   p.t = 0; const last = p.k === A[p.anim].length - 1; if (last && !loop) { p.t = f.ms; return 'end'; }
   p.k = last ? 0 : p.k + 1; if (root && !last) step((frame().dx - f.dx) * p.face, 0); return 'next';
 }
-const set = (state, anim = state, k = 0) => { p.state = state; p.lift = 0; play(anim, k); };
+const set = (state, anim = state, k = 0) => { p.state = state; play(anim, k); };
 
 /** Move and stop at walls, floors and ceilings. */
 function step(dx, dy) {
@@ -178,10 +178,10 @@ const STATES = {
   guard_down() { if (!held.guard && act()) return; if (dir()) return set('ground', 'start'); if (run(false) === 'end') set('idle'); },
 
   attack() {
-    const e = run(false, true), f = frame(), all = A[p.anim], first = all.findIndex(q => q.on); p.lift = f.dy; if (p.k > first && pressed('hit')) { use('hit'); p.queue = true; }
+    const e = run(false, true), f = frame(), all = A[p.anim], first = all.findIndex(q => q.on); if (p.k > first && pressed('hit')) { use('hit'); p.queue = true; }
     if (e === 'next' && p.k === first) { sound('slash' + p.hits); if (p.hits === 3) { dust(p.x + 20 * p.face, -p.face); dust(p.x - 16 * p.face, p.face); } }
     if (f.on) for (const o of drones) if (o.st === 'fly' && !p.struck.has(o) && Math.hypot(o.x - p.x - 6 * p.face, o.y - p.y + 18) < [0, 52, 54, 62][p.hits]) { p.struck.add(o); kill(o); stop = p.hits === 3 ? 90 : 60; shake = p.hits === 3 ? 220 : 130; bit('knock', o.x, o.y); }
-    if (p.k > first + 1) { if (pressed('jump')) { p.lift = 0; return jump(); } if (pressed('dash')) { p.lift = 0; return dash(); } }
+    if (p.k > first + 1) { if (pressed('jump')) return jump(); if (pressed('dash')) return dash(); }
     if (p.queue && p.hits < 3 && p.k > first + 2) return strike(p.hits + 1);
     if (e === 'end') set('recover', 'recover' + p.hits); if (!floorAt(p.x, p.y)) { p.ground = false; if (p.k > first + 2) set('air', 'fall'); }
   },
@@ -272,7 +272,7 @@ function draw() {
   for (const s of shots) sprite(c, A[s.mine ? 'shot_back' : 'shot'][0].f, Math.round(s.x) - cx, Y(s.y), s.v < 0);
   if (p.state !== 'gone' && !(p.blink > 0 && p.state !== 'hurt' && Math.floor(p.blink / 70) % 2)) {
     const f = frame(), swing = p.state === 'swing' && !(p.off > 0); let X, y;
-    if (p.state === 'swing') { const [fx, fy] = f.feet; X = Math.round(p.x - p.face * fx) - cx; y = Y(p.y + fy) + 1; } else { X = Math.round(p.x) - cx; y = Y(p.y + p.lift) + 1; }
+    if (p.state === 'swing') { const [fx, fy] = f.feet; X = Math.round(p.x - p.face * fx) - cx; y = Y(p.y + fy) + 1; } else { X = Math.round(p.x) - cx; y = Y(p.y + f.dy) + 1; }
     if (f.b) sprite(c, f.b, X, y, p.face < 0); sprite(c, p.face < 0 ? f.l : f.r, X, y); if (f.f) sprite(c, f.f, X, y, p.face < 0);
     if (p.state === 'rest' || p.state === 'bench') for (const [dx, h, s, i] of [[36, 20, .55, 0], [-32, 30, .4, 1], [47, 38, .7, 2]]) { const t = time / 100, u = (t * s / 14 + i * .37) % 1; if (u > .12 && u < .9) { c.fillStyle = u > .3 && u < .7 ? k.accent : k.deep; c.fillRect(Math.round(p.x + dx + 3 * Math.sin(t * .3 + i * 2)) - cx, Y(p.y - h - 18 * u), 1, 1); } }
   }

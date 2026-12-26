@@ -61,8 +61,9 @@ class Take(Clip):
 
 
 def keep(name, takes, **more):
-    """Store drawings as an animation. dx, dy: how far the character has moved since the first drawing."""
+    """Store drawings as an animation. dx: how far the character has moved since the first drawing, dy: how far the drawing is above (-) the point she stands on."""
     x0, a0 = takes[0]['at']; out = []
+    if a0 < 30: a0 = 0                                                                      # moves on the ground may start with a hop; moves in the air were recorded high up
     for t in takes:
         x, air = t['at']; px, py = round(CX + x), round(GROUND - air); d = dict(ms=t['ms'], dx=round(x - x0, 1), dy=round(a0 - air, 1))
         light = (lambda im: im) if t['flash'] else lambda im: S.lit(im, **M.LIGHT)
