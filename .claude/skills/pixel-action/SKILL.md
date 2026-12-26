@@ -16,6 +16,7 @@ render every move. Look at each result and correct it; the tools do not judge qu
 | `gen/px_scene.py` | demo film: run, dash, combo against drones |
 | `gen/px_look.py` | enlarge chosen drawings, several characters side by side |
 | `gen/px_measure.py` | measure sprites and compare with a reference range |
+| `gen/px_review.py` | send pictures and one fixed question to another model, read-only |
 
 Worked examples: `characters/umbrella-courier` (style 1: long hair, bow, skirt, umbrella, five skills) and
 `characters/umbrella-courier-small` (style 2: the same girl, small). `characters/lamp-ronin` (short spiky hair, scarf, coat, long sword) and
@@ -67,13 +68,33 @@ python gen/px_measure.py check gen/range_small_action.json characters/<name>/out
 3. **Draw the grids** in `parts.py`: copy the nearest example and redraw every grid. Take head rows and `BONES` from the
    style table; leg rows = thigh + shin, torso rows = torso, arm rows = upper + fore. `WEAPON`: first row is the butt,
    last row the tip. `FOOT`: left column is the sole, last row the toe. Compare 4 or 5 hair palettes in one picture first.
-4. **Render and look** at the standing pose at 6x with `px_look.py`, next to an existing character. Fix the face first.
-5. **All moves:** `build.py`, then look at every clip with `px_look.py -z 3`; attack sheets are too wide to judge whole. Then the film.
+4. **Render and look** at the standing pose at 6x with `px_look.py`, next to an existing character. Fix the face first. Then the first outside review (see Review).
+5. **All moves:** `build.py`, then look at every clip with `px_look.py -z 3`; attack sheets are too wide to judge whole. Then the film,
+   then the second outside review.
 6. **Compare:** `px_measure.py check` on `out/idle/00.png`. Use it to find causes (too much light, too few
    mid-tones), not as a score to chase. The range came from one game, and the courier herself is flagged as too light. A long
    weapon distorts height, area and edges.
 7. **Show the user the GIFs** and ask for the parts they dislike. Add what you learn to "Corrections" below,
    or report it if you may not edit this file.
+
+## Review
+
+Whoever drew the character stops seeing its faults. For a new character or a changed style, ask another model; not for a single colour or one move.
+
+```bash
+python gen/px_review.py characters/<name> --keep "plain fringe; teal band on the umbrella"
+python gen/px_review.py characters/<name> --ref style.png --done "tie moved down, hair in three bands"
+python gen/px_review.py characters/<name> --clips walk glide --film skills.gif          # new moves
+```
+
+- Two rounds: after the standing pose and after all moves. A third one only if the overall score is below 8. Then stop and ask the user.
+- `--keep` names what is on purpose (MUST KEEP features and style rules), or the reviewer asks to remove it.
+- **Check every claim against the pixels** before changing anything; the rulers in `stand.png` are canvas coordinates. A reviewer often sees a real fault and
+  names the wrong cause: it called correct pupils reversed, and the fault was a pale skin pixel beside them.
+- Accept what a player would notice at normal size. Reject what breaks the style table or the design sheet, and say so to the user.
+- Scores are a hint. They rise when the reviewer hears what was fixed, so each round starts a new conversation. The user decides.
+- It sees drawings, not playback. Ask the user about the feel of a move.
+- The pictures leave the computer. Pass `--ref` only with a picture the user allowed for this. No program installed: skip the step and say so.
 
 ## Look
 
@@ -154,10 +175,10 @@ Hair decides whether the character looks like anime. Give it as much time as the
 ## Skills (big moves)
 
 Write them in the character folder as `moves.py`: a subclass of `Moves` with one method per skill and `MOVES = <class>` at the end.
-`characters/umbrella-courier/moves.py` is the example. `px_scene.py <folder> skills` films all of them against drones.
+`characters/umbrella-courier/moves.py` is the loud example, `characters/umbrella-courier-small/moves.py` the quiet one (walk, guard, pogo, glide, rest). `px_scene.py <folder> skills` films all of them against drones.
 
 - Class values: `SKILLS` (names, exported as clips too), `HOME` (start x of each clip), `REEL` (order in the film), `STAGE` (start x in the film for
-  a move that needs more room in front). The canvas is 340 x 178 with x = 0 at column 146 and the ground at row 156: 194 px in front.
+  a move that needs more room in front), method `travel` (how she gets to the next skill in the film, for example on foot). The canvas is 340 x 178 with x = 0 at column 146 and the ground at row 156: 194 px in front.
 - A skill is `def name(self, c)`. Start from `c.last['x']`; add drawings with `c.add(pose, ms, back=, front=, body=, air=, snap=)` and blends with
   `c.to(pose, n, ms)`. `kill=[(px from x = 0, px above the ground)]` and `shake=` matter only in the film. `paint(...)` turns drawing functions into an effect.
 
@@ -224,9 +245,12 @@ Found with an outside reviewer in three rounds; each one was visible at normal s
 - Cuff, hand, hem and tights melt into one pale patch: end the sleeve 1 px earlier and make the hem under the hand dark.
 - A pale weapon trailing behind pale legs looks like a third leg: point it ahead in the run (`run_pose`).
 - The weapon floats beside the hand: a dark shaft disappears on a dark scene. Give the shaft the metal colour.
+- An open umbrella, shield or other big prop is a second weapon grid (`OPEN`, more names in `PROPS`) plus a half-open one for one drawing. Turning it by more than
+  about 5 degrees from upright or level makes its edge ragged at this size: keep the sway inside that, or draw a tilted grid.
+- A ring round an opening umbrella looks like a flying saucer: let a few short drops fly off the rim instead. Shock rings in front of the body: draw only the
+  half that faces the enemy.
+- Walking cane: hold the tip on one spot of the ground while the body passes (`cane` in the small courier's `moves.py`) and lift it before it reaches the feet.
 - Dust looks like litter: use the shaded tones instead of white (`puff`) and leave out the smallest blobs (`SPECK`).
-- Asking a second model for a review helps most with a side-by-side picture, a request for exact places and colours, and scores each round. Check its claims against the
-  pixels before changing anything, and write down what stays on purpose.
 
 ## Limits
 

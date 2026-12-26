@@ -22,7 +22,21 @@ MUST KEEP list, the colours' meaning and the umbrella are hers. Nothing is taken
 
 ## Poses of her own
 - Standing: upright, the umbrella held like a cane.
-- Running: the umbrella points ahead. Trailing behind the white legs it looked like a third leg.
+- Running, crouching, dashing: the umbrella points ahead. Trailing behind the white legs it looked like a third leg.
+
+## Quiet moves
+Five moves for a game about walking through the night. Each has one drawing no other move has.
+
+| Move | Idea | Its own drawing |
+|---|---|---|
+| walk | a stroll with the umbrella as a cane; the tip stays on one spot of the ground for four drawings | the cane swung ahead |
+| guard | a shot comes in, the umbrella opens in its way, holds for a breath, and throws it back | the dome seen from the side, she leans into it |
+| pogo | down on one head, off it on to the next | knees up, umbrella straight down |
+| glide | a jump, the umbrella opens, she sinks from side to side | hanging from the open umbrella |
+| rest | she sits down under the umbrella, blinks, wiggles a foot; fireflies | sitting, the hair lying on the ground |
+
+The open umbrella: 27 px wide, a dome with a lit right half, ribs one step darker than the panel, scalloped teal rim, brass shaft. `OPEN` is held up, `SHIELD` is the
+same dome mirrored so that its top is lit when it points ahead, `HALF` is shown for one drawing while it opens or closes.
 
 ## Left out at this size
-- The five umbrella skills and the back view. Idle, run, dash, jump, hurt, three hits and the combo are there.
+- The five big skills of style 1 and the back view.

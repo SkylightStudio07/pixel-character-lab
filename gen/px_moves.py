@@ -67,6 +67,7 @@ class Moves:
         self.SLAM = P(look='down', x=30, lean=44, near_leg=(-38, 26, 42), far_leg=(66, 88, 0), far_arm=(52, 6), blade=62, near_arm=(-108, 14), head=(0, 3), crown=(-6, -1))
         self.FLAT = P(look='up', lean=74, near_leg=(-66, 14, 50), far_leg=(20, 96, 40), near_arm=(-84, 12), far_arm=(-78, 8), blade=-86, head=(0, 4), crown=(-7, 3), air=5)
         self.CROUCH = P(lean=38, near_leg=(-34, 40, 30), far_leg=(52, 82, 0), near_arm=(-60, 30), far_arm=(-30, 20), blade=-66, head=(-1, 2))
+        self.DIP = P(lean=22, near_leg=(-12, 62, 0), far_leg=(56, 82, 0), near_arm=(-60, 20), far_arm=(-40, 10), blade=-66, head=(-1, 2))      # before a jump
         self.RAISE = P(x=-3, lean=-10, near_leg=(-10, 34, 0), far_leg=(30, 20, 0), far_arm=(168, 6), blade=202, near_arm=(34, 40), head=(-1, 0))
         self.LOW = P(lean=40, near_leg=(-34, 40, 20), far_leg=(56, 88, 0), far_arm=(-40, -10), blade=-70, near_arm=(-20, 60), head=(-1, 2))
         self.LEAP = P(look='down', air=17, lean=-14, near_leg=(-22, 78, 50), far_leg=(62, 92, 20), far_arm=(172, 8), blade=206, near_arm=(60, 40), head=(-1, 0), crown=(1, 3))
@@ -164,7 +165,7 @@ class Moves:
 
     def jump(self):
         P = self.p; c = self.clip(); c.add(self.ready, 150)
-        c.add(P(lean=22, near_leg=(-12, 62, 0), far_leg=(56, 82, 0), near_arm=(-60, 20), far_arm=(-40, 10), blade=-66, head=(-1, 2)), 60)
+        c.add(self.DIP, 60)
         up = P(look='up', lean=8, near_leg=(-26, 16, 60), far_leg=(50, 92, 20), near_arm=(-34, 10), far_arm=(60, 60), blade=130, crown=(-1, 3))
         fl = P(look='down', lean=14, near_leg=(-20, 40, 40), far_leg=(34, 50, 16), near_arm=(-92, 20), far_arm=(96, 20), blade=120, crown=(0, -2))
         for k, h in enumerate((10, 19, 25, 28)): c.add({**up, 'air': h}, 50, air=(-.05, .10 - .03 * k), back=self.puff(-4, k))

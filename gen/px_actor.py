@@ -10,7 +10,8 @@ A parts module holds:
   HEAD_SHUT      optional closed-eye head;  CROWN / CROWN_AT optional halo, hat or antenna above the head
   NECK           (column, row) of HEAD that sits on the neck
   HEAD_BACK, TORSO_BACK   optional back view for turns (pose view='back');  NECK_BACK its neck, if NECK is not in the middle
-  OPEN           optional second weapon grid, or any other name: a pose picks it with weapon='OPEN' (None = empty hand)
+  OPEN           optional second weapon grid: a pose picks it with weapon='OPEN' (None = empty hand)
+  PROPS          optional names of further weapon grids, picked the same way
   BONES          optional overrides of the bone lengths below
   ROPES          hair, scarf, cloth: dict(grid, on='head'|'torso', at, length, links, aim, layer, ...)
                  on head: at = (column, row) of HEAD. on torso: at = (px down from the neck, px to the front)
@@ -48,7 +49,7 @@ class Look:
 
     def __init__(self, parts):
         self.p = parts; g = lambda n: rows_of(getattr(parts, n)) if hasattr(parts, n) else None
-        self.g = {n: g(n) for n in 'HEAD HEAD_UP HEAD_DOWN HEAD_SHUT HEAD_BACK CROWN TORSO TORSO_BACK LEG FOOT ARM WEAPON OPEN'.split()}
+        self.g = {n: g(n) for n in ('HEAD HEAD_UP HEAD_DOWN HEAD_SHUT HEAD_BACK CROWN TORSO TORSO_BACK LEG FOOT ARM WEAPON OPEN'.split() + list(getattr(parts, 'PROPS', ())))}
         self.b = {**BONES, **getattr(parts, 'BONES', {})}; self.ready = {**READY, **getattr(parts, 'READY', {})}
         self.ropes = [{**ROPE, **r, 'rows': rows_of(getattr(parts, r['grid'])) if 'grid' in r else None} for r in parts.ROPES]
         self.roles = parts.ROLES

@@ -4,7 +4,8 @@
   px_scene.py <character folder> skills   -> skills.gif, skills-sheet.png: every skill of the folder's moves.py, one after another
 
 A moves class may set, all optional: WIND1 (pose values of the wind-up of the first hit), SPOTS (where the three drones hang),
-MOOD {colour name of T: '#rrggbb'} (another time of day; halo and halo1 add a stepped glow to moon and lamps), LIGHT dict(sun, shade, mood) for lit(), REEL (order of the skills), STAGE {skill: x} (start x on the canvas; the canvas ends 194 px in front of x = 0, so long skills need about -76).
+MOOD {colour name of T: '#rrggbb'} (another time of day; halo and halo1 add a stepped glow to moon and lamps), LIGHT dict(sun, shade, mood) for lit(), REEL (order of the skills), STAGE {skill: x} (start x on the canvas; the canvas ends 194 px in front of x = 0, so long skills need about -76),
+travel(c, number, skill) (how the character gets to the next skill; default: at a run).
 """
 import random
 import sys
@@ -248,8 +249,11 @@ def skills(c, order):
     for i, n in enumerate(order):
         c.wave = i
         if c.F: c.F.wave = i
-        for f in range(18 if i == 0 else 9): p, k = M.run_step(f); c.add(p, 60, dx=8, **k)
-        c.add({**M.SKID, 'x': 0}, 50, dx=6, back=M.puff(14, 0, 1)); h = getattr(M, 'STAGE', {}).get(n, 0)
+        if hasattr(M, 'travel'): M.travel(c, i, n)
+        else:
+            for f in range(18 if i == 0 else 9): p, k = M.run_step(f); c.add(p, 60, dx=8, **k)
+            c.add({**M.SKID, 'x': 0}, 50, dx=6, back=M.puff(14, 0, 1))
+        h = getattr(M, 'STAGE', {}).get(n, 0)
         if h: c.settle(h)                                               # a skill that needs more canvas in front of her says so
         getattr(M, n)(c); c.to({**M.ready, 'x': c.last['x']}, 4, 50); c.add(c.last, 120); c.settle()
     for f in range(14): w = 2 * pi * f / 16; c.add(M.idle_pose(f), 80, air=(-.018 - .016 * sin(w), -.006 * sin(w)))
