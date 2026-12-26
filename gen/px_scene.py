@@ -4,7 +4,7 @@
   px_scene.py <character folder> skills   -> skills.gif, skills-sheet.png: every skill of the folder's moves.py, one after another
 
 A moves class may set, all optional: WIND1 (pose values of the wind-up of the first hit), SPOTS (where the three drones hang),
-REEL (order of the skills), STAGE {skill: x} (start x on the canvas; the canvas ends 194 px in front of x = 0, so long skills need about -76).
+MOOD {colour name of T: '#rrggbb'} (another time of day), LIGHT dict(sun, shade, mood) for lit(), REEL (order of the skills), STAGE {skill: x} (start x on the canvas; the canvas ends 194 px in front of x = 0, so long skills need about -76).
 """
 import random
 import sys
@@ -28,6 +28,7 @@ W, H, FLOOR = 320, 180, 148
 T = {k: rgb(v) for k, v in dict(sky0='#2f3a5e', sky1='#435279', sky2='#676f94', sky3='#9a8399', sky4='#cf9f8d', sun='#f2d6ab', far='#56628a', far2='#4b567d',
      c1='#46557d', c2='#3d4a70', c3='#52638c', rib='#364264', dock='#2a3250', dock1='#353f63', dock2='#1f2640', sea='#4a5880', lamp='#f6d58c', red='#e2604f',
      o='#e07a3c', O='#a94c2f', w='#dfe5ea', m='#8290a6', M='#4e5a75', d='#262d44').items()}
+T.update({k: rgb(v) for k, v in getattr(M_, 'MOOD', {}).items()})
 DRONE = rows_of('''
 .........M..........
 .........M..........
@@ -150,7 +151,7 @@ class Film:
         for i in ids: self.dr[i].update(st='hit', t=0); self.kills.append(self.x)
 
     def add(self, pose, ms, dx=0, back=None, front=None, shake=0, stop=False, lead=62, body=None, **kw):
-        self.x += dx; im = self.body.frame(pose, 0 if stop else ms, **kw); q = self.body.q; im = self.raw = body(q) if body else im; im = im if pose.get('flash') else lit(im); self.last = pose; self.t += ms
+        self.x += dx; im = self.body.frame(pose, 0 if stop else ms, **kw); q = self.body.q; im = self.raw = body(q) if body else im; im = im if pose.get('flash') else lit(im, **getattr(M_, 'LIGHT', {})); self.last = pose; self.t += ms
         spr = Image.new('RGBA', SIZE)
         if back: spr.alpha_composite(back(q))
         spr.alpha_composite(im)

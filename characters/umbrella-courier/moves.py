@@ -23,6 +23,7 @@ class Courier(Moves):
     def __init__(self, parts):
         super().__init__(parts); P = self.p; C = self.c; self.soft = lambda k, a: C[k][:3] + (a,); self.brown = tuple(int(parts.PALETTE['O'][i:i + 2], 16) for i in (1, 3, 5)) + (255,)
         self.FLAT = P(self.FLAT, head=(2, 4))                                    # flying flat, the head leads; further back the arm hides her eyes
+        self.RAISE = P(self.RAISE, far_arm=(146, 22), blade=206); self.LEAP = P(self.LEAP, far_arm=(148, 24), blade=210)      # hand in front of the fringe, not behind the head
         self.COIL = P(lean=-6, near_leg=(-34, 20, 10), far_leg=(34, 40, 0), far_arm=(-62, 128), blade=86, near_arm=(40, 50), head=(-1, 1))
         self.STAB = P(lean=20, near_leg=(-46, 8, 26), far_leg=(50, 54, 0), far_arm=(84, 4), blade=88, near_arm=(-70, 24), head=(-1, 1))
         self.LANCE = P(lean=34, near_leg=(-58, 4, 38), far_leg=(66, 72, 0), far_arm=(86, 2), blade=89, near_arm=(-96, 10), head=(-1, 2))
@@ -231,7 +232,7 @@ class Courier(Moves):
         """Up, a slow float under the umbrella, a somersault, and straight down."""
         C, S = self.c, self.soft; x = c.last['x']
         c.add(self.p(x=x, look='up', lean=24, near_leg=(-12, 66, 0), far_leg=(58, 86, 0), near_arm=(-60, 20), far_arm=(-30, 10), blade=-60, head=(-1, 2)), 70)
-        up = self.p(look='up', lean=2, near_leg=(-18, 10, 60), far_leg=(36, 74, 30), near_arm=(-20, 8), far_arm=(168, 4), blade=176)
+        up = self.p(look='up', lean=2, near_leg=(-18, 10, 60), far_leg=(36, 74, 30), near_arm=(-20, 8), far_arm=(152, 14), blade=176)
         jet = lambda k: paint(lambda im, q: [needle(im, (q['hip'][0] - 8 + 6 * i, GROUND - 4 - 10 * (i % 2)), 180, 34 + 9 * (i % 3) - 8 * k, 2, C['pale' if i % 2 else 'accent'], C['accent'], back=.2) for i in range(4)] if k < 3 else None, lambda im, q: splash(im, (CX + x, GROUND), k + 1, (C['pale'], C['accent']), 2, 16, 18, 6) if k < 4 else None)
         for k, h in enumerate((18, 40, 54, 60)): c.add({**up, 'air': h, 'x': x + 2 * k + 2}, 40, air=(0, .16 - .03 * k), back=both(jet(k), self.puff(x, k, 1, 1.3), self.puff(x, k, -1, 1.3)))
         top = lambda q: down(q['blade'], 17, q['far_arm_pts'][-1]); f = {**self.FLOAT}

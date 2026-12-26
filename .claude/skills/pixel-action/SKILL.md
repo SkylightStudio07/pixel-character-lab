@@ -17,8 +17,31 @@ render every move. Look at each result and correct it; the tools do not judge qu
 | `gen/px_look.py` | enlarge chosen drawings, several characters side by side |
 | `gen/px_measure.py` | measure sprites and compare with a reference range |
 
-Worked examples: `characters/umbrella-courier` (long hair, bow, skirt, umbrella), `characters/lamp-ronin` (short spiky hair, scarf,
-coat, long sword) and `characters/gate-lancer` (twin tails, tail coat, spear in two hands, own attack effects). They share no drawing.
+Worked examples: `characters/umbrella-courier` (style 1: long hair, bow, skirt, umbrella, five skills) and
+`characters/umbrella-courier-small` (style 2: the same girl, small). `characters/lamp-ronin` (short spiky hair, scarf, coat, long sword) and
+`characters/gate-lancer` (twin tails, tail coat, spear in two hands, own attack effects) still have an older, narrower eye: use them for
+hair, clothes and weapons, not for the face.
+
+## Two house styles
+
+Choose one before drawing and keep it for the whole game; never mix them in one character or one scene. If the user names none, use 1.
+
+| | 1 "clear eyes" | 2 "small night" |
+|---|---|---|
+| For | action close to the camera, big effects | calm or exploring games, wide views, dark scenes |
+| Height without bow, build | 48 px, about 2.7 heads, slim | 35 px, 2.5 heads, soft |
+| Head grid | 18 rows, cap 17 to 18 px wide | 14 rows, cap 14 px wide |
+| Face | 10 px wide, 6 rows, turned the way she moves | 8 px wide, 4 rows, nearly frontal |
+| Lash | 4 px near, 2 px far, very dark shade of the eye colour, 1 px drop at the back | 3 px near with a 1 px drop at the back, 2 px far, near-black |
+| Iris | 2 px wide, 4 rows: dark, dark, mid, light from top to bottom, white behind it | 1 px wide, 2 rows, dark, 1 px of white behind each pupil |
+| Fringe | swept in two dark steps, one short shine | plain block, no shine, two dark steps; a dark vertical edge frames the face on both sides |
+| Hair | light, base, shade | base and shade, plus one darker violet for the inside |
+| Shades | same hue, darker | shifted to violet and blue |
+| Bones | the defaults | thigh 6, shin 7, foot 4, upper 5, fore 4, torso 9 |
+| Slash radius | 57, 62, 70 | 40, 41, 48 |
+| Film | dusk (default) | night: `MOOD` and `LIGHT` in `moves.py`; the cool 1 px light edge comes from the scene |
+
+Shared by both: no outline, no mouth, no blush, no nose, 13 to 16 colours, hair as locks on ropes, the whole Motion section.
 
 Run from the repository root with any Python that has numpy and Pillow (here `.venv/Scripts/python.exe`). Clips are independent, so
 start several builds at once.
@@ -40,8 +63,8 @@ python gen/px_measure.py check gen/range_small_action.json characters/<name>/out
 2. **Reference numbers.** Use native-size sprites of ONE style. `px_measure.py range` makes the target range;
    never mix outlined and outline-free sprites. `gen/range_small_action.json` is the outline-free action range.
    Video frames and scaled screenshots give mood only. Without sprites of your own use that file as it is.
-3. **Draw the grids** in `parts.py`: copy the nearest example and redraw every grid. Keep the head at 16 to 17 rows and
-   the leg at 19 rows unless you also change `BONES`; the 13 torso and 14 arm rows follow it too. `WEAPON`: first row is the butt,
+3. **Draw the grids** in `parts.py`: copy the nearest example and redraw every grid. Take head rows and `BONES` from the
+   style table; leg rows = thigh + shin, torso rows = torso, arm rows = upper + fore. `WEAPON`: first row is the butt,
    last row the tip. `FOOT`: left column is the sole, last row the toe. Compare 4 or 5 hair palettes in one picture first.
 4. **Render and look** at the standing pose at 6x with `px_look.py`, next to an existing character. Fix the face first.
 5. **All moves:** `build.py`, then look at every clip with `px_look.py -z 3`; attack sheets are too wide to judge whole. Then the film.
@@ -54,20 +77,21 @@ python gen/px_measure.py check gen/range_small_action.json characters/<name>/out
 ## Look
 
 - No outline. Parts separate by value: far arm and leg use the next darker colour (`FAR`, `FAR_LEG`).
-- 12 to 16 colours. About a third light, a third mid, a third dark, one accent colour at 4 to 9 %.
-- **Small face.** 8 to 10 px wide and 4 rows: lash row, two eye rows, one chin row, then a shadow row on the collar. Big faces
-  with big eyes look like a cheap mascot. No mouth, no blush, no nose.
-- **Eyes:** a near-black lash touching the fringe, 4 px on the near eye and 3 on the far one. Below it a pupil **1 px wide**, 2 rows,
-  with 1 px of white on its outer side. The pupil must be dark: near-black above, a deep shade of the eye colour below. Bright irises
-  2 to 3 px wide were the main fault of the first version. If the eye colour is as light as the skin (amber), make both rows black.
+- About a third light, a third mid, a third dark, one accent colour at 4 to 9 %.
+- **Face size** follows the style table. One step bigger (12 px wide, 7 rows) already reads as a frontal mascot on the slim body of style 1.
+- **Eyes:** the lash touches the fringe. The top of the iris is always dark and only the lowest row or two may be bright; an iris that is bright
+  all over was the main fault of the first version. In style 1 keep the bright pixels of the far eye 1 px away from the front edge
+  of the face, or they look like a tear. If the eye colour is as light as the skin (amber), make every row dark.
+- **Both eyes look ahead:** the white lies behind the pupil in the near eye and in the far eye. White on the outer side of both turns the pupils
+  towards each other; at this size she then looks past the enemy. Keep 1 px of skin between the far pupil and the dark hair in front of it.
 - **A face of her own.** These numbers were counted from faces drawn in the style of known games, so following them to the letter gives a face
   that looks borrowed: straight lash bar over both eyes, nearly frontal white face, plain blunt fringe. Keep the sizes, change the build: turn the face
-  the way she moves (far eye a sliver at the front edge, no white), give the lash its own shape (3 px with a 1 px drop at the back in the
-  courier), and sweep or part the fringe. Draw 4 or 5 faces side by side and compare them with the references before choosing.
+  the way she moves, give the lash its own shape (a 1 px drop at the back in the
+  courier), let the lash take the eye colour instead of black, and sweep or part the fringe. Draw 4 or 5 faces side by side and compare them with the references before choosing.
 - A quieter option is no eyes at all: a 2-row band of skin shadow under the fringe, then one row of lit skin.
 - A pale collar right under the chin makes the face look long. Put a row of skin shadow between them and keep the collar small.
 - **Never rotate or shear the head.** At this size the eyes slide off the face. Draw `HEAD`, `HEAD_UP` and `HEAD_DOWN` by hand:
-  the fringe and eyes move 1 to 2 rows and the chin grows or shrinks; looking down leaves one eye row. Poses choose one with `look`.
+  the fringe and eyes move 1 to 2 rows and the chin grows or shrinks; looking down hides the lowest eye row. Poses choose one with `look`.
 - Straps, cuffs, belts and clips of 1 to 2 px keep big flat areas alive.
 - Effects use only the character's own `ROLES` colours.
 
@@ -90,7 +114,7 @@ Hair decides whether the character looks like anime. Give it as much time as the
   wide) between the eyes, or two for spiky hair. The lash row may show 2 or 3 px of skin between the eyes; the fringe rows above it
   show none: a bare gap in the middle looks like a cap, and single skin pixels look like extra eyes. A lock in front
   of the ear goes on the `front` layer; do not light it with the pale hair tone, or it looks like skin.
-- **Cap:** at most 17 px wide. Let a loose strand or a dark edge pixel stick out at the front, or the cap turns into a helmet.
+- **Cap:** never wider than the style table says. Let a loose strand or a dark edge pixel stick out at the front, or the cap turns into a helmet.
 - **Twin tails:** pin one rope on each side of the head. The far one aims sideways with `kink` about 46, so wind can fold it behind the head;
   the near one gets `wall=1`, so wind from behind does not blow it over the face. A round tie is a rope with a grid, 1 link, `stiff` 1.
 - A bow or hair tie in the accent colour at the root of the back hair gives the head a second shape.
@@ -119,6 +143,8 @@ Hair decides whether the character looks like anime. Give it as much time as the
 - **In a scene** light the sprite (`lit` in `px_scene.py`): mix in a little of the scene's shadow colour and add a 1 px edge on the side of
   the sun, weaker on dark parts. Without it the character looks pasted on. Exported clips stay unlit so the game can light them.
 - Going up pulls cloth down, falling lifts it. Use `air`, not hand-drawn cloth.
+- **Changing size:** scale `HIT1` to `HIT3`, `spark` and `puff` with the body, clip `sparks` at the ground, and check the crouch: with short arms the
+  sleeve covers the face (`moves.py` of the small courier).
 - **What the demo film uses:** the poses `LUNGE`, `RISE`, `SLAM`, `FLAT`, `CROUCH`, `SKID` and `self.slash(**HIT1)` to `HIT3`, but never `hit1` to
   `hit3`. So a character's own attack effects belong in an override of `slash`. Optional class values: `WIND1` (wind-up of the first hit) and
   `SPOTS` (where the drones hang).
@@ -179,7 +205,9 @@ Write them in the character folder as `moves.py`: a subclass of `Moves` with one
   coloured hem.
 - A scarf looks like fur: keep its grid edges straight for at least 4 rows at a time.
 - A needle of light crosses the face or body: lower its `back`.
-- A wind-up blade is hidden by the head: point it at about 200 degrees (up and slightly back).
+- Coloured dots on the face during a low hit: sparks fly backwards from the blade tip. Leave the last directions out, `fan=FAN_LOW[:5]`.
+- A wind-up blade is hidden by the head: point it at about 200 degrees (up and slightly back). The hand itself slips behind a bigger head:
+  bend the elbow, `far_arm=(146, 22)` instead of `(168, 6)`, so the grip stays in front of the fringe.
 - GIF delays: multiples of 10 ms and at least 20 ms, or browsers play them slowly. `save_clip` refuses others.
 
 ## Limits
