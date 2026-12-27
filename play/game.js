@@ -11,11 +11,11 @@ const toward = (v, to, by) => v < to ? Math.min(to, v + by) : Math.max(to, v - b
 // --- text -------------------------------------------------------------------------------------------------------
 const KO = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').startsWith('ko');
 const TEXT = KO ? {
-  title: '우산 배달부', keys: [['← →', '달리기'], ['V', '누르면 걷기'], ['Z', '점프 · 공중에서 누르고 있으면 우산'], ['X', '치기 · 공중에서는 밟고 튀기'], ['C', '우산으로 막기'], ['Shift', '대시'], ['↓', '앉기, 편지 넣기'], ['M', '소리'], ['R', '처음부터']],
-  hello: '편지를 부두 끝 우체통까지', done: s => `편지를 넣었습니다\n${s}초`, pad: { left: '←', right: '→', down: '↓', guard: '막기', dash: '대시', hit: '치기', jump: '점프' },
+  title: '우산 배달부', keys: [['← →', '이동'], ['V', '길게 눌러 걷기'], ['Z', '점프 · 공중에서 길게 눌러 우산 펴기'], ['X', '공격 · 공중에서 드론 밟기'], ['C', '우산으로 막기'], ['Shift', '대시'], ['↓', '앉기 · 편지 넣기'], ['M', '소리'], ['R', '다시 시작']],
+  hello: '부두 끝 우체통에 편지를 배달하세요', done: s => `편지 배달 완료!\n${s}초`, pad: { left: '←', right: '→', down: '↓', guard: '막기', dash: '대시', hit: '공격', jump: '점프' },
 } : {
-  title: 'Umbrella Courier', keys: [['← →', 'run'], ['V', 'hold to walk'], ['Z', 'jump, hold in the air to open the umbrella'], ['X', 'strike, in the air: bounce on heads'], ['C', 'guard'], ['Shift', 'dash'], ['↓', 'sit, post the letter'], ['M', 'sound'], ['R', 'restart']],
-  hello: 'Take the letter to the box at the end of the pier', done: s => `Letter posted\n${s} s`, pad: { left: '←', right: '→', down: '↓', guard: 'guard', dash: 'dash', hit: 'hit', jump: 'jump' },
+  title: 'Umbrella Courier', keys: [['← →', 'Move'], ['V', 'Hold to walk'], ['Z', 'Jump · hold in midair to open the umbrella'], ['X', 'Attack · bounce off drones in midair'], ['C', 'Block'], ['Shift', 'Dash'], ['↓', 'Sit · deliver the letter'], ['M', 'Sound'], ['R', 'Restart']],
+  hello: 'Deliver the letter to the mailbox at the end of the pier', done: s => `Letter delivered!\n${s} s`, pad: { left: '←', right: '→', down: '↓', guard: 'Block', dash: 'Dash', hit: 'Attack', jump: 'Jump' },
 };
 
 // --- input ------------------------------------------------------------------------------------------------------
@@ -297,8 +297,8 @@ addEventListener('keydown', e => { const k = CODES[e.code]; if (!k || e.ctrlKey 
 addEventListener('keyup', e => { const k = CODES[e.code]; if (k) release(k); });
 addEventListener('blur', () => Object.keys(held).forEach(release));
 const pad = document.getElementById('pad'); for (const group of [['left', 'right', 'down'], ['guard', 'dash', 'hit', 'jump']]) { const d = document.createElement('div'); for (const k of group) { const b = document.createElement('button'); b.textContent = TEXT.pad[k]; const letter = { guard: 'C', dash: 'Shift', hit: 'X', jump: 'Z' }[k]; if (letter) { const s = document.createElement('small'); s.textContent = letter; b.append(s); } const off = () => { release(k); b.classList.remove('on'); }; b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); press(k); b.classList.add('on'); }); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); d.append(b); } pad.append(d); }
-const home = document.getElementById('home'); if (home) { home.setAttribute('aria-label', KO ? '게임 고르기' : 'Pick a game'); home.title = home.getAttribute('aria-label'); if (/[?&]lang=/.test(location.search)) home.href += location.search; }
-const again = document.getElementById('again'); again.setAttribute('aria-label', KO ? '처음부터' : 'Restart'); document.getElementById('sound').setAttribute('aria-label', KO ? '소리' : 'Sound'); again.addEventListener('click', () => { since.again = 0; again.blur(); });
+const home = document.getElementById('home'); if (home) { home.setAttribute('aria-label', KO ? '게임 선택' : 'Select game'); home.title = home.getAttribute('aria-label'); if (/[?&]lang=/.test(location.search)) home.href += location.search; }
+const again = document.getElementById('again'); again.setAttribute('aria-label', KO ? '다시 시작' : 'Restart'); document.getElementById('sound').setAttribute('aria-label', KO ? '소리' : 'Sound'); again.addEventListener('click', () => { since.again = 0; again.blur(); });
 const was = {}; function gamepad() {
   const q = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(Boolean); if (!q) return; const b = i => q.buttons[i] && q.buttons[i].pressed, x = q.axes[0] || 0;
   const now = { left: x < -.3 || b(14), right: x > .3 || b(15), down: (q.axes[1] || 0) > .6 || b(13), walk: Math.abs(x) > .3 && Math.abs(x) < .7, jump: b(0), hit: b(2), guard: b(1) || b(4), dash: b(5) || b(7), again: b(9) };

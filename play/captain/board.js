@@ -8,13 +8,13 @@ const STAGE = 'pier4';                                 // change this when the s
 const LONGEST = 12, SHOWN = 10, ASKED = 200;
 const KO = document.documentElement.lang === 'ko';
 const T = KO ? {
-  open: '기록판', title: '순찰 기록', all: '모두의 기록', here: '이 기기의 기록', wait: '기록을 불러오는 중…', off: '지금은 연결이 안 돼 이 기기의 기록만 보입니다. 새 기록은 연결되면 올라갑니다.',
-  none: '아직 기록이 없습니다. 첫 기록을 남겨 보세요.', best: '내 최고 기록입니다!', first: '첫 기록입니다!', slower: ms => `최고 기록은 ${ms}입니다.`, ask: '닉네임', save: '기록하기', as: n => `닉네임: ${n}`, change: '바꾸기', keep: '저장', again: '다시 순찰 (R)', close: '닫기', seen: '닉네임과 기록은 누구나 볼 수 있습니다.',
-  did: s => [`받아치기 ${s.parry}번`, `쓰러짐 ${s.falls}번`, s.missed ? `놓친 밀수꾼 ${s.missed}명 (+${s.missed * 3}초)` : '놓친 밀수꾼 없음'].join(' · '),
+  open: '랭킹', title: '클리어 기록', all: '전체 기록', here: '내 기록', wait: '기록을 불러오는 중…', off: '지금은 연결할 수 없어 이 기기의 기록만 표시됩니다. 새 기록은 연결 후 등록됩니다.',
+  none: '아직 기록이 없습니다. 첫 기록을 남겨 보세요.', best: '새 최고 기록입니다!', first: '첫 기록입니다!', slower: ms => `최고 기록은 ${ms}입니다.`, ask: '닉네임', save: '등록', as: n => `닉네임: ${n}`, change: '변경', keep: '저장', again: '다시 하기 (R)', close: '닫기', seen: '닉네임과 기록은 누구나 볼 수 있습니다.',
+  did: s => [`패링 ${s.parry}회`, `사망 ${s.falls}회`, s.missed ? `놓친 밀수꾼 ${s.missed}명 (+${s.missed * 3}초)` : '밀수꾼 전원 처치'].join(' · '),
 } : {
-  open: 'Leaderboard', title: 'Watch times', all: 'Everyone', here: 'This device', wait: 'Loading…', off: 'No connection, so only the times of this device are shown. New times are sent later.',
-  none: 'No times yet. Set the first one.', best: 'Your best time!', first: 'Your first time!', slower: ms => `Your best is ${ms}.`, ask: 'Nickname', save: 'Save', as: n => `Nickname: ${n}`, change: 'Change', keep: 'Save', again: 'Again (R)', close: 'Close', seen: 'Everyone can see your nickname and time.',
-  did: s => [`${s.parry} parried`, `${s.falls} falls`, s.missed ? `${s.missed} smugglers missed (+${s.missed * 3} s)` : 'no smuggler missed'].join(' · '),
+  open: 'Leaderboard', title: 'Clear times', all: 'Everyone', here: 'This device', wait: 'Loading…', off: 'You\'re offline, so only times from this device are shown. New times will be uploaded once you\'re connected.',
+  none: 'No times yet. Set the first record.', best: 'New personal best!', first: 'First record set!', slower: ms => `Your best is ${ms}.`, ask: 'Nickname', save: 'Submit', as: n => `Nickname: ${n}`, change: 'Change', keep: 'Save', again: 'Play again (R)', close: 'Close', seen: 'Everyone can see your nickname and time.',
+  did: s => [`Parries: ${s.parry}`, `Deaths: ${s.falls}`, s.missed ? `Smugglers missed: ${s.missed} (+${s.missed * 3} s)` : 'All smugglers defeated'].join(' · '),
 };
 
 // --- what is kept in this browser ---------------------------------------------------------------------------------

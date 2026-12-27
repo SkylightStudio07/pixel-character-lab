@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pick a game: Umbrella Courier, Harbour Captain</title>
+<title>Select a game: Umbrella Courier, Harbour Captain</title>
 <meta name="description" content="Two short pixel action stages for the browser.">
 <style>
   :root { color-scheme: dark; --ink: #dfe6ff; --dim: #a3b1e2; }
@@ -32,22 +32,22 @@
 </style>
 </head>
 <body>
-<header><h1 id="pick">Pick a game</h1><nav><a id="lang" href="?lang=ko" lang="ko">한국어</a><a href="https://github.com/SkylightStudio07/pixel-character-lab">GitHub</a></nav></header>
+<header><h1 id="pick">Select a game</h1><nav><a id="lang" href="?lang=ko" lang="ko">한국어</a><a href="https://github.com/SkylightStudio07/pixel-character-lab">GitHub</a></nav></header>
 <main>
 <a class="game" id="courier" href="courier.html"><video src="select/courier.mp4" poster="select/courier.webp" muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
-  <div class="text"><h2>Umbrella Courier</h2><p>Bounce off drones, block shots with the umbrella, and take the letter to the box at the end of the pier.</p><div class="row"><span class="start">Start</span><span class="best"></span></div></div></a>
+  <div class="text"><h2>Umbrella Courier</h2><p>Bounce off drones, block bullets with your umbrella, and deliver the letter to the mailbox at the end of the pier.</p><div class="row"><span class="start">Start</span><span class="best"></span></div></div></a>
 <a class="game" id="captain" href="captain/index.html"><video src="select/captain.mp4" poster="select/captain.webp" muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
-  <div class="text"><h2>Harbour Captain</h2><p>Knock bullets back, cross on the crane hook, and clear the smugglers out of Pier No.4.</p><div class="row"><span class="start">Start</span><span class="best"></span></div></div></a>
+  <div class="text"><h2>Harbour Captain</h2><p>Parry bullets back, swing from the cranes, and defeat every smuggler on Pier No.4.</p><div class="row"><span class="start">Start</span><span class="best"></span></div></div></a>
 </main>
 <script>
 'use strict';
 {
   const q = new URLSearchParams(location.search).get('lang'), KO = (q || navigator.language || 'en').startsWith('ko'), games = [...document.querySelectorAll('.game')], put = (at, s) => { document.querySelector(at).textContent = s; };
   if (KO) {
-    document.documentElement.lang = 'ko'; document.title = '게임 고르기: 우산 배달부, 항구 경비대장'; put('#pick', '게임을 고르세요');
+    document.documentElement.lang = 'ko'; document.title = '게임 선택: 우산 배달부, 항구 경비대장'; put('#pick', '게임을 선택하세요');
     const other = document.getElementById('lang'); other.href = '?lang=en'; other.lang = 'en'; other.textContent = 'English';
-    put('#courier h2', '우산 배달부'); put('#courier p', '드론을 밟고 튀어 오르고 우산으로 총알을 막으며, 편지를 부두 끝 우체통까지 나릅니다.');
-    put('#captain h2', '항구 경비대장'); put('#captain p', '총알을 되받아치고 크레인 갈고리로 건너가며, 4부두의 밀수꾼을 모두 잡습니다.');
+    put('#courier h2', '우산 배달부'); put('#courier p', '드론을 밟고 뛰어올라 우산으로 총알을 막으며, 부두 끝 우체통에 편지를 배달하세요.');
+    put('#captain h2', '항구 경비대장'); put('#captain p', '총알을 패링하고 크레인에 갈고리를 걸어 건너며, 제4부두의 밀수꾼을 모두 쓰러뜨리세요.');
     for (const s of document.querySelectorAll('.start')) s.textContent = '시작';
   }
   if (q) for (const a of games) a.search = '?lang=' + (KO ? 'ko' : 'en');       // a language picked here goes along into the game

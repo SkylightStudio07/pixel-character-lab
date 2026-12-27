@@ -1,7 +1,8 @@
 // Harbour Captain: a stage for the browser. One step is 10 ms. Drawings and places come from data.js and level.js, the picture is made in view.js.
 'use strict';
 const G = (() => {
-const TICK = 10, F = DATA.floor, SEA = DATA.sea, A = DATA.anim, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), near = (a, b, d) => Math.abs(a - b) <= d, toward = (v, to, by) => v < to ? Math.min(to, v + by) : Math.max(to, v - by), pick = a => a[Math.floor(Math.random() * a.length)];
+const TICK = 10, F = DATA.floor, SEA = DATA.sea, A = DATA.anim, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), near = (a, b, d) => Math.abs(a - b) <= d, toward = (v, to, by) => v < to ? Math.min(to, v + by) : Math.max(to, v - by), pick = a => a[Math.floor(luck() * a.length)];
+let luck = Math.random;             // what the rules leave to chance: rests, the diver's choice. Sounds and sparks ask Math.random themselves, so a test can put its own numbers here
 const RUN = 205, ACCEL = 1700, BRAKE = 2100, AIR = 1150, JUMP = 352, UP = 900, DOWN = 1150, FALL = 430, HALF = 6, TALL = 36;       // 69 px high, 150 px far
 const COYOTE = 90, BUFFER = 140, WINDOW = 210, PENALTY = 3000;       // WINDOW: ms a parry waits for the blow; PENALTY: ms for every smuggler left behind
 
@@ -142,13 +143,13 @@ const HER = {
 
   // --- the hook ---
   cast() {
-    p.vx = toward(p.vx, 0, 1500 * TICK / 1000); const e = run(p, false, true), o = p.rope;
+    p.vx = toward(p.vx, 0, 1500 * TICK / 1000); const homeward = p.anim === 'cast_home', e = run(p, false, true), o = p.rope;
     if (p.anim === 'cast') { if (e === 'next' && p.k === 2) { sound('whoosh', .8, 1.25, p.x); const [tx, ty] = headOf(p); p.rope = { x0: tx, y0: ty, x: tx, y: ty, t: 0, out: true }; } if (e === 'end') play(p, 'cast_hold'); }
     if (o && o.out) { o.t += TICK; [o.x0, o.y0] = headOf(p); const f = o.f = p.aim && p.aim.alive ? p.aim : null, tx = f ? f.x - 6 * p.face : p.x + p.face * 175, ty = f ? f.y - (f.drone ? 0 : 26) : p.y - 27, n = Math.hypot(tx - o.x0, ty - o.y0), d = 1.55 * o.t; const u = Math.min(1, d / n); o.x = o.x0 + (tx - o.x0) * u; o.y = o.y0 + (ty - o.y0) * u;
       const w = !f && inside(o.x, o.y, 1, 1), b = boss && boss.on && near(o.x, boss.x, 22) && boss.y > F - 60; if (b || w) { o.out = false; o.back = true; sound('clank', .7, 1.2, o.x); FX.spark(o.x, o.y, 12); FX.spray(o.x, o.y, 6, 220, ['#ffd48a', '#ffffff'], { kind: 'spark', life: 260 }); play(p, 'cast_home'); }
       else if (u >= 1) { o.out = false; if (f) bite(f); else { o.back = true; play(p, 'cast_home'); } } }
     if (p.anim === 'cast_pull' && e === 'end') { play(p, 'cast_home'); o.back = true; if (o.f && o.f.alive && o.f.state === 'hooked') pull(o.f); }
-    if (p.anim === 'cast_home') { if (p.k > 0) { if (p.rope) p.rope = null; if (act()) return; if (p.k > 2 && dir()) { p.face = dir(); return set(p, 'ground', 'start'); } } if (e === 'end') set(p, 'idle'); }
+    if (p.anim === 'cast_home') { if (p.k > 0) { if (p.rope) p.rope = null; if (act()) return; if (p.k > 2 && dir()) { p.face = dir(); return set(p, 'ground', 'start'); } } if (homeward && e === 'end') set(p, 'idle'); }
     if (p.rope && p.rope.back) { const [tx, ty] = headOf(p); p.rope.x0 = tx; p.rope.y0 = ty; p.rope.x += (tx - p.rope.x) * .3; p.rope.y += (ty - p.rope.y) * .3; } if (!floorAt(p.x, p.y)) { p.rope = null; walkOff(); }
   },
   /** The hook flies up to a ring. */
@@ -231,7 +232,7 @@ let downAt = 0; const stats = { parry: 0, falls: 0 };
 // --- smugglers ---------------------------------------------------------------------------------------------------------------
 const dark = () => lamps.every(v => v) && inRoom(p) && cleared === 0;
 const sees = f => { const d = p.x - f.x; if (busy() || ['fallen', 'drown'].includes(p.state) || !near(p.y, f.y, 105)) return false; if (inRoom(f) !== inRoom(p)) return false; if (dark() && Math.abs(d) > 74) return false; return (Math.abs(d) < 110 || (Math.abs(d) < (f.kind === 'thug' ? 250 : 330) && Math.sign(d) === f.face)) && clear(f.x, f.y - 26, p.x, p.y - 24); };
-function wake(f) { if (f.state !== 'idle') return; f.face = Math.sign(p.x - f.x) || f.face; set(f, 'startle', f.kind === 'thug' ? 'foe_startle' : 'foe_startle_gun'); const m = A.mark[0].f; FX.draw(520, (age, cx, cy) => PIC.pen.pic(m[0], Math.round(f.x) - 3 - cx, Math.round(f.y) - 60 - (age > 30 && age < 90 ? 3 : 0) - cy, false, 1, .6), 80); sound('alert', .5, 1, f.x); for (const o of foes) if (o !== f && o.alive && o.state === 'idle' && o.g === f.g && near(o.x, f.x, 175) && !o.wake) o.wake = 160 + Math.random() * 160; if (hooks.alert) hooks.alert(); }
+function wake(f) { if (f.state !== 'idle') return; f.face = Math.sign(p.x - f.x) || f.face; set(f, 'startle', f.kind === 'thug' ? 'foe_startle' : 'foe_startle_gun'); const m = A.mark[0].f; FX.draw(520, (age, cx, cy) => PIC.pen.pic(m[0], Math.round(f.x) - 3 - cx, Math.round(f.y) - 60 - (age > 30 && age < 90 ? 3 : 0) - cy, false, 1, .6), 80); sound('alert', .5, 1, f.x); for (const o of foes) if (o !== f && o.alive && o.state === 'idle' && o.g === f.g && near(o.x, f.x, 175) && !o.wake) o.wake = 160 + luck() * 160; if (hooks.alert) hooks.alert(); }
 /** way: where the body flies; how: what did it. */
 function kill(f, way, how = 'hit') {
   f.alive = false; f.gone = time; f.face = -way; stats.kills = (stats.kills || 0) + 1; const top = f.y - 24; FX.spray(f.x, top, 12, 280, ['#d3405a', '#ffffff', '#418189', '#8c2a58'], { aim: way > 0 ? 0 : Math.PI, spread: 1, life: 620, up: 160, floor: below(f.x, f.y) }); sound('hit', .9, .92 + .16 * Math.random(), f.x); glare = Math.max(glare, 130);
@@ -257,14 +258,14 @@ const FOE = {
   wind(f) { const e = run(f, false, false, .82); if (f.k === 2 && !f.glint) { f.glint = true; FX.draw(130, (age, cx, cy) => { const x = Math.round(f.x) + 6 * f.face - cx, y = Math.round(f.y) - 27 - cy, r = age < 60 ? 9 : 5; FX.star(x, y, r, PIC.col('#ff8a32'), 3, 4); FX.star(x, y, r * .6, PIC.col('#ffffff'), 3, 4); }, 67); sound('tell', .4, 1, f.x); } if (e === 'end') { f.glint = false; f.face = Math.sign(p.x - f.x) || f.face; f.done = false; set(f, 'swing', 'foe_swing'); sound('whoosh', .55, 1.35, f.x); } },
   swing(f) {
     const q = frame(f); if (q.on && !f.done && (p.x - f.x) * f.face > -12 && (p.x - f.x) * f.face < 52 && near(p.y, f.y, 40)) { f.done = true; const r = meet(f.x); if (r === 'parry') { f.vx = -f.face * 130; set(f, 'stun', 'foe_stun'); return; } if (r === 'block') { f.vx = -f.face * 60; set(f, 'stun', 'foe_stun'); f.st = 500; return; } if (r === 'dodge') f.done = false; }
-    if (run(f, false, true) === 'end') { f.rest = 420 + Math.random() * 380; set(f, 'chase', 'foe_ready'); }
+    if (run(f, false, true) === 'end') { f.rest = 420 + luck() * 380; set(f, 'chase', 'foe_ready'); }
   },
   stun(f) { f.vx = toward(f.vx, 0, 500 * TICK / 1000); move(f, f.vx * TICK / 1000, 0, 6, 32); if (run(f, false) === 'end') play(f, 'foe_stun', 1); if (f.st > 950) { f.rest = 200; set(f, 'chase', 'foe_ready'); } },
   aim(f) {
     run(f); const d = p.x - f.x; f.face = Math.sign(d) || f.face; const ok = Math.abs(d) < 420 && near(p.y, f.y, 100) && !['fallen', 'drown'].includes(p.state) && (!dark() || Math.abs(d) < 90) && inRoom(f) === inRoom(p) && clear(f.x, f.y - 24, p.x, p.y - 24);
     if (!ok && f.gun < 300) f.gun = 300; else f.gun -= TICK; if (f.gun === 260) { sound('tell', .35, 1.2, f.x); f.tell = time; } if (f.gun <= 0) { f.burst = f.kind === 'smg' ? 4 : 0; fire(f); }
   },
-  shoot(f) { const e = run(f, false); if (f.burst > 0 && f.st >= 95) { f.burst--; fire(f); } else if (e === 'end') { f.gun = f.kind === 'smg' ? 1500 : 1250 + Math.random() * 300; set(f, 'aim', 'foe_aim'); } },
+  shoot(f) { const e = run(f, false); if (f.burst > 0 && f.st >= 95) { f.burst--; fire(f); } else if (e === 'end') { f.gun = f.kind === 'smg' ? 1500 : 1250 + luck() * 300; set(f, 'aim', 'foe_aim'); } },
   hooked(f) { if (!f.pulled) { if (f.k < 2) run(f, false); f.x += Math.sign(p.x - f.x) * 26 * TICK / 1000; if (f.st > 700) { f.rest = 100; set(f, 'chase', 'foe_ready'); } return; } run(f, false); f.vy += 900 * TICK / 1000; f.x += f.vx * TICK / 1000; f.y += f.vy * TICK / 1000; const fl = below(f.x, f.y - 12); if (f.st >= 200 || (f.vy > 0 && fl !== undefined && f.y >= fl)) { f.y = fl === undefined ? f.y : near(f.y, fl, 30) ? fl : f.y; f.vx = -p.face * -20; set(f, 'stun', 'foe_stun', 1); f.st = 250; f.kind = 'thug'; } },
   fly(f) {
     run(f, false); f.vy += 900 * TICK / 1000; const r = move(f, f.vx * TICK / 1000, f.vy * TICK / 1000, 6, 12); if (r.wall) { f.vx *= -.3; if (r.wall.name === 'door' && door === 1) knock(true); } for (const o of foes) if (o.alive && near(o.x, f.x, 12) && near(o.y, f.y, 26) && !['stun', 'hooked'].includes(o.state) && Math.abs(f.vx) > 120) { o.vx = f.vx * .5; set(o, 'stun', 'foe_stun'); sound('hit', .5, 1.2, o.x); }
@@ -275,7 +276,7 @@ const FOE = {
 };
 function sink(f) { set(f, 'sunk', 'foe_flat'); FX.clip('spout_s', f.x, SEA + 4, 44, 1, .12); sound('splash', .5, 1.2, f.x); }
 function fire(f) {
-  set(f, 'shoot', 'foe_shoot'); const q = A.foe_aim[0].q, x = f.x + f.face * q[0], y = f.y + q[1], tx = p.x, ty = p.y - 26; let a = Math.atan2(ty - y, tx - x); const v = f.kind === 'smg' ? 560 : 640; if (near(p.y, f.y, 24)) a = f.face > 0 ? 0 : Math.PI; if (f.kind === 'smg') a += (Math.random() - .5) * .07;
+  set(f, 'shoot', 'foe_shoot'); const q = A.foe_aim[0].q, x = f.x + f.face * q[0], y = f.y + q[1], tx = p.x, ty = p.y - 26; let a = Math.atan2(ty - y, tx - x); const v = f.kind === 'smg' ? 560 : 640; if (near(p.y, f.y, 24)) a = f.face > 0 ? 0 : Math.PI; if (f.kind === 'smg') a += (luck() - .5) * .07;
   shots.push({ x, y, ox: x, oy: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, from: f, t: 0, c: '#ffd48a' }); FX.flash(x, y, f.face, 1, f.burst + 1); sound('shot', f.kind === 'smg' ? .5 : .8, .95 + .12 * Math.random(), f.x); FX.bit(x - f.face * 16, y, -f.face * 60, -170, 700, '#f0c465', 1, below(f.x, f.y), 900, 'dot');
 }
 
@@ -343,7 +344,7 @@ const DIVER = {
   tread(b) { run(b, true, false, b.pace); const d = p.x - b.x; b.face = Math.sign(d) || b.face; b.x += b.face * 84 * b.pace * TICK / 1000; if (b.k % 2 === 1 && b.t < TICK * b.pace) { sound('tread', .7, 1 + .05 * (b.k % 4), b.x); FX.shake(1.4, 90); FX.puff(b.x + b.face * 18, F, b.face, 1); } if (Math.abs(d) < 84 || b.st > 1100) choose(b); },
   raise(b) { if (b.k < 3) b.face = Math.sign(p.x - b.x) || b.face; tellAt(b, 4); if (run(b, false, false, b.pace) === 'end') { b.hitOnce = false; set(b, 'blow', 'diver_blow'); sound('heave', 1, 1, b.x); const x = b.x + b.face * frame(b).q[0]; after(20, () => { sound('crash', .55, 1.3, x); FX.shake(4, 220); FX.spray(x, F - 3, 12, 300, ['#8fa3e0', '#c3d0f6', '#ffd48a', '#4a5a94'], { aim: -Math.PI / 2, spread: 1.2, life: 700, up: 100 }); FX.puff(x, F, 1, 1.5); FX.puff(x, F, -1, 1.5); }); } },
   blow(b) { blow(b, 100, 'diver_blow_end'); }, side(b) { if (b.k < 3) b.face = Math.sign(p.x - b.x) || b.face; tellAt(b, 4); if (run(b, false, false, b.pace * .95) === 'end') { b.hitOnce = false; set(b, 'sweep', 'diver_sweep'); sound('heave', 1, 1.15, b.x); } }, sweep(b) { blow(b, 36, 'diver_sweep_end'); },
-  tail(b) { if (run(b, false, false, b.pace) === 'end') { set(b, 'idle', 'diver_idle'); b.rest = b.angry ? 260 + Math.random() * 240 : 480 + Math.random() * 380; } else if (b.angry && b.k === 1 && b.combo > 0 && Math.abs(p.x - b.x) < 130) { b.combo--; b.face = Math.sign(p.x - b.x) || b.face; set(b, b.anim === 'diver_blow_end' ? 'side' : 'raise', b.anim === 'diver_blow_end' ? 'diver_side' : 'diver_raise', 1); } },
+  tail(b) { if (run(b, false, false, b.pace) === 'end') { set(b, 'idle', 'diver_idle'); b.rest = b.angry ? 260 + luck() * 240 : 480 + luck() * 380; } else if (b.angry && b.k === 1 && b.combo > 0 && Math.abs(p.x - b.x) < 130) { b.combo--; b.face = Math.sign(p.x - b.x) || b.face; set(b, b.anim === 'diver_blow_end' ? 'side' : 'raise', b.anim === 'diver_blow_end' ? 'diver_side' : 'diver_raise', 1); } },
   low(b) { const e = run(b, false); if (e === 'end') { if (b.intro) { b.intro = false; set(b, 'tail', 'diver_up'); b.combo = 0; } else if (b.roar) { b.roar = false; set(b, 'tail', 'diver_up'); b.combo = 0; } else { set(b, 'leap', 'diver_leap'); const tip = A.diver_crash[0].q[0]; b.reach = tip; b.sx = b.x; b.T = 880 / b.pace; b.goal = clamp(p.x - b.face * tip * .8, 3480, 3950); b.path = arc(b.x, F, b.goal, F, 296); sound('heave', 1, .8, b.x); FX.shake(3, 200); FX.spray(b.x, F - 2, 16, 240, ['#8fa3e0', '#c3d0f6', '#4a5a94'], { aim: -Math.PI / 2, spread: 1.5, life: 600, up: 60 }); } } },
   leap(b) {
     const u = Math.min(1, b.st / b.T); b.k = u < .5 ? 0 : u < .82 ? 1 : 2; if (u < .55) { const g = clamp(p.x + p.vx * .12 - b.face * b.reach * .8, 3480, 3950); b.goal += (g - b.goal) * .06; } const [, y] = b.path(u); b.x = b.sx + (b.goal - b.sx) * u; b.y = y;
@@ -361,7 +362,7 @@ function blow(b, high, tail) {
   if (run(b, false) === 'end') { b.told = false; set(b, 'tail', tail); }
 }
 function choose(b) {
-  const d = Math.abs(p.x - b.x); b.told = false; b.combo = b.angry ? 1 + (Math.random() < .35 ? 1 : 0) : 0; let m = d > 210 ? (Math.random() < .6 || b.state === 'tread' ? 'leap' : 'tread') : d > 96 ? (b.state === 'tread' ? pick(['leap', 'tread', 'raise']) : Math.random() < .22 ? 'leap' : 'tread') : pick(['raise', 'side', 'raise', 'side', 'leap']);
+  const d = Math.abs(p.x - b.x); b.told = false; b.combo = b.angry ? 1 + (luck() < .35 ? 1 : 0) : 0; let m = d > 210 ? (luck() < .6 || b.state === 'tread' ? 'leap' : 'tread') : d > 96 ? (b.state === 'tread' ? pick(['leap', 'tread', 'raise']) : luck() < .22 ? 'leap' : 'tread') : pick(['raise', 'side', 'raise', 'side', 'leap']);
   if (m === b.lastMove && m !== 'tread') { if (++b.same > 1) { m = m === 'raise' ? 'side' : 'raise'; b.same = 0; } } else b.same = 0; if (m !== 'tread') b.lastMove = m; if (m === 'leap') set(b, 'low', 'diver_low'); else if (m === 'tread') set(b, 'tread', 'diver_tread'); else set(b, m, m === 'raise' ? 'diver_raise' : 'diver_side');
 }
 /** She steps back, and the moon comes down. */
@@ -403,5 +404,5 @@ function advance(ms) {
 }
 return { TICK, F, SEA, A, clamp, near, held, since, press, release, pressed, use, hooks, sound, tick, advance, reset, begin, again, tape, cam, stats, solids, frame, dir, below, inside, floorAt, inRoom, headOf, LEVEL,
   get p() { return p; }, get foes() { return foes; }, get drones() { return drones; }, get shots() { return shots; }, get boss() { return boss; }, get lamps() { return lamps; }, get door() { return door; }, get glass() { return glass; }, get sky() { return sky; }, get rain() { return rain; }, get time() { return time; }, get clock() { return clock; }, get done() { return done; }, get over() { return over; }, get mode() { return mode; }, set mode(v) { mode = v; }, get check() { return check; }, set check(v) { check = v; },
-  get rate() { return rate; }, get zoom() { return zoom; }, get real() { return real; }, get left() { return left; }, get gain() { return gain; }, get dim() { return dim; }, get glare() { return glare; }, get hurtFlash() { return hurtFlash; }, get white() { return white; }, get black() { return black; }, get words() { return words; }, get card() { return card; }, get bolt() { return bolt; }, get cleared() { return cleared; }, get scene() { return scene; }, get stop() { return stop; }, get downAt() { return downAt; }, get slowLeft() { return slowLeft; } };
+  get rate() { return rate; }, get zoom() { return zoom; }, get real() { return real; }, get left() { return left; }, get gain() { return gain; }, get dim() { return dim; }, get glare() { return glare; }, get hurtFlash() { return hurtFlash; }, get white() { return white; }, get black() { return black; }, get words() { return words; }, get card() { return card; }, get bolt() { return bolt; }, get cleared() { return cleared; }, get scene() { return scene; }, get stop() { return stop; }, get luck() { return luck; }, set luck(f) { luck = f; }, get downAt() { return downAt; }, get slowLeft() { return slowLeft; } };
 })();
