@@ -36,12 +36,12 @@ let p, drones, shots, bits, cam, time, clock, shake, stop, done, safe, note;
 function reset() {
   p = { x: LEVEL.start, y: FLOOR, vx: 0, vy: 0, face: 1, state: 'idle', anim: 'idle', k: 0, t: 0, ground: true, off: 0, coyote: 0, dashed: false, hits: 0, queue: false, struck: null, ring: null, wait: 0, blink: 0, cool: 0, first: true };
   drones = LEVEL.drones.map((d, i) => ({ ...d, home: d.y, ph: i, st: 'fly', t: 0, gun: 900 })); shots = []; bits = [];
-  cam = { x: 0, y: 0, ahead: 30 }; time = 0; clock = 0; shake = 0; stop = 0; done = false; safe = LEVEL.start; tell(TEXT.hello, 3200);
+  cam = { x: 0, y: 0, ahead: 30 }; time = 0; clock = 0; shake = 0; stop = 0; done = false; safe = LEVEL.start; tell(TEXT.hello, 3200); if (hooks.reset) hooks.reset();
 }
 function tell(s, ms) { const e = document.getElementById('note'); e.textContent = s; e.classList.add('on'); note = ms; }
 const bit = (name, x, y, more = {}) => bits.push({ name, x, y, k: 0, t: 0, face: 1, ...more });
 const dust = (x, face, big = true) => bit(big ? 'puff' : 'puff_s', x, p.y, { face });
-const hooks = {};                                      // hooks.sound(name) is called for everything that can be heard
+const hooks = {};                                      // hooks.sound(name) is called for everything that can be heard; board.js uses finish, reset and paused
 const sound = (n, v) => hooks.sound && hooks.sound(n, v);
 
 // --- drawings ---------------------------------------------------------------------------------------------------
@@ -197,7 +197,7 @@ const STATES = {
   leave() { if ((dir() || pressed('jump') || pressed('hit') || pressed('dash') || (pressed('down') && p.state !== 'sit' && p.state !== 'bench_sit'))) { use('down'); set('rise_up'); sound('close'); } },
   rise_up() { if (pressed('jump') && p.k > 0) return jump(); if (dir() && p.k > 2) { p.face = dir(); return set('ground', 'start'); } if (run(false) === 'end') set('idle'); },
   deliver() {
-    const e = run(false); if (e === 'next' && p.k === 3) { done = true; bit('knock', LEVEL.mailbox, FLOOR - 13); bit('glint', LEVEL.mailbox, FLOOR - 13); sound('post'); tell(TEXT.done((clock / 1000).toFixed(1)), 6000); } if (e === 'end') set('idle');
+    const e = run(false); if (e === 'next' && p.k === 3) { done = true; bit('knock', LEVEL.mailbox, FLOOR - 13); bit('glint', LEVEL.mailbox, FLOOR - 13); sound('post'); tell(TEXT.done((clock / 1000).toFixed(2)), 6000); if (hooks.finish) hooks.finish(clock); } if (e === 'end') set('idle');
   },
 };
 const d0 = () => dir() && Math.sign(p.vx) !== dir();
@@ -303,7 +303,7 @@ const was = {}; function gamepad() {
   const now = { left: x < -.3 || b(14), right: x > .3 || b(15), down: (q.axes[1] || 0) > .6 || b(13), walk: Math.abs(x) > .3 && Math.abs(x) < .7, jump: b(0), hit: b(2), guard: b(1) || b(4), dash: b(5) || b(7), again: b(9) };
   for (const k in now) if (!!now[k] !== !!was[k]) { (now[k] ? press : release)(k); was[k] = now[k]; }
 }
-let last = 0, left = 0; const game = window.GAME = { manual: false, press, release, hooks, get p() { return p; }, get drones() { return drones; }, get done() { return done; }, get clock() { return clock; }, ticks(n) { for (let i = 0; i < n; i++) tick(); }, draw };
-function loop(now) { if (!game.manual) { gamepad(); left += Math.min(100, now - last); while (left >= TICK) { tick(); left -= TICK; } draw(); } last = now; requestAnimationFrame(loop); }
+let last = 0, left = 0; const game = window.GAME = { manual: false, press, release, held, hooks, get p() { return p; }, get drones() { return drones; }, get done() { return done; }, get clock() { return clock; }, ticks(n) { for (let i = 0; i < n; i++) tick(); }, draw };
+function loop(now) { if (!game.manual && !hooks.paused) { gamepad(); left += Math.min(100, now - last); while (left >= TICK) { tick(); left -= TICK; } draw(); } last = now; requestAnimationFrame(loop); }
 reset(); Promise.all([atlas.decode(), world.decode()]).then(() => { game.ready = true; requestAnimationFrame(t => { last = t; loop(t); }); });
 })();
