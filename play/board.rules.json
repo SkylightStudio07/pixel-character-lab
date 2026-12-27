@@ -13,6 +13,19 @@
           "at": { ".validate": "newData.val() == now" },
           "$other": { ".validate": false }
         }
+      },
+      "pier4": {
+        ".read": "query.orderByChild == 'ms' && query.limitToFirst <= 200",
+        ".indexOn": ["ms"],
+        "$id": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['name', 'ms', 'who', 'at'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24" },
+          "ms": { ".validate": "newData.isNumber() && newData.val() >= 15000 && newData.val() <= 3600000 && newData.val() % 10 == 0" },
+          "who": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{16}$/)" },
+          "at": { ".validate": "newData.val() == now" },
+          "$other": { ".validate": false }
+        }
       }
     }
   }

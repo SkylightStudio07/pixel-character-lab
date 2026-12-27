@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harbour Captain</title>
+<style>
+  :root { color-scheme: dark; --ink: #dfe6ff; --dim: #98a8de; --line: #43518a; --deep: #0b1030; --panel: #151d44; --red: #d3405a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #070a1c; color: var(--ink); font: 14px/1.5 system-ui, "Malgun Gothic", sans-serif; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; line-height: 0; }
+  canvas { image-rendering: pixelated; }
+  #cover { position: fixed; inset: 0; pointer-events: none; padding: clamp(20px, 6vh, 64px) clamp(20px, 6vw, 90px); display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(90deg, #070a1ce6, #070a1c80 45%, #070a1c00 75%); transition: opacity .35s; }
+  #cover.gone { opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+  h1 { margin: 0; font-size: clamp(34px, 6.4vw, 78px); line-height: 1.05; letter-spacing: -.02em; font-weight: 800; color: #fff; } #sub { margin: 10px 0 0; padding-top: 10px; border-top: 2px solid var(--red); display: inline-block; color: var(--dim); font-size: clamp(14px, 1.6vw, 20px); }
+  #keys { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 7px; } #keys li { display: grid; grid-template-columns: 62px auto; align-items: center; color: var(--ink); }
+  kbd { justify-self: start; font: 600 12px/1 ui-monospace, Consolas, monospace; color: #2a3768; background: #eef3ff; border-radius: 4px; border-bottom: 3px solid #8798d2; padding: 5px 8px 3px; }
+  #go { margin: 0; font-size: 18px; font-weight: 600; color: #fff; } .ready #go { animation: breathe 1.8s ease-in-out infinite; } @keyframes breathe { 50% { opacity: .45; } }
+  #tools { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); display: flex; gap: 8px; z-index: 1; }
+  #tools button, #tools a { width: 40px; height: 40px; padding: 9px; border: 1px solid var(--line); border-radius: 50%; background: #151d44c0; color: var(--ink); cursor: pointer; }
+  #tools svg { display: block; width: 100%; height: 100%; } #sound .wave { stroke: currentColor; } #sound .cross { display: none; } #sound.off { color: var(--dim); } #sound.off .wave { display: none; } #sound.off .cross { display: inline; }
+  #menu { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; background: #070a1cb0; } #menu div { width: min(280px, 90%); display: grid; gap: 10px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; } #menu h2 { margin: 0 0 4px; font-size: 18px; color: #fff; }
+  #menu button, #board button { height: 40px; padding: 0 14px; font: 600 14px/1 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: none; border: 1px solid var(--dim); border-radius: 6px; cursor: pointer; }
+  #menu #resume, #board .main { color: #fff; background: var(--red); border-color: var(--red); }
+  #pad { display: none; position: fixed; inset: auto 0 0 0; padding: 0 max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); justify-content: space-between; align-items: flex-end; pointer-events: none; opacity: 0; transition: opacity .3s; } .on #pad { opacity: 1; }
+  #pad .run { pointer-events: auto; touch-action: none; width: 168px; height: 76px; border-radius: 38px; border: 1px solid #98a8de90; background: #151d4470; display: grid; place-items: center; } #pad .run i { width: 56px; height: 56px; border-radius: 50%; background: #98a8de80; }
+  #pad .acts { display: grid; grid-template-columns: repeat(3, 62px); gap: 10px; } #pad .acts button { pointer-events: auto; touch-action: none; width: 62px; height: 62px; border-radius: 50%; border: 1px solid #98a8de90; background: #151d4490; color: var(--ink); font: 600 12px/1.2 system-ui, "Malgun Gothic", sans-serif; padding: 0; } #pad .acts button.on { background: var(--red); } #pad .hook { grid-column: 2; }
+  #turn { display: none; }
+  #board { position: fixed; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; padding: 10px clamp(10px, 7vw, 110px); background: #070a1c70; }
+  #board .card { width: min(370px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: #151d44f2; border: 1px solid var(--line); border-radius: 10px; }
+  #board header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } #board h2 { margin: 0; font-size: 18px; color: #fff; } #board .scope, #board .foot, #board .hint, #board .more { color: var(--dim); font-size: 13px; }
+  #board p { margin: 0; } #board p:empty, #board .foot:empty { display: none; } #board .say { color: #ffb0b8; font-size: 16px; font-variant-numeric: tabular-nums; }
+  #board form { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; } #board label { width: 100%; }
+  #board input { flex: 1; min-width: 0; height: 40px; padding: 0 10px; font: 16px/1 system-ui, "Malgun Gothic", sans-serif; color: #fff; background: var(--deep); border: 1px solid var(--dim); border-radius: 6px; user-select: text; -webkit-user-select: text; touch-action: auto; }
+  #board ol { margin: 0; padding: 0; list-style: none; min-height: 0; overflow-y: auto; touch-action: pan-y; }
+  #board li { display: flex; gap: 10px; padding: 3px 8px; border-radius: 4px; } #board li b { width: 34px; color: var(--dim); font-weight: 600; } #board li .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #board li .ms, #board li b { font-variant-numeric: tabular-nums; }
+  #board li.mine { color: #fff; } #board li[aria-current] { background: #8c2a58; } #board li[aria-current] b { color: #fff; } #board li.far { margin-top: 6px; } #board li.none { color: var(--dim); }
+  #board .row { display: flex; gap: 8px; } #board .row button:first-child { flex: 1; } #board .link { height: auto; padding: 4px; border: 0; color: #ffb0b8; font-size: 13px; text-decoration: underline; }
+  #times { padding: 9px; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-height: 440px) { #board .card { width: min(560px, 100%); gap: 6px; padding: 10px 14px; } #board li { padding: 1px 8px; } #board label { width: auto; } #keys { gap: 3px 22px; grid-template-columns: auto auto; justify-content: start; margin-bottom: 8px; } }
+  @media (pointer: coarse) { #pad { display: flex; } #keys { display: none; } }
+  @media (pointer: coarse) and (orientation: portrait) { #wrap { place-items: start center; padding-top: 12vh; } #turn { display: block; margin: 0 0 8px; color: var(--dim); } #pad { padding-bottom: 40px; } #pad .run { width: 130px; } #pad .acts { grid-template-columns: repeat(3, 58px); gap: 8px; } #pad .acts button { width: 58px; height: 58px; } #board { justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .ready #go { animation: none; } }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="screen" width="640" height="360"></canvas></div>
+<div id="cover"><header><h1 id="name">Harbour<br>Captain</h1><p id="sub"></p></header><footer><ul id="keys"></ul><p id="turn"></p><p id="go" role="status"></p></footer></div>
+<div id="pad"></div>
+<div id="tools">
+<a id="home" href="../index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 4.5h6v11h-6z"/><path d="M11.5 4.5h6v11h-6z" fill="currentColor"/></svg></a>
+<button id="again" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.7 6.5A7 7 0 1 0 17 10"/><path d="M17.5 2v5.5H12z" fill="currentColor" stroke="none"/></svg></button>
+<button id="sound" type="button" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h4l5-4v14l-5-4H2z" fill="currentColor" stroke="none"/><path class="wave" d="M14 7q2 3 0 6M16.5 4.5q4 5.5 0 11"/><path class="cross" d="M14 7.5l5 5m0-5l-5 5"/></svg></button>
+</div>
+<div id="menu" hidden><div role="dialog" aria-labelledby="paused"><h2 id="paused"></h2><button id="resume" type="button"></button><button id="restart" type="button"></button></div></div>
+<script>{ const q = new URLSearchParams(location.search).get('lang'), ko = q ? q === 'ko' : /^ko/i.test(navigator.language); if (ko) { document.documentElement.lang = 'ko'; document.title = '항구 경비대장'; document.getElementById('name').innerHTML = '항구<br>경비대장'; } }</script>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="gl.js"></script>
+<script src="fx.js"></script>
+<script src="level.js"></script>
+<script src="game.js"></script>
+<script src="view.js"></script>
+<script src="main.js"></script>
+<script src="sound.js"></script>
+<script src="audio.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

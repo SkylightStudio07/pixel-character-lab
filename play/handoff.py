@@ -112,7 +112,9 @@ def main(project):
         if (out / part).exists(): shutil.rmtree(out / part)
     data, atlas = courier(D, out / 'Courier'); level_map(D, out / 'Map'); sounds(out / 'Sound'); preview(data, atlas, out / 'Preview/clips.png')
     shutil.copy(HERE.parent / 'docs/play.gif', out / 'Preview/play.gif'); (out / 'WebDemo').mkdir()
-    for f in ('index.html', 'game.js', 'level.js', 'audio.js', 'board.js', 'data.js', 'sound.js', 'atlas.png', 'world.png'): shutil.copy(HERE / f, out / 'WebDemo' / f)
+    page = (HERE / 'courier.html').read_text(encoding='utf8')                                 # alone here, so without the way back to the other game
+    (out / 'WebDemo/index.html').write_text(''.join(s for s in page.splitlines(True) if '<a id="home"' not in s), encoding='utf8', newline='\n')
+    for f in ('game.js', 'level.js', 'audio.js', 'board.js', 'data.js', 'sound.js', 'atlas.png', 'world.png'): shutil.copy(HERE / f, out / 'WebDemo' / f)
     shutil.copytree(HERE / 'check', out / 'Check'); shutil.copy(HERE.parent / 'LICENSE', out / 'LICENSE.txt')
     print(len(data['clips']), 'clips,', sum(len(c['drawings']) for c in data['clips']), 'drawings,', sum(1 for p in out.rglob('*') if p.is_file()), 'files,', sum(p.stat().st_size for p in out.rglob('*') if p.is_file()) // 1024, 'KB in', out)
 

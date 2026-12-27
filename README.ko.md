@@ -25,10 +25,10 @@
 
 ## 직접 해 보기
 
-작은 우산 배달부로 편지를 부두 끝 우체통까지 나르는 짧은 스테이지입니다. **[브라우저에서 바로 하기](https://skylightstudio07.github.io/pixel-character-lab/play/)** (컴퓨터, 휴대폰). 인터넷 없이 하려면 저장소를 받아 `play/index.html`을 여세요.
+작은 우산 배달부로 편지를 부두 끝 우체통까지 나르는 짧은 스테이지입니다. **[브라우저에서 바로 하기](https://skylightstudio07.github.io/pixel-character-lab/play/)** (컴퓨터, 휴대폰). 들어가면 게임을 고르는 화면이 나옵니다. 다른 하나인 항구 경비대장은 더 길고 끝에 보스가 있습니다. 인터넷 없이 하려면 저장소를 받아 `play/index.html`을 여세요.
 
 <p align="center">
-  <a href="https://skylightstudio07.github.io/pixel-character-lab/play/"><img src="docs/play.gif" width="640" alt="직접 해 보는 스테이지: 드론을 밟고 튀고, 총알을 되돌리고, 가로등 두 개에 차례로 매달린다"></a>
+  <a href="https://skylightstudio07.github.io/pixel-character-lab/play/courier.html"><img src="docs/play.gif" width="640" alt="직접 해 보는 스테이지: 드론을 밟고 튀고, 총알을 되돌리고, 가로등 두 개에 차례로 매달린다"></a>
 </p>
 
 | 키 | |
@@ -263,7 +263,7 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 | `characters/<이름>/out/` | GIF, 전체 그림표, PNG |
 | `gen/px_*.py` | 도구: 뼈대에 격자 입히기, 공통 동작, 데모 영상, 측정, 검토 |
 | `.claude/skills/pixel-action/` | 모델이 따르는 작업 지침과 지금까지의 수정 기록 |
-| `play/` | 직접 해 보는 스테이지와 소리, 그것을 묶는 스크립트 |
+| `play/` | 게임을 고르는 화면, 우산 배달부 스테이지와 소리와 그것을 묶는 스크립트, 그리고 `play/captain/`의 항구 경비대장 |
 | `docs/` | 이 페이지의 그림과 첫 실험 기록 |
 
 `characters/`의 나머지 폴더는 시험용 캐릭터입니다.

@@ -25,10 +25,10 @@ That is 29 clips and 612 drawings, not counting the films. All of them are in th
 
 ## Play it
 
-A short stage for the small courier: carry the letter to the box at the end of the pier. **[Play in the browser](https://skylightstudio07.github.io/pixel-character-lab/play/)**, on a computer or a phone. To play offline, download the repository and open `play/index.html`.
+A short stage for the small courier: carry the letter to the box at the end of the pier. **[Play in the browser](https://skylightstudio07.github.io/pixel-character-lab/play/)**, on a computer or a phone. The page asks which game you want; the other one, Harbour Captain, is a longer stage with a boss at the end. To play offline, download the repository and open `play/index.html`.
 
 <p align="center">
-  <a href="https://skylightstudio07.github.io/pixel-character-lab/play/"><img src="docs/play.gif" width="640" alt="The playable stage: bouncing over drones, returning a shot, swinging from two street lamps"></a>
+  <a href="https://skylightstudio07.github.io/pixel-character-lab/play/courier.html"><img src="docs/play.gif" width="640" alt="The playable stage: bouncing over drones, returning a shot, swinging from two street lamps"></a>
 </p>
 
 | Key | |
@@ -263,7 +263,7 @@ Neither has an outline, a mouth or a nose. The full rules are in the skill.
 | `characters/<name>/out/` | GIFs, contact sheets and the PNG drawings |
 | `gen/px_*.py` | the tools: grids on bones, shared moves, demo film, measuring, review |
 | `.claude/skills/pixel-action/` | the instructions the model works from, with every correction so far |
-| `play/` | the playable stage, its sounds and the scripts that pack both |
+| `play/` | the page to pick a game, the courier stage with its sounds and the scripts that pack both, and Harbour Captain in `play/captain/` |
 | `docs/` | pictures for this page and notes on the first experiment |
 
 The other folders in `characters/` hold test characters.
