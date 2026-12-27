@@ -58,7 +58,7 @@ Fight your way through the smugglers on a rainy pier, up to the boss, the Diver.
 |---|---|
 | ← → | move |
 | Z | jump |
-| X | strike; press again for up to three hits |
+| X | strike; press again for up to four hits |
 | C | parry right before a hit; hold to block |
 | Shift | dash; press X during it to slash through |
 | V | hook: pull a distant enemy in, or swing from a ring |
@@ -200,7 +200,7 @@ She guards the harbour at night. The style is that of the small courier, with a 
 
 <table align="center">
   <tr>
-    <td align="center" valign="bottom"><img src="docs/captain/combo.gif" width="420" alt="Harbour Captain, three strikes"><br><b>three strikes</b><br>the third one swings all the way up</td>
+    <td align="center" valign="bottom"><img src="docs/captain/combo.gif" width="544" alt="Harbour Captain, four strikes"><br><b>four strikes</b><br>level and upright cuts take turns; the third one goes all the way round her</td>
   </tr>
 </table>
 

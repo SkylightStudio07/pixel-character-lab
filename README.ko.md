@@ -58,7 +58,7 @@
 |---|---|
 | ← → | 이동 |
 | Z | 점프 |
-| X | 베기. 연달아 누르면 3연속 공격 |
+| X | 베기. 연달아 누르면 4연속 공격 |
 | C | 맞기 직전에 누르면 패링, 길게 누르면 방어 |
 | Shift | 대시. 이어서 X를 누르면 돌진 베기 |
 | V | 갈고리. 멀리 있는 적을 끌어오거나 고리에 매달리기 |
@@ -200,7 +200,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" valign="bottom"><img src="docs/captain/combo.gif" width="420" alt="항구 경비대장, 3단 베기"><br><b>3단 베기</b><br>세 번째는 크게 돌려 올려 벤다</td>
+    <td align="center" valign="bottom"><img src="docs/captain/combo.gif" width="544" alt="항구 경비대장, 4단 베기"><br><b>4단 베기</b><br>횡베기와 종베기를 번갈아, 세 번째는 한 바퀴 돌며 벤다</td>
   </tr>
 </table>
 

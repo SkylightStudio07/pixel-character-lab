@@ -64,6 +64,8 @@ function jump() { use('jump'); p.vy = -JUMP; p.ground = false; p.coyote = 0; set
 function dash() {
   use('dash'); const d = dir(); if (d) p.face = d; p.dashed = !p.ground; p.vy = 0; p.passed = new Set(); p.cutting = false; p.from = { x: p.x, y: p.y }; p.cool = 330; p.clean = Math.max(p.clean, 190); set(p, 'dash'); p.vx = p.face * 860; if (p.ground) { dust(-6); dust(-12, -p.face, 1.2); } sound('whoosh', .8, 1.2, p.x);
 }
+/** The combo: level, upright, level on a full turn, upright from above. Reach behind her, ahead and up (px from her feet), pitch of the sound; the line on whoever is hit: angle (0 upright, 90 level), length, height on a smuggler and on the diver. */
+const COMBO = [, { back: 44, front: 86, up: 62, pitch: 1, cut: 90, long: 200, high: 18, chest: 24 }, { back: 24, front: 78, up: 100, pitch: 1.14, cut: 160, long: 260, high: 24, chest: 46 }, { back: 78, front: 90, up: 62, pitch: .94, cut: 90, long: 200, high: 18, chest: 24 }, { back: 24, front: 94, up: 74, pitch: .82, cut: 24, long: 260, high: 24, chest: 46 }], LAST = 4;
 function strike(n) { use('hit'); const d = dir(); if (d) p.face = d; p.hits = n; p.queue = false; p.struck = new Set(); p.vx *= n === 1 ? .55 : .3; set(p, 'attack', 'hit' + n); }
 function spin() { use('hit'); p.struck = new Set(); p.airhits++; p.vy = Math.min(p.vy * .4, 30); set(p, 'spin', 'airhit'); }
 function parry() { use('guard'); const d = dir(); if (d) p.face = d; p.guard = p.rest > 0 ? 90 : WINDOW; p.vx *= .3; set(p, 'guard', 'guard_up'); sound('ready', .25, 1.5, p.x); }
@@ -123,12 +125,12 @@ const HER = {
   sheathe() { p.vx = toward(p.vx, 0, 1500 * TICK / 1000); move(p, p.vx * TICK / 1000, 0); if (p.anim === 'stop') { if (p.st > 90 && act()) return fallAll(); if (run(p, false) === 'end') play(p, 'tap'); } else { const e = run(p, false); if (e === 'next' && p.k === 1) { sound('post', .9, 1, p.x); FX.shake(1, 80); fallAll(); } if (p.k > 0 && act()) return; if (p.k > 1 && dir()) { p.face = dir(); return set(p, 'ground', 'start'); } if (e === 'end') set(p, 'idle'); } walkOff(); },
   attack() {
     const e = run(p, false, true), f = frame(p), all = A[p.anim], first = all.findIndex(q => q.on); p.vx = toward(p.vx, 0, 900 * TICK / 1000); const r = move(p, p.vx * TICK / 1000, 0); if (p.k >= first && pressed('hit')) { use('hit'); p.queue = true; }
-    if (e === 'next' && p.k === first) { sound('slash', p.hits === 3 ? 1 : .85, [0, 1, 1.12, .82][p.hits], p.x); dust(-14, -p.face, p.hits === 3 ? 1.4 : .8); if (p.hits === 3) { dust(30, p.face, 1.4); FX.shake(2, 130); } }
-    if (f.on) sweep(p.hits === 2 ? 60 : 24, [0, 84, 74, 94][p.hits], p.hits === 2 ? 96 : 74, 8);
-    if (p.k > first + 1) { if (pressed('jump')) return jump(); if (pressed('dash') && p.cool <= 0) return dash(); if (pressed('guard')) return parry(); if (pressed('hook') && throwHook()) return; if (p.queue && p.hits < 3) return strike(p.hits + 1); }
+    if (e === 'next' && p.k === first) { const n = p.hits; sound('slash', n === LAST ? 1 : n === 3 ? .95 : .85, COMBO[n].pitch, p.x); dust(-14, -p.face, n > 2 ? 1.4 : .8); if (n > 2) dust(30, p.face, n === LAST ? 1.4 : 1); if (n === LAST) FX.shake(2, 130); }
+    if (f.on) { const h = COMBO[p.hits]; sweep(h.back, h.front, h.up, 8); }
+    if (p.k > first + 1) { if (pressed('jump')) return jump(); if (pressed('dash') && p.cool <= 0) return dash(); if (pressed('guard')) return parry(); if (pressed('hook') && throwHook()) return; if (p.queue && p.hits < LAST) return strike(p.hits + 1); }
     if (e === 'end') { if (dir()) { p.face = dir(); set(p, 'ground', 'start'); } else set(p, 'recover', 'back' + p.hits); } if (!floorAt(p.x, p.y)) { p.ground = false; if (p.k > first + 1) set(p, 'air', 'fall'); }
   },
-  recover() { if (pressed('hit') && p.hits < 3 && p.st < 160) return strike(p.hits + 1); if (act()) return; if (dir()) { p.face = dir(); return set(p, 'ground', 'start'); } if (run(p, false, true) === 'end') set(p, 'idle'); walkOff(); },
+  recover() { if (pressed('hit') && p.hits < LAST && p.st < 160) return strike(p.hits + 1); if (act()) return; if (dir()) { p.face = dir(); return set(p, 'ground', 'start'); } if (run(p, false, true) === 'end') set(p, 'idle'); walkOff(); },
   guard() {
     p.vx = toward(p.vx, 0, 1300 * TICK / 1000); move(p, p.vx * TICK / 1000, 0); const e = run(p, false); if (p.anim === 'guard_up' && e === 'end') play(p, 'guard'); if (p.st > 120 && !held.guard && p.guard <= 0) { p.rest = 160; return set(p, 'guard_down'); } if (p.guard <= 0 && held.guard) { sound('mill', .7, 1, p.x); return set(p, 'mill', 'mill_in'); } walkOff();
   },
@@ -203,10 +205,10 @@ function pull(f) { f.pulled = true; const tx = p.x + p.face * 40, T = .2, dy = p
 /** Her blade is out: everything in the box is hit once. back, front, up and down are px from her feet. */
 function sweep(back, front, up, down) {
   const x0 = p.x - (p.face > 0 ? back : front), x1 = p.x + (p.face > 0 ? front : back), y0 = p.y - up, y1 = p.y + down, air = !p.ground, n = p.hits;
-  for (const f of foes) if (f.alive && !p.struck.has(f) && f.x > x0 - 4 && f.x < x1 + 4 && f.y > y0 && f.y - 30 < y1 && clear(p.x, p.y - 20, f.x, f.y - 18)) { p.struck.add(f); const way = Math.sign(f.x - p.x) || p.face; kill(f, way, air ? 'spin' : n === 2 ? 'up' : 'hit'); FX.cut(f.x, f.y - 24, air ? 135 : [0, 86, 150, 64][n] * 1, 260, 4, 170, below(f.x, f.y)); lift(); }
+  for (const f of foes) if (f.alive && !p.struck.has(f) && f.x > x0 - 4 && f.x < x1 + 4 && f.y > y0 && f.y - 30 < y1 && clear(p.x, p.y - 20, f.x, f.y - 18)) { p.struck.add(f); const way = Math.sign(f.x - p.x) || p.face; kill(f, way, air ? 'spin' : n === 2 ? 'up' : 'hit'); const h = COMBO[air ? 2 : n]; FX.cut(f.x, f.y - h.high, air ? 135 : h.cut, h.long, 4, 170, below(f.x, f.y)); lift(); }
   for (const d of drones) if (d.alive && d.x > x0 - 8 && d.x < x1 + 8 && d.y > y0 - 6 && d.y < y1 + 6) { FX.cut(d.x, d.y, 128, 260, 4, 200); bang(d); slow(.3, 180); lift(); }
   for (const s of shots) if (!s.mine && !s.dead && s.x > x0 && s.x < x1 && s.y > y0 && s.y < y1) { s.dead = true; FX.spark(s.x, s.y, 9); FX.spray(s.x, s.y, 5, 240, ['#ffd48a', '#ffffff', '#ff6a7c'], { kind: 'spark', life: 260 }); sound('ting', .5, 1.2, s.x); }
-  if (boss && boss.on && !p.struck.has(boss) && boss.x + 24 > x0 && boss.x - 24 < x1 && boss.y - 70 < y1 && boss.y > y0) { p.struck.add(boss); hitBoss(air ? 1 : n === 3 ? 2 : 1); lift(); }
+  if (boss && boss.on && !p.struck.has(boss) && boss.x + 24 > x0 && boss.x - 24 < x1 && boss.y - 70 < y1 && boss.y > y0) { p.struck.add(boss); hitBoss(air ? 1 : n === LAST ? 2 : 1); lift(); }
   const D = named('door'); if (door < 2 && !p.struck.has(D) && x1 > D.x && p.x < D.x && y1 > D.y) { p.struck.add(D); knock(); }
 }
 const lift = () => { if (!p.ground) { p.vy = -205; p.airhits = 0; p.dashed = false; } };
@@ -332,7 +334,7 @@ function opening() {                                    // the last one comes ou
 let card = null;
 function hitBoss(n) {
   const b = boss; if (['fall', 'wait', 'rise'].includes(b.state)) return; if (b.state === 'kneel' || b.state === 'break') return; const open = b.open > 0 || b.state === 'stuck'; n *= open ? 2 : 1; b.hp -= n; b.flash = 60; glare = 100; sound('clank', .9, open ? 1 : 1.25, b.x); FX.shake(open ? 4 : 2, 160); stop = open ? 60 : 30; const w = Math.sign(p.x - b.x) || 1;
-  FX.spray(b.x + w * 14, F - 44 + (b.y - F), open ? 14 : 7, 320, ['#ffd48a', '#ffffff', '#ff6a7c'], { aim: w > 0 ? 0 : Math.PI, spread: 1.2, life: 420, up: 90, kind: 'spark' }); FX.cut(b.x, b.y - 46, [90, 86, 150, 64][p.ground ? p.hits : 0], open ? 300 : 170, open ? 5 : 3, 200, F);
+  FX.spray(b.x + w * 14, F - 44 + (b.y - F), open ? 14 : 7, 320, ['#ffd48a', '#ffffff', '#ff6a7c'], { aim: w > 0 ? 0 : Math.PI, spread: 1.2, life: 420, up: 90, kind: 'spark' }); const c = COMBO[p.ground && p.hits || 1]; FX.cut(b.x, b.y - (p.ground ? c.chest : 46), p.ground ? c.cut : 90, open ? 300 : 170, open ? 5 : 3, 200, F);
   if (b.hp <= 0) { b.hp = 0; b.open = 0; b.y = F; set(b, 'break', 'diver_break'); shots = []; slow(.12, 500); close(2, 520, b.x, F - 44); sound('glass', .9, 1.2, b.x); sound('crash', .7, 1.2, b.x); FX.spray(b.x, b.y - 66, 26, 340, ['#ffd48a', '#ff9238', '#ffffff', '#bd8752'], { aim: -Math.PI / 2, spread: 1.7, life: 1100, up: 140, size: [2, 5] }); if (hooks.music) hooks.music('quiet'); return; }
   if (open && b.state === 'recoil') { b.x += -w * (n > 2 ? 7 : 4); set(b, 'recoil', 'diver_hurt'); }
   if (!b.angry && b.hp <= b.max / 2 && !['blow', 'sweep', 'crash', 'leap'].includes(b.state)) rage(b);
