@@ -8,9 +8,9 @@
   <img src="docs/film-umbrella-courier-small-skills.gif" width="640" alt="The small Umbrella Courier strolls, blocks a shot, bounces on drones, swings from a street lamp and rests">
 </p>
 
-The Umbrella Courier is an anime pixel character with a full action-game move set, drawn in two styles. A person gives the direction; a language model (Claude) types the character as small text grids and writes the code that moves her.
+Anime pixel characters with a full action-game move set. A person gives the direction; a language model (Claude) types each character as small text grids and writes the code that moves her. So far there are the Umbrella Courier, drawn in two styles, and the Harbour Captain, and you can [play both in the browser](#play-it).
 
-No image generator is involved. Every pixel comes from a letter in a grid or from a few lines of drawing code, so face, colours and proportions stay the same in every drawing.
+No image generator was used for these two. Every pixel comes from a letter in a grid or from a few lines of drawing code, so face, colours and proportions stay the same in every drawing.
 
 <p align="center">
   <img src="docs/lineup.gif" width="696" alt="The Umbrella Courier in both styles, side by side at the same scale">
@@ -20,12 +20,17 @@ No image generator is involved. Every pixel comes from a letter in a grid or fro
 |---|---|---|---|
 | **[Umbrella Courier, small](#umbrella-courier-small)** | 35 px | a calm game with dark, wide scenes | 15 |
 | **[Umbrella Courier](#umbrella-courier)** | 48 px | fast action close to the camera | 14 |
+| **[Harbour Captain](#harbour-captain)** | 46 px | an action stage, fighting from one end to the other | 15 |
 
-That is 29 clips and 612 drawings, not counting the films. All of them are in this repository as transparent PNG files at their real size.
+The courier has 29 clips and 612 drawings, not counting the films, all in this repository as transparent PNG files at their real size. The captain's drawings are packed into her game. There is also a piece of fan art, [Azusa](#fan-art-azusa).
 
 ## Play it
 
-A short stage for the small courier: carry the letter to the box at the end of the pier. **[Play in the browser](https://skylightstudio07.github.io/pixel-character-lab/play/)**, on a computer or a phone. The page asks which game you want; the other one, Harbour Captain, is a longer stage with a boss at the end. To play offline, download the repository and open `play/index.html`.
+**[Play in the browser](https://skylightstudio07.github.io/pixel-character-lab/play/)**, on a computer or a phone. The page lets you pick one of two games, and each has a leaderboard for the fastest clear. To play offline, download the repository and open `play/index.html`.
+
+### The courier's stage
+
+A short stage: deliver the letter to the mailbox at the end of the pier.
 
 <p align="center">
   <a href="https://skylightstudio07.github.io/pixel-character-lab/play/courier.html"><img src="docs/play.gif" width="640" alt="The playable stage: bouncing over drones, returning a shot, swinging from two street lamps"></a>
@@ -33,17 +38,35 @@ A short stage for the small courier: carry the letter to the box at the end of t
 
 | Key | |
 |---|---|
-| ← → | run, with V walk |
-| Z | jump; hold it in the air to open the umbrella or to hook a street lamp |
-| X | strike; in the air, bounce on a drone |
-| C | guard, and send shots back |
+| ← → | move; hold V to walk |
+| Z | jump; hold it in midair to open the umbrella or to hook a street lamp |
+| X | attack; in midair, bounce off a drone |
+| C | block with the umbrella and send shots back |
 | Shift | dash |
-| ↓ | sit down, post the letter |
+| ↓ | sit, deliver the letter |
 | M, R | sound on or off, restart |
 
-WASD with J, K, L, a gamepad and touch buttons work too.
+### The captain's stage
 
-The page plays the same drawings as the clips below. `play/export.py` packs them into one picture and a list with the time, the position and the movement of every drawing, which another engine can read as well.
+Fight your way through the smugglers on a rainy pier, up to the boss, the Diver. A good run takes about 40 seconds.
+
+<p align="center">
+  <a href="https://skylightstudio07.github.io/pixel-character-lab/play/captain/"><img src="docs/play-captain.webp" width="640" alt="The Harbour Captain cuts down a drone on the containers, swings from a crane hook, blocks bullets in the warehouse and fights the Diver"></a>
+</p>
+
+| Key | |
+|---|---|
+| ← → | move |
+| Z | jump |
+| X | strike; press again for up to three hits |
+| C | parry right before a hit; hold to block |
+| Shift | dash; press X during it to slash through |
+| V | hook: pull a distant enemy in, or swing from a ring |
+| P, R | pause, restart |
+
+Both games also work with WASD and J, K, L, a gamepad and touch buttons.
+
+The games play the same drawings as the clips below. For the courier, `play/export.py` packs them into one picture and a list with the time, the position and the movement of every drawing, which another engine can read as well.
 
 ## Umbrella Courier, small
 
@@ -171,6 +194,59 @@ And the full action set:
   <img src="docs/film-umbrella-courier-scene.gif" width="640" alt="Demo film: run, dash and a three-hit combo against drones">
 </p>
 
+## Harbour Captain
+
+She guards the harbour at night. The style is that of the small courier, with a taller body and longer legs. One pole with a hook does everything: it cuts, parries, pulls and swings.
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/combo.gif" width="420" alt="Harbour Captain, three strikes"><br><b>three strikes</b><br>the third one swings all the way up</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/cast.gif" width="382" alt="Harbour Captain, hook"><br><b>hook</b><br>pulls a distant enemy in</td>
+    <td align="center" valign="bottom"><img src="docs/captain/parry.gif" width="166" alt="Harbour Captain, parry"><br><b>parry</b><br>sends a bullet back to whoever fired it</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/dash.gif" width="312" alt="Harbour Captain, dash"><br><b>dash</b></td>
+    <td align="center" valign="bottom"><img src="docs/captain/mill.gif" width="174" alt="Harbour Captain, block"><br><b>block</b><br>the spinning pole stops bullets</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/moon.gif" width="468" alt="Harbour Captain, final blow"><br><b>final blow</b><br>ends the boss fight</td>
+    <td align="center" valign="bottom"><img src="docs/captain/salute.gif" width="114" alt="Harbour Captain, salute"><br><b>salute</b></td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/idle.gif" width="98" alt="Harbour Captain, idle"><br><b>idle</b></td>
+    <td align="center" valign="bottom"><img src="docs/captain/walk.gif" width="114" alt="Harbour Captain, walk"><br><b>walk</b></td>
+    <td align="center" valign="bottom"><img src="docs/captain/run.gif" width="114" alt="Harbour Captain, run"><br><b>run</b></td>
+    <td align="center" valign="bottom"><img src="docs/captain/jump.gif" width="134" alt="Harbour Captain, jump"><br><b>jump</b></td>
+    <td align="center" valign="bottom"><img src="docs/captain/hurt.gif" width="130" alt="Harbour Captain, hurt"><br><b>hurt</b></td>
+  </tr>
+</table>
+
+The game splits these into 42 smaller clips. With the smugglers, the drones, the Diver and the effects that makes 608 drawings, and the 4160 px stage and its lighting are drawn in code as well.
+
+## Fan art: Azusa
+
+<p align="center">
+  <img src="docs/azusa.gif" width="416" alt="Pixel art of Azusa from Blue Archive in her event outfit: she raises her rifle, fires and lowers it">
+</p>
+
+Azusa from Blue Archive, in her event outfit, on a 128 × 64 canvas. Firing the rifle takes 10 drawings. The style differs from the two characters above: she has an outline and a mouth, and stands half turned.
+
+She was made differently too. The layout of the face and the proportions follow a sprite that someone else made of another character from the same game, and a picture from an image generator served as the sketch for the pose. The pixels on top were placed one by one. The character belongs to its rights holders, and this picture is [not under the MIT license](#license).
+
 ## How it works
 
 Each version is 13 or 15 small text grids. One letter is one pixel, and each letter stands for one colour: 15 in the big version, 20 in the small one. This is the head of the small courier, exactly as it is typed:
@@ -235,7 +311,17 @@ The [pixel-action skill](.claude/skills/pixel-action/SKILL.md) takes over from t
 
 You can also do it by hand: copy the nearest folder in `characters/` and redraw the grids in `parts.py`. Big moves go into `moves.py`.
 
-## Two styles
+## Local sprite and motion studies
+
+To study an existing character, put the reference sheet, clips and any drawing code in `refs/study/<subject>/`.
+For example, ask Claude Code to compare the foot contacts and upper-body motion in a run cycle, adjust the
+timing and show both versions at the same scale and speed. The [pixel-action skill](.claude/skills/pixel-action/SKILL.md)
+uses the supplied sheet as the guide for the face, proportions, colours and outlines.
+
+Keep each trial in a separate subfolder. Git ignores `refs/`, so the reference art and study results stay local.
+The public gallery features the Umbrella Courier and the Harbour Captain, plus one picture that came out of such a study, Azusa. Measurements, timing notes and techniques can go in the project notes.
+
+## Two Umbrella Courier styles
 
 | | Clear eyes | Small night |
 |---|---|---|
@@ -245,9 +331,9 @@ You can also do it by hand: copy the nearest folder in `characters/` and redraw 
 | Face | 10 px wide, turned the way she moves | 8 px wide, nearly frontal |
 | Hair | light, base and shade, with a short shine | three broad flat bands |
 
-Neither has an outline, a mouth or a nose. The full rules are in the skill.
+Neither has an outline, a mouth or a nose. The Harbour Captain is drawn in small night too, only taller: 46 px with the cap, about 3 heads. The full rules are in the skill.
 
-## Limits
+## Shared engine limits
 
 - Side view only, facing right.
 - One weapon, held in one hand or two. Guns need changes to the code.
@@ -270,8 +356,10 @@ The other folders in `characters/` hold test characters.
 
 ## License
 
-[MIT](LICENSE), for the code and the original art, including both versions of the Umbrella Courier. You may use, change and sell them as long as you keep the copyright notice.
+[MIT](LICENSE), for the code and the original art, including the Umbrella Courier and the Harbour Captain. You may use, change and sell them as long as you keep the copyright notice.
 
 The sounds in `play/` were generated with Stable Audio 3 Medium and are not under MIT. You may use them, but not to train a generative AI model: that is a condition of the [Stability AI Community License](https://stability.ai/community-license-agreement).
 
-Early commits also contain studies based on other people's characters and pictures. The license does not cover those.
+Azusa (`docs/azusa.gif`) is unofficial fan art of a Blue Archive character and is not under MIT. The rights to Blue Archive and its characters belong to NEXON Games and the other rights holders.
+
+Early commits contain studies based on other people's characters and pictures. Those studies and third-party reference materials are outside the scope of this project's MIT license.
