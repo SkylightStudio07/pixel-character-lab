@@ -7,10 +7,14 @@ MUST KEEP list, the colours' meaning and the umbrella are hers. Nothing is taken
 - 35 px from sole to crown, two and a half heads. Soft and round, not sharp.
 - Head 15 rows. Face 8 px wide and 4 rows. Lash 3 px near with a 1 px drop at the back and 2 px far, pupils 1 px wide and 2 rows,
   1 px of white behind each pupil, so both look ahead. The skin pixel in front of the far pupil is shaded.
-- Fringe: one plain block without shine and one dark wedge. A thin parting line behind, a shaded lock in front: the hair frames the face on both sides.
-- Back hair: three broad bands, each one flat tone. Pink next to the body, rose in the middle, dark plum outside.
-- Bow: two loops seen from the side, tails short and wide. Thin tails looked like scratches in the hair.
-- Coat in upright columns of value: light near sleeve, mid blue front, one dark line for the opening, small white collar, short teal tie, one brass clasp.
+- Fringe: one dark wedge, a few strands one step darker, and a broken shine line across the crown. No dots or dither: at 35 px they read as dirt.
+  A thin parting line behind; in front a lock that hangs over the far shoulder to the chest. So the hair frames the face on both sides, not only behind.
+- Back hair hangs. Standing still it falls down the back; only speed and falling lift it. Four locks, dark plum outside to pink next to the body, each
+  as wide in the middle as at the root and closing late, ending at different heights with the night visible between the tips. Locks that taper from
+  the root to one common tip make a triangle. The outer side of a lock is one step lighter, so the strand moves with the lock.
+- It never swings through between the legs (`drape` in `parts.py`).
+- Bow: two loops seen from the side, tails short and wide, hanging with the hair. Thin tails looked like scratches in the hair.
+- Coat in upright columns of value: light near sleeve with a lighter shoulder, mid blue front, one dark line for the opening, small white collar, short teal tie, one brass clasp.
 - Legs 3 px wide: white tights, a 2 px brass strap, blue boots light enough to stand out from the night.
 - Shades lean to violet and blue. No outline.
 - Made for a dark, moonlit scene: a cool 1 px light on the upper front edge is added by the scene, not drawn into the sprite.
