@@ -1,0 +1,2417 @@
+fileFormatVersion: 2
+guid: 76dd5925a1f9c6542841df395c444e40
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.3846154, y: 0}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: captain_000
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 155
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90b2e902ea8d6fda0800000000000000
+      internalID: -5911299218494051575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_001
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 155
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e86ba85934b5880800000000000000
+      internalID: -8621222752114274739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_002
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 155
+        width: 40
+        height: 54
+      alignment: 9
+      pivot: {x: 0.4, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859c6300dfdd239d0800000000000000
+      internalID: -2795928339943601832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_003
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 155
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.41463414, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff7b9b546f7ec540800000000000000
+      internalID: 5030097902829797362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_004
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 155
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.41463414, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2050fd1ff7e5ef0800000000000000
+      internalID: -117515863459560715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_005
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 155
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.41463414, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df12dac932ba3d8d0800000000000000
+      internalID: -2822724371990371843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_006
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 155
+        width: 42
+        height: 54
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1910af46508e4ec40800000000000000
+      internalID: 5540808551439139217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_007
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 155
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.41463414, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8849537d9548cce20800000000000000
+      internalID: 3372215742391227528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_008
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 155
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.41463414, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ad324f9753469a00800000000000000
+      internalID: 762871230499012007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_009
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 155
+        width: 40
+        height: 54
+      alignment: 9
+      pivot: {x: 0.4, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4e50278ebcd87d0800000000000000
+      internalID: -2914449184633002818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_010
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 155
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b1f360ff37aa640800000000000000
+      internalID: 5092009867854420786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_011
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 155
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a38fb8ba37b14b0800000000000000
+      internalID: -5468650141886432728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_012
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 155
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.36842105, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ad2d5d4ea85bd00800000000000000
+      internalID: 987848408722233974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_013
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 155
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.36842105, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02fa2d3c1f9a446d0800000000000000
+      internalID: -3007091795339071712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_014
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 155
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.36842105, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb939a73db0bae90800000000000000
+      internalID: -7013498991776916493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_015
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 155
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.36842105, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed05cf47f9bf55b0800000000000000
+      internalID: -5377374958210707998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_016
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 98
+        width: 42
+        height: 53
+      alignment: 9
+      pivot: {x: 0.47619048, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5327ecae68615a000800000000000000
+      internalID: 46468139878085173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_017
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 97
+        width: 44
+        height: 54
+      alignment: 9
+      pivot: {x: 0.47727272, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d5cce6b233d16e0800000000000000
+      internalID: -1865278409026020088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_018
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 97
+        width: 44
+        height: 54
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1161a36def6fb6210800000000000000
+      internalID: 1327426089567000081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_019
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 98
+        width: 45
+        height: 53
+      alignment: 9
+      pivot: {x: 0.42222223, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593aad0cf5a5e1c20800000000000000
+      internalID: 3179077754274096021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_020
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 154
+        width: 47
+        height: 55
+      alignment: 9
+      pivot: {x: 0.40425533, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683b6901526f60e20800000000000000
+      internalID: 3316608814657483654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_021
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 153
+        width: 45
+        height: 56
+      alignment: 9
+      pivot: {x: 0.37777779, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350160f8e355ff380800000000000000
+      internalID: -8935329408503902125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_022
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 236
+        width: 44
+        height: 57
+      alignment: 9
+      pivot: {x: 0.38636363, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3dc738f1575832f0800000000000000
+      internalID: -992947708266820294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_023
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 235
+        width: 44
+        height: 58
+      alignment: 9
+      pivot: {x: 0.38636363, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c894dd4c7e0af00800000000000000
+      internalID: 1126154739554815014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_024
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 235
+        width: 42
+        height: 58
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5195ed5a81af4f0800000000000000
+      internalID: -794295283598420493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_025
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 235
+        width: 42
+        height: 58
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f31d4dd025687f0800000000000000
+      internalID: -610710480103588076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_026
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 153
+        width: 42
+        height: 56
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060a419eca80d8240800000000000000
+      internalID: 4795498716957286496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_027
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 154
+        width: 42
+        height: 55
+      alignment: 9
+      pivot: {x: 0.45238096, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c114453f116b84310800000000000000
+      internalID: 1389560673256882460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_028
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 97
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5897436, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479c57ff9e2899580800000000000000
+      internalID: -8819874453703505548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_029
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 97
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5897436, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a038a1aa30552b0800000000000000
+      internalID: -5596562932813854077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_030
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 97
+        width: 40
+        height: 54
+      alignment: 9
+      pivot: {x: 0.575, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701f1825278372730800000000000000
+      internalID: 3974207259839426823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_031
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 97
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5609756, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca2cdde4132bf2430800000000000000
+      internalID: 3760420138723951276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_032
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 97
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5609756, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4293958a05a31a7c0800000000000000
+      internalID: -4061901270815262428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_033
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 97
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5609756, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ab24a464136ead0800000000000000
+      internalID: -2673395150834451947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_034
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 97
+        width: 42
+        height: 54
+      alignment: 9
+      pivot: {x: 0.54761904, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f83c9fd2ae793ec0800000000000000
+      internalID: -3586696390222530320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_035
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 97
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5609756, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7f73c833d477620800000000000000
+      internalID: 2771768979460978648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_036
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 97
+        width: 41
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5609756, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ab30750950482b0800000000000000
+      internalID: -5583331520539280781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_037
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 97
+        width: 40
+        height: 54
+      alignment: 9
+      pivot: {x: 0.575, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf06da1b605c2200800000000000000
+      internalID: 156588507993083821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_038
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 97
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5897436, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fde0723d0748660800000000000000
+      internalID: 7387153340990152450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_039
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 97
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5897436, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74416cc946b19d80800000000000000
+      internalID: -8245609014660873092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_040
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 97
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6052632, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38213dc565cfeef0800000000000000
+      internalID: -76625627617089474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_041
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 97
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6052632, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349eea6e80d3e2880800000000000000
+      internalID: -8633896327183406781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_042
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 97
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6052632, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a03f2d5bd69831a0800000000000000
+      internalID: -6829542966001979226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_043
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 97
+        width: 38
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6052632, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c40846186344d60800000000000000
+      internalID: 7873477977915280525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_044
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 46
+        width: 48
+        height: 50
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504e570f5e8cf5a40800000000000000
+      internalID: 5359222971501503493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_045
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 45
+        width: 48
+        height: 51
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccef2abb6beea1c0800000000000000
+      internalID: -4490392930524074816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_046
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 46
+        width: 48
+        height: 50
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e90f31ed1c6f650800000000000000
+      internalID: 6266409091094060578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_047
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 47
+        width: 48
+        height: 49
+      alignment: 9
+      pivot: {x: 0.47916666, y: -0.020408163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 508cc8bc871cbcdf0800000000000000
+      internalID: -158820637286283259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_048
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 51
+        width: 48
+        height: 45
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c5d6a2f444e6c20800000000000000
+      internalID: 3201571491911916598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_049
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 48
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4420c543864c9610800000000000000
+      internalID: 1629254694826157133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_050
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 46
+        width: 48
+        height: 50
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635a3a683f4b434f0800000000000000
+      internalID: -849855471637256906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_051
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 44
+        width: 48
+        height: 52
+      alignment: 9
+      pivot: {x: 0.47916666, y: -0.01923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6c19ab355896400800000000000000
+      internalID: 317931843365226196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_052
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 47
+        width: 48
+        height: 49
+      alignment: 9
+      pivot: {x: 0.39583334, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ce669a138b63b70800000000000000
+      internalID: 8878486238842514434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_053
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 47
+        width: 43
+        height: 49
+      alignment: 9
+      pivot: {x: 0.44186047, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a11baa624bb72290800000000000000
+      internalID: -7915151926148525656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_054
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 98
+        width: 39
+        height: 53
+      alignment: 9
+      pivot: {x: 0.51282054, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26aefb2939cbf66e0800000000000000
+      internalID: -1842046380562978206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_055
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 97
+        width: 35
+        height: 54
+      alignment: 9
+      pivot: {x: 0.62857145, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982dee850519eb620800000000000000
+      internalID: 2791828593291743881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_056
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 97
+        width: 35
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6571429, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93309953280e7a10800000000000000
+      internalID: 1908972239971169182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_057
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 57
+        width: 54
+        height: 39
+      alignment: 9
+      pivot: {x: 0.42592594, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ed13f8f95ed12c0800000000000000
+      internalID: -4459155582561952207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_058
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 5
+        width: 52
+        height: 38
+      alignment: 9
+      pivot: {x: 0.44230768, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3139bfa6162379520800000000000000
+      internalID: 2708689094874731283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_059
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 302
+        width: 89
+        height: 85
+      alignment: 9
+      pivot: {x: 0.9101124, y: -0.023529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6008f456baded81f0800000000000000
+      internalID: -1040914618457817082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_060
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 236
+        width: 69
+        height: 57
+      alignment: 9
+      pivot: {x: 0.6376812, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae835571508270a0800000000000000
+      internalID: -6885299792946950491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_061
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 17
+        width: 27
+        height: 26
+      alignment: 9
+      pivot: {x: 3.2592592, y: -2.8076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cdb12c5cb599ef0800000000000000
+      internalID: -100948611715834774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_062
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 302
+        width: 89
+        height: 85
+      alignment: 9
+      pivot: {x: 0.8988764, y: -0.023529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75dc7269946492b0800000000000000
+      internalID: -5578723428460079748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_063
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 236
+        width: 71
+        height: 57
+      alignment: 9
+      pivot: {x: 0.6197183, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ae43f6b995573b20800000000000000
+      internalID: 3114051786037743267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_064
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 23
+        width: 20
+        height: 20
+      alignment: 9
+      pivot: {x: 4.15, y: -3.8}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489afde9f058b7a20800000000000000
+      internalID: 3061186673864845700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_065
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 219
+        width: 67
+        height: 74
+      alignment: 9
+      pivot: {x: 1.0746269, y: -0.16216215}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277665d5f8321c070800000000000000
+      internalID: 8124814301406324594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_066
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 152
+        width: 72
+        height: 57
+      alignment: 9
+      pivot: {x: 0.6111111, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1c22efc1db20270800000000000000
+      internalID: 8215336602497630636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_067
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 212
+        width: 81
+        height: 81
+      alignment: 9
+      pivot: {x: 0.90123457, y: -0.061728396}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98597639fa5755bf0800000000000000
+      internalID: -336233200216468087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_068
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 229
+        width: 45
+        height: 64
+      alignment: 9
+      pivot: {x: 0.37777779, y: -0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d31b5539368748a0800000000000000
+      internalID: -6320935971724782632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_069
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 301
+        width: 86
+        height: 86
+      alignment: 9
+      pivot: {x: 0.872093, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eeb5f1f12edb17e0800000000000000
+      internalID: -1793595789202309407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_070
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 57
+        width: 76
+        height: 39
+      alignment: 9
+      pivot: {x: 0.6447368, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be50f31a69e4c1f0800000000000000
+      internalID: -1025438173323305290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_071
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 24
+        width: 31
+        height: 19
+      alignment: 9
+      pivot: {x: 2.903226, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ba5c1947168e470800000000000000
+      internalID: 8424090256286264093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_072
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 301
+        width: 86
+        height: 86
+      alignment: 9
+      pivot: {x: 0.8604651, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d534697ed07f89040800000000000000
+      internalID: 4654741853979427677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_073
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 57
+        width: 76
+        height: 39
+      alignment: 9
+      pivot: {x: 0.6447368, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1297c893b19d3460800000000000000
+      internalID: 7223089577920533021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_074
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 29
+        width: 22
+        height: 14
+      alignment: 9
+      pivot: {x: 3.8181818, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a11b7d9112b6ad0800000000000000
+      internalID: -2708034356056614274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_075
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 304
+        width: 85
+        height: 83
+      alignment: 9
+      pivot: {x: 0.84705883, y: -0.036144577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0904c716efe8eeaf0800000000000000
+      internalID: -365197296562061168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_076
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 75
+        height: 39
+      alignment: 9
+      pivot: {x: 0.6533333, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789f45c9a86fcf3d0800000000000000
+      internalID: -3171388962386937465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_077
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 210
+        width: 85
+        height: 83
+      alignment: 9
+      pivot: {x: 0.9882353, y: -0.036144577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7a7a93be2d93200800000000000000
+      internalID: 160391169474799522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_078
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 51
+        width: 55
+        height: 45
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f9ca2b85ebb8850800000000000000
+      internalID: 6380402585264496488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_079
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 210
+        width: 85
+        height: 83
+      alignment: 9
+      pivot: {x: 1.1058824, y: -0.04819277}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f74a41318b0ecf0800000000000000
+      internalID: -224977589278310506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_080
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 53
+        width: 57
+        height: 43
+      alignment: 9
+      pivot: {x: 0.2982456, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d276b1da1ec28d0800000000000000
+      internalID: -2869670728936510056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_081
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 210
+        width: 85
+        height: 83
+      alignment: 9
+      pivot: {x: 1.1294118, y: -0.024096385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b5d320f2952e820800000000000000
+      internalID: 2946015164689636135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_082
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 53
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.25925925, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbca999fdeeeec670800000000000000
+      internalID: 8561042647540149439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_083
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 210
+        width: 85
+        height: 83
+      alignment: 9
+      pivot: {x: 1.1411765, y: -0.036144577}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c87ff98ca252c8f0800000000000000
+      internalID: -521763705818482492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_084
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 53
+        width: 54
+        height: 43
+      alignment: 9
+      pivot: {x: 0.24074075, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9b7caed47232350800000000000000
+      internalID: 5990675144937814523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_085
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 6
+        width: 83
+        height: 37
+      alignment: 9
+      pivot: {x: 0.72289157, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705de2a75ae3b8cc0800000000000000
+      internalID: -3707800987769055993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_086
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 218
+        width: 137
+        height: 75
+      alignment: 9
+      pivot: {x: 0.9270073, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85604098d3b9f2190800000000000000
+      internalID: -7984992925710547368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_087
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 6
+        width: 89
+        height: 37
+      alignment: 9
+      pivot: {x: 0.6741573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69bab2e7d7ab0ae60800000000000000
+      internalID: 7971576388596247446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_088
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 299
+        width: 140
+        height: 88
+      alignment: 9
+      pivot: {x: 1.0357143, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bde49cf3e758ba60800000000000000
+      internalID: 7689993000441933235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_089
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 6
+        width: 89
+        height: 37
+      alignment: 9
+      pivot: {x: 0.6741573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88fafa2ab9748490800000000000000
+      internalID: -7744931618678441843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_090
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 294
+        width: 157
+        height: 93
+      alignment: 9
+      pivot: {x: 1.0828025, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b95610b254819d0800000000000000
+      internalID: -2803414717028787376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_091
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 6
+        width: 83
+        height: 37
+      alignment: 9
+      pivot: {x: 0.72289157, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a52f9d9389be320800000000000000
+      internalID: 2588329785091578448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_092
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 296
+        width: 119
+        height: 91
+      alignment: 9
+      pivot: {x: 1.6470588, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f88bc8af4ef37c0800000000000000
+      internalID: -4089298171875258578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_093
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 6
+        width: 80
+        height: 37
+      alignment: 9
+      pivot: {x: 0.75, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac56f9ee32355cd40800000000000000
+      internalID: 5603976725124834762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_094
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 294
+        width: 132
+        height: 93
+      alignment: 9
+      pivot: {x: 1.7045455, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b1b1539b271ed20800000000000000
+      internalID: 3306049741252139805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_095
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 6
+        width: 80
+        height: 37
+      alignment: 9
+      pivot: {x: 0.75, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ced86bbfbafff100800000000000000
+      internalID: 144109414489054917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_096
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 45
+        width: 55
+        height: 51
+      alignment: 9
+      pivot: {x: 0.72727275, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709231c35073fb2b0800000000000000
+      internalID: -5566670118784390905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_097
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 154
+        width: 43
+        height: 55
+      alignment: 9
+      pivot: {x: 0.7209302, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1befae07f08dc30800000000000000
+      internalID: 4384271214898491837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_098
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 154
+        width: 38
+        height: 55
+      alignment: 9
+      pivot: {x: 0.65789473, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38d6c3955b132f50800000000000000
+      internalID: 6855353112153479228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: captain_099
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 97
+        width: 36
+        height: 54
+      alignment: 9
+      pivot: {x: 0.6388889, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c626c50be3f9a40800000000000000
+      internalID: 5377085407288781926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      captain_000: -5911299218494051575
+      captain_001: -8621222752114274739
+      captain_002: -2795928339943601832
+      captain_003: 5030097902829797362
+      captain_004: -117515863459560715
+      captain_005: -2822724371990371843
+      captain_006: 5540808551439139217
+      captain_007: 3372215742391227528
+      captain_008: 762871230499012007
+      captain_009: -2914449184633002818
+      captain_010: 5092009867854420786
+      captain_011: -5468650141886432728
+      captain_012: 987848408722233974
+      captain_013: -3007091795339071712
+      captain_014: -7013498991776916493
+      captain_015: -5377374958210707998
+      captain_016: 46468139878085173
+      captain_017: -1865278409026020088
+      captain_018: 1327426089567000081
+      captain_019: 3179077754274096021
+      captain_020: 3316608814657483654
+      captain_021: -8935329408503902125
+      captain_022: -992947708266820294
+      captain_023: 1126154739554815014
+      captain_024: -794295283598420493
+      captain_025: -610710480103588076
+      captain_026: 4795498716957286496
+      captain_027: 1389560673256882460
+      captain_028: -8819874453703505548
+      captain_029: -5596562932813854077
+      captain_030: 3974207259839426823
+      captain_031: 3760420138723951276
+      captain_032: -4061901270815262428
+      captain_033: -2673395150834451947
+      captain_034: -3586696390222530320
+      captain_035: 2771768979460978648
+      captain_036: -5583331520539280781
+      captain_037: 156588507993083821
+      captain_038: 7387153340990152450
+      captain_039: -8245609014660873092
+      captain_040: -76625627617089474
+      captain_041: -8633896327183406781
+      captain_042: -6829542966001979226
+      captain_043: 7873477977915280525
+      captain_044: 5359222971501503493
+      captain_045: -4490392930524074816
+      captain_046: 6266409091094060578
+      captain_047: -158820637286283259
+      captain_048: 3201571491911916598
+      captain_049: 1629254694826157133
+      captain_050: -849855471637256906
+      captain_051: 317931843365226196
+      captain_052: 8878486238842514434
+      captain_053: -7915151926148525656
+      captain_054: -1842046380562978206
+      captain_055: 2791828593291743881
+      captain_056: 1908972239971169182
+      captain_057: -4459155582561952207
+      captain_058: 2708689094874731283
+      captain_059: -1040914618457817082
+      captain_060: -6885299792946950491
+      captain_061: -100948611715834774
+      captain_062: -5578723428460079748
+      captain_063: 3114051786037743267
+      captain_064: 3061186673864845700
+      captain_065: 8124814301406324594
+      captain_066: 8215336602497630636
+      captain_067: -336233200216468087
+      captain_068: -6320935971724782632
+      captain_069: -1793595789202309407
+      captain_070: -1025438173323305290
+      captain_071: 8424090256286264093
+      captain_072: 4654741853979427677
+      captain_073: 7223089577920533021
+      captain_074: -2708034356056614274
+      captain_075: -365197296562061168
+      captain_076: -3171388962386937465
+      captain_077: 160391169474799522
+      captain_078: 6380402585264496488
+      captain_079: -224977589278310506
+      captain_080: -2869670728936510056
+      captain_081: 2946015164689636135
+      captain_082: 8561042647540149439
+      captain_083: -521763705818482492
+      captain_084: 5990675144937814523
+      captain_085: -3707800987769055993
+      captain_086: -7984992925710547368
+      captain_087: 7971576388596247446
+      captain_088: 7689993000441933235
+      captain_089: -7744931618678441843
+      captain_090: -2803414717028787376
+      captain_091: 2588329785091578448
+      captain_092: -4089298171875258578
+      captain_093: 5603976725124834762
+      captain_094: 3306049741252139805
+      captain_095: 144109414489054917
+      captain_096: -5566670118784390905
+      captain_097: 4384271214898491837
+      captain_098: 6855353112153479228
+      captain_099: 5377085407288781926
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

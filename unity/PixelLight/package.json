@@ -1,9 +1,16 @@
 {
   "name": "com.pixelcharacterlab.light",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "Pixel Light",
   "description": "Light for 2D pixel art: brightness in steps, shadows of walls, and a glow only round things that shine. Works in the Built-in pipeline and in URP.",
   "unity": "6000.0",
   "license": "MIT",
-  "dependencies": {}
+  "dependencies": {},
+  "samples": [
+    {
+      "displayName": "Room",
+      "description": "A guard with a lantern, a shutter that opens to a lit room, and a slash that lights the walls. Open Room.unity and press Play. Color Space must be Gamma.",
+      "path": "Samples~/Room"
+    }
+  ]
 }
