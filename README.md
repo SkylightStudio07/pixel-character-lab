@@ -10,7 +10,7 @@
 
 Anime pixel characters with a full action-game move set. A person gives the direction; a language model (Claude) types each character as small text grids and writes the code that moves her. So far there are the Umbrella Courier, drawn in two styles, and the Harbour Captain, and you can [play both in the browser](#play-it).
 
-No image generator was used for these two. Every pixel comes from a letter in a grid or from a few lines of drawing code, so face, colours and proportions stay the same in every drawing.
+No image generator was used for the sprites of these two. Every pixel comes from a letter in a grid or from a few lines of drawing code, so face, colours and proportions stay the same in every drawing. Only the large [dialogue portraits](#dialogue-portraits) started from generated pictures.
 
 <p align="center">
   <img src="docs/lineup.gif" width="696" alt="The Umbrella Courier in both styles, side by side at the same scale">
@@ -273,6 +273,16 @@ Each is built around one picture that no other move has. Three of them can be us
 </table>
 
 The game splits her moves into 50 smaller clips. With the smugglers, the drones, the Diver and the effects that makes 714 drawings, and the 4160 px stage and its lighting are drawn in code as well.
+
+## Dialogue portraits
+
+<p align="center">
+  <img src="docs/dialogue.gif" width="720" alt="A dialogue scene on the rainy pier: large pixel portraits of the Harbour Captain and the Umbrella Courier talk in turn, with their small sprites standing between them">
+</p>
+
+Both characters also have a large portrait for dialogue scenes, about 200 pixels tall and in about 40 colours. Eyes, eyebrows and mouth are separate parts. Each character has nine faces so far, and she blinks, breathes and moves her lips while she talks. The small figures in the middle are the sprites from the games. This is a sample scene: the games themselves have no dialogue yet.
+
+The portraits were made in another way than the sprites. NovelAI Diffusion V5 drew a flat picture of each character, based on the design of her sprite, and a script turned it into pixels with a small set of colours. The model then drew the eyes and mouths as text grids, and added the strands of hair, the folds of the clothes, the badge on the cap and the hook in code.
 
 ## Fan art: Azusa
 
