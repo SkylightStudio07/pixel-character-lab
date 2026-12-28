@@ -1,12 +1,30 @@
 ---
 name: pixel-action
-description: Make an anime pixel character for a side-view action game with a full move set (idle, run, dash, jump, hurt, three attacks, combo) from hand-placed text grids, with no image generator. Use for a new pixel character, new moves for one, or fixing the look or feel of one made this way. Also for 도트 캐릭터, 스프라이트, 공격 모션, 달리기 모션.
+description: Create a pixel character from text grids or study an existing sprite sheet, rig or animation. Use for pose and timing analysis, frame comparisons, motion tests, new moves and corrections. Also for 도트 캐릭터, 스프라이트, 무브셋 연구, 공격 모션, 달리기 모션.
 ---
 
 # Pixel action character
 
-You draw about ten small grids by hand. The tools bend them along bones, let hair and cloth trail by physics, and
-render every move. Look at each result and correct it; the tools do not judge quality.
+## Local studies
+
+Start with the subject, source files and question the user gives you. A study can use a teammate's sprite sheet,
+an existing animation, a game reference or a rig outside the shared engine. Read the available files and inspect
+the frames at native size and enlarged. Follow the supplied sheet for proportions, face, palette, outlines,
+viewpoint and silhouette. Record the features to preserve and the changes to test.
+
+For an existing clip, check the frame order, durations, foot contacts, torso lean and the motion of the head,
+hair, clothing and weapon. Use the study's own renderer when available. Compare the baseline and the test at
+the same scale and playback speed, then play each at its intended speed. Report the frame numbers and timings
+that explain the difference. Use the full character workflow below for a new build.
+
+Keep local inputs and results under `refs/study/<subject>/`. Save each trial in a new subfolder so the baseline
+is available for comparison. Get the user's agreement before switching subjects. If a step is blocked, explain
+which part and continue the requested work that the available material supports.
+
+## Shared engine
+
+For a new character, draw about ten small grids by hand. The tools bend them along bones, let hair and cloth
+trail by physics, and render every move. Look at each result and correct it.
 
 | File | Job |
 |---|---|
@@ -25,7 +43,8 @@ hair, clothes and weapons, not for the face.
 
 ## Two house styles
 
-Choose one before drawing and keep it for the whole game; never mix them in one character or one scene. If the user names none, use 1.
+These are the two Umbrella Courier styles. Use the selected style consistently for a character or scene.
+For a study, use the user's reference or requested style. Style 1 is the default for a new character with no other direction.
 
 | | 1 "clear eyes" | 2 "small night" |
 |---|---|---|
@@ -56,17 +75,17 @@ python gen/px_scene.py characters/<name>            # out/scene.gif;  add "skill
 python gen/px_measure.py check gen/range_small_action.json characters/<name>/out/idle/00.png
 ```
 
-## Steps
+## Steps for a new character in the shared engine
 
 1. **Design sheet first.** Write `DESIGN.md` before any pixel: MUST KEEP features, colour groups, what is invented,
    which parts move most. Study the reference picture part by part; zoom in on the face and check which way the
    head and the body face. For an original character without a picture, write that everything is invented and add a table of how
    it differs from the existing characters: hair, outline, grip, hits.
-2. **Reference numbers.** Use native-size sprites of ONE style. `px_measure.py range` makes the target range;
-   never mix outlined and outline-free sprites. `gen/range_small_action.json` is the outline-free action range.
-   Video frames and scaled screenshots give mood only. Without sprites of your own use that file as it is.
-3. **Draw the grids** in `parts.py`: copy the nearest example and redraw every grid. Take head rows and `BONES` from the
-   style table; leg rows = thigh + shin, torso rows = torso, arm rows = upper + fore. `WEAPON`: first row is the butt,
+2. **Reference numbers.** Use native-size sprites of one style per measurement set. `px_measure.py range` makes
+   the target range. Measure outlined and outline-free sprites separately. Use `gen/range_small_action.json`
+   for the outline-free action style when no closer sample is available. Use video for timing and pose analysis.
+3. **Draw the grids** in `parts.py`: start from the nearest example. Set head rows and `BONES` from the chosen
+   design; leg rows = thigh + shin, torso rows = torso, arm rows = upper + fore. `WEAPON`: first row is the butt,
    last row the tip. `FOOT`: left column is the sole, last row the toe. Compare 4 or 5 hair palettes in one picture first.
 4. **Render and look** at the standing pose at 6x with `px_look.py`, next to an existing character. Fix the face first. Then the first outside review (see Review).
 5. **All moves:** `build.py`, then look at every clip with `px_look.py -z 3`; attack sheets are too wide to judge whole. Then the film,
@@ -79,7 +98,8 @@ python gen/px_measure.py check gen/range_small_action.json characters/<name>/out
 
 ## Review
 
-Whoever drew the character stops seeing its faults. For a new character or a changed style, ask another model; not for a single colour or one move.
+For a new character or a changed style, an outside review can help. Use local comparisons for private studies
+unless the user has approved sending the relevant images to the reviewer.
 
 ```bash
 python gen/px_review.py characters/<name> --keep "plain fringe; teal band on the umbrella"
@@ -91,12 +111,14 @@ python gen/px_review.py characters/<name> --clips walk glide --film skills.gif  
 - `--keep` names what is on purpose (MUST KEEP features and style rules), or the reviewer asks to remove it.
 - **Check every claim against the pixels** before changing anything; the rulers in `stand.png` are canvas coordinates. A reviewer often sees a real fault and
   names the wrong cause: it called correct pupils reversed, and the fault was a pale skin pixel beside them.
-- Accept what a player would notice at normal size. Reject what breaks the style table or the design sheet, and say so to the user.
+- Check what a player would notice at normal size against the agreed reference or design sheet.
 - Scores are a hint. They rise when the reviewer hears what was fixed, so each round starts a new conversation. The user decides.
 - It sees drawings, not playback. Ask the user about the feel of a move.
 - The pictures leave the computer. Pass `--ref` only with a picture the user allowed for this. No program installed: skip the step and say so.
 
 ## Look
+
+These examples describe the two house styles. For a study, judge the drawing against the chosen reference.
 
 - No outline. Parts separate by value: far arm and leg use the next darker colour (`FAR`, `FAR_LEG`).
 - About a third light, a third mid, a third dark, one accent colour at 4 to 9 %.
@@ -107,7 +129,7 @@ python gen/px_review.py characters/<name> --clips walk glide --film skills.gif  
 - **Both eyes look ahead:** the white lies behind the pupil in the near eye and in the far eye. White on the outer side of both turns the pupils
   towards each other; at this size she then looks past the enemy. Keep 1 px of skin between the far pupil and the dark hair in front of it,
   and in style 2 shade that pixel: lit skin there reads as the white of the eye and turns the far eye inwards.
-- **A face of her own.** These numbers were counted from faces drawn in the style of known games, so following them to the letter gives a face
+- **Original character design.** These numbers were counted from faces drawn in the style of known games, so following them to the letter gives a face
   that looks borrowed: straight lash bar over both eyes, nearly frontal white face, plain blunt fringe. Keep the sizes, change the build: turn the face
   the way she moves, give the lash its own shape (a 1 px drop at the back in the
   courier), let the lash take the eye colour instead of black, and sweep or part the fringe. Draw 4 or 5 faces side by side and compare them with the references before choosing.
@@ -143,6 +165,9 @@ Hair decides whether the character looks like anime. Give it as much time as the
 - A bow or hair tie in the accent colour at the root of the back hair gives the head a second shape.
 
 ## Motion
+
+The following recipes describe the shared engine's default moves. For a study, take the timing and poses from
+the clip and test the requested change. Use the cut and crescent recipe for a snap attack.
 
 - Hair, scarf or cloth carries the big shape changes; the face stays calm. Give every character at least one long rope.
 - **Attack:** 1 to 3 wind-up drawings with the blade visible above or behind the body, then straight to the end
@@ -267,9 +292,11 @@ Found with an outside reviewer in three rounds; each one was visible at normal s
 - Cut a long clip where the player can change their mind: crouch, rise, top, fall and land are separate. So are opening, holding and closing the umbrella.
 - A drawing that looks right in a film can be too slow under a key. Leave out the wind-up of a jump and let any later key cut off a recovery.
 
-## Limits
+## Shared engine limits and repository scope
 
 - Side view facing right only. A back view needs its own `HEAD_BACK` and `TORSO_BACK` grids (see Skills); there is no true front view.
 - One weapon, in the far hand or in both. Two hands: pose values `grip`, `near_grip` and `over` (see `px_actor.py`); a pole standing on the ground:
   `plant` in the lancer's `moves.py`. Guns need a change in `px_actor.py`.
-- Reference sprites from games stay in `refs/` (not in the repo). Keep only numbers and general rules.
+- Keep game references, supplied artwork and local study outputs in `refs/`, which Git ignores. For the public
+  repository, document the measurements, timing and general techniques learned from the study. The public
+  character work and README gallery show the Umbrella Courier and the Harbour Captain.

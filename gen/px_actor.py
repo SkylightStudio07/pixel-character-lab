@@ -7,7 +7,7 @@ A parts module holds:
   ROLES          pale, mid, accent, deep: palette letters the effects may use
   HEAD, TORSO, LEG, FOOT, ARM, WEAPON   grids (limbs run top to bottom, right columns are the front)
   HEAD_UP, HEAD_DOWN   the same head looking up and down, drawn by hand: a face this small must never be rotated or sheared
-  HEAD_SHUT      optional closed-eye head;  CROWN / CROWN_AT optional halo, hat or antenna above the head
+  HEAD_SHUT      optional closed-eye head;  CROWN / CROWN_AT optional halo, hat or antenna above the head; CROWN_OVER = True puts it in front of the hair (a bow, a clip)
   NECK           (column, row) of HEAD that sits on the neck
   HEAD_BACK, TORSO_BACK   optional back view for turns (pose view='back');  NECK_BACK its neck, if NECK is not in the middle
   OPEN           optional second weapon grid: a pose picks it with weapon='OPEN' (None = empty hand)
@@ -16,10 +16,15 @@ A parts module holds:
   ROPES          hair, scarf, cloth: dict(grid, on='head'|'torso', at, length, links, aim, layer, ...)
                  on head: at = (column, row) of HEAD. on torso: at = (px down from the neck, px to the front)
                  hair: give width and tone='<light><base><shade>' (and brush=dict(...) for Sheet.lock) instead of grid
-                 layer: back, mid (between the legs) or front
+                 layer: back, mid (between the legs), neck (over the body, under the head) or front
+                 wave: (px, turns, start) bends a lock into waves when it is drawn; start 0..1 shifts them, so that locks differ
                  drape: for long hair, px in front of the spine it may reach (negative = behind); keeps it on the back.
                  Outer locks need about -8, half the torso plus half the lock, or a bent body hides them
                  turn: where the rope is pinned in the back view (default: mirrored)
+  BANDS          optional straps and buckles one pixel wide, drawn as lines so that they never tear when the body turns:
+                 dict(on='torso'|'back'|'leg', a, b, tone), a and b = (px down, px to the front) from the neck, or from the knee along the shin
+  EDGE           optional: letter -> letter of a darker colour of the same hue. Every limb, hair layer and piece of cloth then gets a line of
+                 its own, also where it crosses the body. HEAD grids carry their own line
   READY          pose values that differ from the default ready pose
 
 Long weapons held in two hands use three more pose values:
@@ -28,20 +33,31 @@ Long weapons held in two hands use three more pose values:
                  (near_arm is then ignored); a hold out of reach slides to the nearest point the hand can get to
   over           True draws the weapon in front of the body, with both hands closed over it
 """
-from math import acos, atan2, degrees, hypot, sin, sqrt
+from itertools import groupby
+from math import acos, atan2, degrees, hypot, pi, sin, sqrt
 
 from px_rig import Rope, Sheet, down, rows_of
 
 SIZE, CX, GROUND = (340, 178), 146, 156
-BONES = dict(thigh=9, shin=10, foot=6, upper=7, fore=7, torso=13, grip=3, sole=2)
+BONES = dict(thigh=9, shin=10, foot=6, upper=7, fore=7, torso=13, grip=3, sole=2, heel=0)      # heel: px the foot grid reaches behind the ankle
 READY = dict(
     x=0, air=0, lean=5, head=(0, 0), look='level',      # look: up, level, down
     near_leg=(-16, 3, 0), far_leg=(20, 18, 0),    # thigh, knee bend, foot pitch (+ = toe down)
     near_arm=(-14, 16), far_arm=(42, 48), blade=122,   # shoulder, elbow; blade is an absolute angle
+    hips=(-1.5, 2),                               # px of the near and far hip from the middle; wide apart = seen from the front
     shoulders=(-3.5, 3.5),                        # px of the near and far shoulder from the spine; closer together = seen more from the side
     crown=(0, 0), flash=None, eye='open', view='front', weapon='WEAPON', hide=False,
     grip=None, near_grip=None, over=False)
-ROPE = dict(links=5, stiff=.10, drag=.84, kink=32, air=.8, gust=.03, sag=.05, remap=None, layer='back', wall=None, back=.012, drape=None)
+ROPE = dict(links=5, stiff=.10, drag=.84, kink=32, air=.8, gust=.03, sag=.05, remap=None, layer='back', wall=None, back=.012, drape=None, wave=None)
+
+
+def wavy(p, wave):
+    """The chain p pushed sideways into waves that grow towards the tip."""
+    if not wave: return p
+    px, turns, start = wave; n = len(p) - 1; out = p.copy()
+    for i in range(1, n + 1):
+        (ax, ay), (bx, by) = p[i - 1], p[min(n, i + 1)]; m = hypot(bx - ax, by - ay) or 1; d = px * (i / n) ** .7 * sin(2 * pi * (turns * i / n + start)); out[i] = p[i][0] + (by - ay) / m * d, p[i][1] - (bx - ax) / m * d
+    return out
 
 
 class Look:
@@ -52,7 +68,7 @@ class Look:
         self.g = {n: g(n) for n in ('HEAD HEAD_UP HEAD_DOWN HEAD_SHUT HEAD_BACK CROWN TORSO TORSO_BACK LEG FOOT ARM WEAPON OPEN'.split() + list(getattr(parts, 'PROPS', ())))}
         self.b = {**BONES, **getattr(parts, 'BONES', {})}; self.ready = {**READY, **getattr(parts, 'READY', {})}
         self.ropes = [{**ROPE, **r, 'rows': rows_of(getattr(parts, r['grid'])) if 'grid' in r else None} for r in parts.ROPES]
-        self.roles = parts.ROLES
+        self.roles = parts.ROLES; self.bands = getattr(parts, 'BANDS', []); self.edge = getattr(parts, 'EDGE', None)
 
     def leg(self, hip, a):
         th, kn, ft = a; k = down(th, self.b['thigh'], hip); an = down(th - kn, self.b['shin'], k)
@@ -67,8 +83,8 @@ class Look:
         q['neck'] = nk = down(180 - p['lean'], T, pel)
         ax = ((pel[0] - nk[0]) / T, (pel[1] - nk[1]) / T); fr = (ax[1], -ax[0])          # down the spine, chest side
         q['at'] = at = lambda s, f: (nk[0] + ax[0] * s + fr[0] * f, nk[1] + ax[1] * s + fr[1] * f)
-        q['near'] = [(hx - 1.5, hy)] + list(self.leg((hx - 1.5, hy), p['near_leg']))
-        q['far'] = [(hx + 2, hy)] + list(self.leg((hx + 2, hy), p['far_leg']))
+        q['near'] = [(hx + p['hips'][0], hy)] + list(self.leg((hx + p['hips'][0], hy), p['near_leg']))
+        q['far'] = [(hx + p['hips'][1], hy)] + list(self.leg((hx + p['hips'][1], hy), p['far_leg']))
         for n, s0 in (('near_arm', at(2.5, p['shoulders'][0])), ('far_arm', at(3, p['shoulders'][1]))):
             e = down(p[n][0], b['upper'], s0); q[n + '_pts'] = [s0, e, down(p[n][0] + p[n][1], b['fore'], e)]
         if p['near_grip'] is not None: q['near_arm_pts'] = self.grab(at(2.5, p['shoulders'][0]), q['far_arm_pts'][-1], p['blade'], p['near_grip'])
@@ -126,27 +142,39 @@ class Actor:
     def draw(self, q):
         L, P = self.look, self.look.p; g = L.g; s = Sheet(SIZE, P.PALETTE); hx, hy = q['head_at']; turned = q['view'] == 'back'
         if q['hide']: return s.image()
+        def part(f):
+            if not L.edge: f(s); return
+            t = Sheet(SIZE, P.PALETTE); f(t); t.clean(); t.edge(L.edge); s.lay(t)
         def ropes(layer):
-            for o, r in zip(self.ropes, L.ropes):
-                if r['layer'] != layer: continue
-                if r['rows']: s.skin(r['rows'], o.p, remap=r['remap'])
-                else: s.lock(o.p, r['width'], r['tone'], **r.get('brush', {}))
-        def leg(pts, m): s.skin(g['FOOT'], pts[2:], remap=m, bend=False); s.skin(g['LEG'], pts[:3], remap=m)
-        if g['CROWN']: s.stamp(g['CROWN'], hx + P.CROWN_AT[0] + q['crown'][0], hy + P.CROWN_AT[1] + q['crown'][1])
+            for soft, run in groupby([(o, r) for o, r in zip(self.ropes, L.ropes) if r['layer'] == layer], lambda x: x[1]['rows'] is None):
+                run = list(run)
+                if soft: part(lambda s: [s.lock(wavy(o.p, r['wave']), r['width'], r['tone'], **r.get('brush', {})) for o, r in run])
+                else: [part(lambda s, o=o, r=r: s.skin(r['rows'], o.p, remap=r['remap'])) for o, r in run]
+        def bands(s, on, at, m=None):
+            for d in L.bands:
+                if d['on'] == on: s.line(at(*d['a']), at(*d['b']), (m or {}).get(d['tone'], d['tone']))
+        def leg(s, pts, m):
+            (ax, ay), (tx, ty) = pts[2:4]; k = L.b['heel'] / L.b['foot']
+            s.skin(g['FOOT'], [(ax - (tx - ax) * k, ay - (ty - ay) * k), pts[3]], remap=m, bend=False); s.skin(g['LEG'], pts[:3], remap=m); (kx, ky), (x, y) = pts[1:3]; n = L.b['shin']; ux, uy = (x - kx) / n, (y - ky) / n
+            bands(s, 'leg', lambda d, f: (kx + ux * d + uy * f, ky + uy * d - ux * f), m)
+        def torso(s): s.skin(g['TORSO_BACK' if turned else 'TORSO'], [q['neck'], q['pelvis']], bend=False); bands(s, 'back' if turned else 'torso', q['at'])
+        over = getattr(P, 'CROWN_OVER', False); cx, cy = (0, 0) if over else q['crown']          # what is tied to the hair does not float
+        def crown(): s.stamp(g['CROWN'], hx + P.CROWN_AT[0] + cx, hy + P.CROWN_AT[1] + cy)
+        if g['CROWN'] and (turned or not over): crown()
         if not turned: ropes('back')
         def weapon():
-            if q['weapon']: s.skin(g[q['weapon']], q['blade_pts'], bend=False)
+            if q['weapon']: part(lambda s: s.skin(g[q['weapon']], q['blade_pts'], bend=False))
         if not q['over']: weapon()
-        s.skin(g['ARM'], q['far_arm_pts'], remap=P.FAR)
-        leg(q['far'], P.FAR_LEG); ropes('mid'); leg(q['near'], None)
-        s.skin(g['TORSO_BACK' if turned else 'TORSO'], [q['neck'], q['pelvis']], bend=False)
+        part(lambda s: s.skin(g['ARM'], q['far_arm_pts'], remap=P.FAR))
+        part(lambda s: leg(s, q['far'], P.FAR_LEG)); ropes('mid'); part(lambda s: leg(s, q['near'], None)); part(torso); ropes('neck')
         s.stamp(g['HEAD_BACK'] if turned else g['HEAD_SHUT'] if q['eye'] == 'shut' and g['HEAD_SHUT'] else g.get('HEAD_' + q['look'].upper()) or g['HEAD'], hx, hy)
-        if turned: s.skin(g['ARM'], q['near_arm_pts']); ropes('back'); ropes('front')         # seen from behind, the long hair hangs over everything
+        if g['CROWN'] and over and not turned: crown()
+        if turned: part(lambda s: s.skin(g['ARM'], q['near_arm_pts'])); ropes('back'); ropes('front')         # seen from behind, the long hair hangs over everything
         else:
             ropes('front')
             if q['over']:                                                    # the pole crosses the body; the far hand closes over it
-                weapon(); (ex, ey), (x, y) = q['far_arm_pts'][1:]; k = 4 / L.b['fore']; s.skin(g['ARM'][-4:], [(x + (ex - x) * k, y + (ey - y) * k), (x, y)], remap=P.FAR, bend=False)
-            s.skin(g['ARM'], q['near_arm_pts'])
+                weapon(); (ex, ey), (x, y) = q['far_arm_pts'][1:]; k = 4 / L.b['fore']; part(lambda s: s.skin(g['ARM'][-4:], [(x + (ex - x) * k, y + (ey - y) * k), (x, y)], remap=P.FAR, bend=False))
+            part(lambda s: s.skin(g['ARM'], q['near_arm_pts']))
         s.clean(); s.a[GROUND:] = 0
         if q['flash']: s.a[s.a > 0] = s.keys.index(q['flash']) + 1
         return s.image()

@@ -5,8 +5,13 @@ description: Make a fast, snappy action-game melee attack for a rigged pixel cha
 
 # Snap attack
 
-For a new character use the `pixel-action` skill, which includes this attack style. This one is for the older
-parametric rigs, which are kept outside this repository.
+Use this technique when the desired attack lands in one frame. For a local study, start with the supplied
+clip or rig and keep its character design, weapon and scale. Compare the original and test at the same
+speed. Save the test under `refs/study/<subject>/` in a separate folder. The frame counts below are starting
+points for a 60 fps rig. Use the clip's actual frame durations when assessing impact and recovery.
+
+For a new character use the `pixel-action` skill, which includes this attack style. The implementation
+below uses the older parametric rigs.
 
 An attack reads as fast when the swing is never shown. The frame after the ready pose is already the
 follow-through, and the blade's whole path is drawn at once as one flat crescent. Everything after

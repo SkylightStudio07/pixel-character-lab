@@ -72,6 +72,13 @@ class Sheet:
                 for i, c in enumerate(r):
                     if c and 0 <= dx + i < self.w: self.a[yy, dx + i] = c
 
+    def line(self, a, b, tone):
+        """An unbroken line one pixel wide, only over what is already drawn: straps, belts and laces that a turned grid would tear."""
+        n = max(1, int(np.ceil(max(abs(b[0] - a[0]), abs(b[1] - a[1]))))); k = self.keys.index(tone) + 1
+        for i in range(n + 1):
+            x, y = int(np.floor(a[0] + (b[0] - a[0]) * i / n)), int(np.floor(a[1] + (b[1] - a[1]) * i / n))
+            if 0 <= x < self.w and 0 <= y < self.h and self.a[y, x]: self.a[y, x] = k
+
     def skin(self, rows, pts, remap=None, bend=True, flip=False, stretch=True):
         g = self.codes(rows, remap); L, W = g.shape
         if flip: g = g[:, ::-1]
@@ -132,6 +139,14 @@ class Sheet:
             box[ring & ((box == L) | (box == B))] = D
         col = np.where(side < -dim, D, B); col = np.where((side > lit) & (along > shine[0]) & (along < shine[1]), L, col)
         thin = cell(h) < .8; col = np.where(thin, np.where(along > .9, D if tone[1] == tone[0] else B, col), col); box[body] = col[body]
+
+    def edge(self, tones):
+        """A line one pixel wide round everything drawn so far. tones: letter -> letter of the line beside it (a darker colour of the same hue)."""
+        P = np.pad(self.a, 1); n = np.stack([P[1:-1, :-2], P[1:-1, 2:], P[2:, 1:-1], P[:-2, 1:-1]]); m = np.zeros(len(self.keys) + 1, np.int16)
+        for i, k in enumerate(self.keys): m[i + 1] = self.keys.index(tones.get(k, k)) + 1
+        near = n[(n > 0).argmax(0), np.arange(self.h)[:, None], np.arange(self.w)]; self.a = np.where(self.a > 0, self.a, m[near])
+
+    def lay(self, other): self.a = np.where(other.a > 0, other.a, self.a)
 
     def clean(self):
         """Drop pixels with no neighbour, and give a pixel that matches nothing around it its neighbours' colour."""

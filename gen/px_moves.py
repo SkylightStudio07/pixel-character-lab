@@ -171,14 +171,16 @@ class Moves:
         c.add({**self.SKID, 'x': 9}, 50, back=self.puff(24, 0, 1)); c.add({**self.SKID, 'lean': -8, 'x': 10}, 60, back=self.puff(24, 1.5, 1))
         c.to(self.ready, 4, 50); c.add(self.ready, 150); return c.frames
 
+    HOP = 1.                               # height of the jump against a 48 px body
+
     def jump(self):
-        P = self.p; c = self.clip(); c.add(self.ready, 150)
+        P, H = self.p, self.HOP; c = self.clip(); c.add(self.ready, 150)
         c.add(self.DIP, 60)
         up = P(look='up', lean=8, near_leg=(-26, 16, 60), far_leg=(50, 92, 20), near_arm=(-34, 10), far_arm=(60, 60), blade=130, crown=(-1, 3))
         fl = P(look='down', lean=14, near_leg=(-20, 40, 40), far_leg=(34, 50, 16), near_arm=(-92, 20), far_arm=(96, 20), blade=120, crown=(0, -2))
-        for k, h in enumerate((10, 19, 25, 28)): c.add({**up, 'air': h}, 50, air=(-.05, .10 - .03 * k), back=self.puff(-4, k))
-        c.add({**mix(up, fl, .5), 'air': 29}, 60, air=(-.05, -.02))
-        for k, h in enumerate((28, 24, 17, 7)): c.add({**fl, 'air': h}, 50, air=(-.05, -.12 - .05 * k))
+        for k, h in enumerate((10, 19, 25, 28)): c.add({**up, 'air': h * H}, 50, air=(-.05, .10 - .03 * k), back=self.puff(-4, k))
+        c.add({**mix(up, fl, .5), 'air': 29 * H}, 60, air=(-.05, -.02))
+        for k, h in enumerate((28, 24, 17, 7)): c.add({**fl, 'air': h * H}, 50, air=(-.05, -.12 - .05 * k))
         land = P(look='down', lean=26, near_leg=(-20, 66, 10), far_leg=(60, 88, 0), near_arm=(-80, 20), far_arm=(40, 50), blade=104, head=(-1, 2), crown=(0, -3))
         c.add(land, 60, air=(0, -.1), back=both(self.puff(8, 0, 1), self.puff(-8, 0, -1)))
         c.add({**land, 'lean': 22, 'crown': (0, 0)}, 50, back=both(self.puff(8, 1.6, 1), self.puff(-8, 1.6, -1))); c.to(self.ready, 3, 50); c.add(self.ready, 150); return c.frames
