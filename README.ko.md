@@ -20,7 +20,7 @@
 |---|---|---|---|
 | **[작은 우산 배달부](#작은-우산-배달부)** | 35px | 넓고 어두운 화면의 조용한 게임 | 15개 |
 | **[우산 배달부](#우산-배달부)** | 48px | 카메라가 가까운 빠른 액션 | 14개 |
-| **[항구 경비대장](#항구-경비대장)** | 46px | 적과 싸우며 나아가는 액션 스테이지 | 15개 |
+| **[항구 경비대장](#항구-경비대장)** | 46px | 적과 싸우며 나아가는 액션 스테이지 | 23개 |
 
 우산 배달부의 그림은 영상을 빼고도 클립 29개, 612장이고, 모두 실제 크기의 투명 PNG로 저장소에 들어 있습니다. 항구 경비대장의 그림은 게임 파일에 묶여 있습니다. 마지막에는 팬아트로 찍은 [아즈사](#팬아트-아즈사)도 있습니다.
 
@@ -62,6 +62,7 @@
 | C | 맞기 직전에 누르면 패링, 길게 누르면 방어 |
 | Shift | 대시. 이어서 X를 누르면 돌진 베기 |
 | V | 갈고리. 멀리 있는 적을 끌어오거나 고리에 매달리기 |
+| B | 달 게이지가 차면 큰 기술. 제자리에서는 닻 내리기, 이동 중에는 교차베기, 방어 중에는 망토 뒤에서 |
 | P, R | 일시정지, 다시 시작 |
 
 두 게임 모두 WASD와 J, K, L, 게임패드, 터치 버튼으로도 됩니다.
@@ -235,7 +236,43 @@
   </tr>
 </table>
 
-게임에서는 이 동작들을 더 잘게 나눠 42가지로 씁니다. 밀수꾼, 드론, 잠수부와 이펙트까지 합치면 그림이 608장이고, 4160px 길이의 스테이지와 조명도 전부 코드로 그렸습니다.
+### 큰 기술 여덟 가지
+
+<p align="center">
+  <img src="docs/captain-moves.webp" width="720" alt="항구 경비대장이 밤 부두에서 밀수꾼들에게 큰 기술 여덟 가지를 차례로 쓰는 장면">
+</p>
+
+기술마다 다른 기술에는 없는 그림이 한 장씩 있습니다. 교차베기, 닻 내리기, 망토 뒤에서는 게임에서도 쓸 수 있습니다.
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/cross.gif" width="393" alt="항구 경비대장, 교차베기"><br><b>교차베기</b><br>두 번 그은 X가 공중에 남았다가 날아간다</td>
+    <td align="center" valign="bottom"><img src="docs/captain/anchor.gif" width="304" alt="항구 경비대장, 닻 내리기"><br><b>닻 내리기</b><br>던져 올린 장대가 닻이 되어 떨어진다</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/veil.gif" width="369" alt="항구 경비대장, 망토 뒤에서"><br><b>망토 뒤에서</b><br>망토만 남은 자리에서 찌르기가 뚫고 나온다</td>
+    <td align="center" valign="bottom"><img src="docs/captain/toss.gif" width="301" alt="항구 경비대장, 메치기"><br><b>메치기</b><br>갈고리로 걸어 등 뒤로 내리꽂는다</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/furrow.gif" width="376" alt="항구 경비대장, 고랑"><br><b>고랑</b><br>갈고리로 땅을 긁으며 달려 올려 벤다</td>
+    <td align="center" valign="bottom"><img src="docs/captain/beacon.gif" width="324" alt="항구 경비대장, 등대"><br><b>등대</b><br>땅에 꽂은 장대를 잡고 돌며 찬다</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/wheel.gif" width="357" alt="항구 경비대장, 수레바퀴"><br><b>수레바퀴</b><br>몸째로 구르며 앞으로 벤다</td>
+    <td align="center" valign="bottom"><img src="docs/captain/orbit.gif" width="366" alt="항구 경비대장, 밧줄 돌리기"><br><b>밧줄 돌리기</b><br>갈고리가 밧줄 끝에서 점점 넓게 돈다</td>
+  </tr>
+</table>
+
+게임에서는 동작들을 더 잘게 나눠 50가지로 씁니다. 밀수꾼, 드론, 잠수부와 이펙트까지 합치면 그림이 714장이고, 4160px 길이의 스테이지와 조명도 전부 코드로 그렸습니다.
 
 ## 팬아트: 아즈사
 

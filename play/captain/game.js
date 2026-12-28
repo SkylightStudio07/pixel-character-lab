@@ -4,6 +4,7 @@ const G = (() => {
 const TICK = 10, F = DATA.floor, SEA = DATA.sea, A = DATA.anim, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), near = (a, b, d) => Math.abs(a - b) <= d, toward = (v, to, by) => v < to ? Math.min(to, v + by) : Math.max(to, v - by), pick = a => a[Math.floor(luck() * a.length)];
 let luck = Math.random;             // what the rules leave to chance: rests, the diver's choice. Sounds and sparks ask Math.random themselves, so a test can put its own numbers here
 const RUN = 205, ACCEL = 1700, BRAKE = 2100, AIR = 1150, JUMP = 352, UP = 900, DOWN = 1150, FALL = 430, HALF = 6, TALL = 36;       // 69 px high, 150 px far
+const MOON = 6, MOONS = 2;          // a big move costs one full moon. A fallen enemy and a parry fill two sixths, a blow on the diver one; two full moons can be kept
 const COYOTE = 90, BUFFER = 140, WINDOW = 210, PENALTY = 3000;       // WINDOW: ms a parry waits for the blow; PENALTY: ms for every smuggler left behind
 
 // --- input ------------------------------------------------------------------------------------------------------------
@@ -37,7 +38,7 @@ function run(b, loop = true, root = false, speed = 1) {
 const say = word => { words = [{ word, t0: time, ms: 2300 }]; };
 
 // --- start, checkpoints -------------------------------------------------------------------------------------------------
-const newHero = c => ({ x: c.x, y: c.y, vx: 0, vy: 0, face: 1, state: 'idle', anim: 'idle', k: 0, t: 0, st: 0, ground: true, coyote: 0, dashed: false, dist: 0, hits: 0, queue: false, struck: new Set(), passed: new Set(), cutting: false, blink: 0, guard: 0, rest: 0, cool: 0, clean: 0, hp: 3, airhits: 0, safe: { x: c.x, y: c.y }, half: HALF, tall: TALL, ox: c.x, oy: c.y });
+const newHero = c => ({ x: c.x, y: c.y, vx: 0, vy: 0, face: 1, state: 'idle', anim: 'idle', k: 0, t: 0, st: 0, ground: true, coyote: 0, dashed: false, dist: 0, hits: 0, queue: false, struck: new Set(), passed: new Set(), cutting: false, blink: 0, guard: 0, rest: 0, cool: 0, clean: 0, hp: 3, moon: MOON, lit: 0, deny: 0, airhits: 0, safe: { x: c.x, y: c.y }, half: HALF, tall: TALL, ox: c.x, oy: c.y });
 const newFoe = ([g, kind, x, y, face]) => ({ g, kind, x, y, vx: 0, vy: 0, face, home: x, state: 'idle', anim: kind === 'thug' ? 'foe_idle' : 'foe_idle_gun', k: Math.floor(x) % 8, t: 0, st: 0, gun: 700, burst: 0, wake: 0, half: 6, tall: 32, ox: x, oy: y, alive: true });
 const newDrone = ([g, x, y]) => ({ g, x, y, home: [x, y], gun: 900 + (x % 7) * 120, alive: true, ph: x, ox: x, oy: y, drone: true });
 function reset(title = false) {
@@ -48,7 +49,7 @@ function reset(title = false) {
 function begin() { mode = 'play'; if (p.state === 'patrol') set(p, 'idle'); say('quay'); if (hooks.begin) hooks.begin(); }
 /** Stand up again at the last checkpoint; the people of that part are back. */
 function again() {
-  const c = LEVEL.checks[check]; p = newHero(c); shots = []; timers = []; stop = 0; FX.clear(); tape.length = 0; scene = null; mode = 'play'; white = .5; hurtFlash = 0; zoom = null; slowLeft = 0; rate = 1; use(...Object.keys(since));
+  const c = LEVEL.checks[check], kept = p.moon; p = newHero(c); p.moon = Math.max(MOON, kept); shots = []; timers = []; stop = 0; FX.clear(); tape.length = 0; scene = null; mode = 'play'; white = .5; hurtFlash = 0; zoom = null; slowLeft = 0; rate = 1; use(...Object.keys(since));
   foes = LEVEL.foes.map((d, i) => d[0] >= check ? newFoe(d) : foes[i]); drones = LEVEL.drones.map((d, i) => d[0] >= check ? newDrone(d) : drones[i]); if (check <= 2) { lamps = [0, 0, 0, 0]; door = 0; cleared = 0; } if (check < 2) glass = false; if (check >= 3) { p.safe = { x: c.x, y: c.y }; } gain = 1; dim = 0;
   if (check === 4) { boss = newBoss(); boss.x = boss.ox = LEVEL.boss; boss.y = boss.oy = F; set(boss, 'idle', 'diver_idle'); boss.rest = 900; boss.on = true; } else boss = null; aim(true); if (hooks.music) hooks.music(check === 4 ? 'boss' : 'fight');
 }
@@ -69,10 +70,43 @@ const COMBO = [, { back: 44, front: 86, up: 62, pitch: 1, cut: 90, long: 200, hi
 function strike(n) { use('hit'); const d = dir(); if (d) p.face = d; p.hits = n; p.queue = false; p.struck = new Set(); p.vx *= n === 1 ? .55 : .3; set(p, 'attack', 'hit' + n); }
 function spin() { use('hit'); p.struck = new Set(); p.airhits++; p.vy = Math.min(p.vy * .4, 30); set(p, 'spin', 'airhit'); }
 function parry() { use('guard'); const d = dir(); if (d) p.face = d; p.guard = p.rest > 0 ? 90 : WINDOW; p.vx *= .3; set(p, 'guard', 'guard_up'); sound('ready', .25, 1.5, p.x); }
+// --- the big moves ---
+/** free: from this drawing on she can do something else. cues: drawing, sound, volume, speed. What they hit is in HER.skill. */
+const BIG = {
+  cross: { free: 17, cues: [[2, 'slash', 1, 1.05], [6, 'slash', 1, .92], [9, 'whoosh', .5, 1.2], [12, 'ting', .8, 1], [13, 'cut', 1.1, .9], [13, 'crash', .55, 1.35], [14, 'whoosh', .7, .8]] },
+  veil: { free: 10, cues: [[1, 'whoosh', .8, .9], [2, 'swing', .6, 1.2], [7, 'cut', 1.2, .85], [7, 'crash', .5, 1.4], [11, 'whoosh', .6, 1.1], [14, 'whoosh', .7, 1.3], [15, 'ting', .7, 1.3]] },
+  anchor: { free: 13, cues: [[1, 'hook', .8, 1.1], [1, 'jump', .8, .8], [3, 'ting', .6, 1.4], [8, 'ting', .7, 1], [9, 'ting', .9, .8], [10, 'boom', 1.1, .8], [10, 'crash', 1.1, .8], [10, 'thud', 1.2, .7], [11, 'splash', .9, .9], [17, 'clank', .7, 1]] },
+};
+const FLIGHT = [[0, 44], [30, 58], [76, 64], [106, 66], [124, 66]];       // the X on its way: how far it has come and how far its arms reach, from drawing 13
+/** The moon fills; big moves do not pay for themselves. */
+function charge(n) { if (p.state === 'skill') return; const full = Math.floor(p.moon / MOON); p.moon = Math.min(MOON * MOONS, p.moon + n); if (Math.floor(p.moon / MOON) > full) { p.lit = 700; sound('ting', .45, 1.6); } }
+/** While she guards: behind the cape. While she moves: the X. Standing still: the anchor. */
+function skill() {
+  use('skill'); if (p.moon < MOON) { p.deny = 260; sound('ready', .5, .7, p.x); return false; }
+  const d = dir(), name = held.guard || ['guard', 'guard_down', 'mill', 'mill_out', 'parry', 'riposte'].includes(p.state) ? 'veil' : d ? 'cross' : 'anchor'; if (d) p.face = d;
+  else if (name === 'anchor') { const n = w => foes.filter(f => f.alive && near(f.y, p.y, 60) && (f.x - p.x) * w > 0 && (f.x - p.x) * w < 200).length; if (n(-p.face) > n(p.face)) p.face = -p.face; }
+  p.moon -= MOON; p.move = name; p.x0 = p.x; p.vx = 0; p.guard = 0; p.spot = null; p.struck = new Set(); stats.big++; set(p, 'skill', name); return true;
+}
+/** Where the anchor falls: on as many as it can, on a floor she can see. Those who run at her are met where they will be. */
+function spot() {
+  const w = p.face, floor = (d, side = 24) => { const x = p.x + w * d; return [24, 90].map(up => below(x, p.y - up)).find((y, i) => y !== undefined && near(y, p.y, 90) && clear(p.x, p.y - 44, x, y - 30) && [-side, side].every(q => near(below(x + q, p.y - [24, 90][i]) ?? 1e9, y, 2) && !inside(x + q, y - 4, 1, 20))); }, will = f => f.state === 'chase' ? (near(f.x, p.x, 40) ? f.x : f.x - Math.sign(f.x - p.x) * Math.min(Math.abs(f.x - p.x) - 40, 70)) : f.x; let best;
+  for (let d = 64; d <= 190; d += 3) { const y = floor(d), x = p.x + w * d; if (y === undefined) continue; const v = foes.filter(f => f.alive && near(will(f), x, 52) && near(f.y, y, 30)).length + drones.filter(q => q.alive && near(q.x, x, 44) && q.y < y).length + (boss && boss.on && near(boss.x, x, 60) ? 3 : 0) - Math.abs(d - 104) / 1000; if (!best || v > best.v) best = { v, x, y }; }
+  for (let d = 60; !best && d >= 0; d -= 6) { const y = floor(d, 0); if (y !== undefined) best = { x: p.x + w * d, y }; } return best || { x: p.x, y: p.y };
+}
+/** Everything in a box in the stage is hit once by the big move. how: see kill; hard: what the diver loses. */
+function crush(x0, x1, y0, y1, how, hard, seen = true) {
+  if (x0 > x1) [x0, x1] = [x1, x0]; const mid = (x0 + x1) / 2;
+  for (const f of foes) if (f.alive && !p.struck.has(f) && f.x > x0 && f.x < x1 && f.y > y0 && f.y - 30 < y1 && (!seen || f.state === 'held' || clear(p.x, p.y - 20, f.x, f.y - 18))) { p.struck.add(f); kill(f, how === 'up' ? Math.sign(f.x - mid) || p.face : p.face, how); if (how !== 'up') FX.cut(f.x, f.y - 24, 90, 220, 4, 170); }
+  for (const d of drones) if (d.alive && d.x > x0 - 8 && d.x < x1 + 8 && d.y > y0 - 6 && d.y < y1 + 6) bang(d);
+  for (const s of shots) if (!s.mine && !s.dead && s.x > x0 && s.x < x1 && s.y > y0 && s.y < y1) { s.dead = true; FX.spark(s.x, s.y, 9); sound('ting', .5, 1.2, s.x); }
+  if (boss && boss.on && !p.struck.has(boss) && boss.x + 20 > x0 && boss.x - 20 < x1 && boss.y - 70 < y1 && boss.y > y0) { p.struck.add(boss); hitBoss(hard); }
+  const D = named('door'); if (door < 2 && !p.struck.has(D) && x1 > D.x && p.x < D.x && y1 > D.y) { p.struck.add(D); knock(); }
+}
 function act(air = false) {
   if (pressed('jump') && (p.ground || p.coyote > 0)) { jump(); return true; }
   if (pressed('dash') && !p.dashed && p.cool <= 0) { dash(); return true; }
   if (pressed('hook') && throwHook()) return true;
+  if (pressed('skill') && p.ground && skill()) return true;
   if (pressed('hit')) { if (p.ground) { strike(1); return true; } if (p.airhits < 1) { spin(); return true; } }
   if (pressed('guard') && p.ground) { parry(); return true; }
   return false;
@@ -127,17 +161,48 @@ const HER = {
     const e = run(p, false, true), f = frame(p), all = A[p.anim], first = all.findIndex(q => q.on); p.vx = toward(p.vx, 0, 900 * TICK / 1000); const r = move(p, p.vx * TICK / 1000, 0); if (p.k >= first && pressed('hit')) { use('hit'); p.queue = true; }
     if (e === 'next' && p.k === first) { const n = p.hits; sound('slash', n === LAST ? 1 : n === 3 ? .95 : .85, COMBO[n].pitch, p.x); dust(-14, -p.face, n > 2 ? 1.4 : .8); if (n > 2) dust(30, p.face, n === LAST ? 1.4 : 1); if (n === LAST) FX.shake(2, 130); }
     if (f.on) { const h = COMBO[p.hits]; sweep(h.back, h.front, h.up, 8); }
-    if (p.k > first + 1) { if (pressed('jump')) return jump(); if (pressed('dash') && p.cool <= 0) return dash(); if (pressed('guard')) return parry(); if (pressed('hook') && throwHook()) return; if (p.queue && p.hits < LAST) return strike(p.hits + 1); }
+    if (p.k > first + 1) { if (pressed('jump')) return jump(); if (pressed('dash') && p.cool <= 0) return dash(); if (pressed('guard')) return parry(); if (pressed('hook') && throwHook()) return; if (pressed('skill') && skill()) return; if (p.queue && p.hits < LAST) return strike(p.hits + 1); }
     if (e === 'end') { if (dir()) { p.face = dir(); set(p, 'ground', 'start'); } else set(p, 'recover', 'back' + p.hits); } if (!floorAt(p.x, p.y)) { p.ground = false; if (p.k > first + 1) set(p, 'air', 'fall'); }
+  },
+  /** The big moves. Nothing can stop her in them. */
+  skill() {
+    const m = p.move, e = run(p, false, true), k = p.k, w = p.face; if (!floorAt(p.x, p.y)) p.x = p.ox;
+    if (p.anim !== m) { if (act()) return; if (dir()) { p.face = dir(); return set(p, 'ground', 'start'); } if (e === 'end') set(p, 'idle'); walkOff(); return; }
+    if (e === 'next') { for (const [n, s, v, r] of BIG[m].cues) if (n === k) sound(s, v, r, n > 5 && p.spot ? p.spot.x : p.x); HER[m](k, w); }
+    if (m === 'cross' && k >= 2 && k < 13) { const x = p.x0 + 66 * w; for (const f of foes) if (f.state === 'held') { f.x += (x + f.hang - f.x) * .2; f.y += (p.y - 20 - f.y) * .2; } }
+    if (m === 'veil' && k >= 2 && k < 9) for (const s of shots) { const d = (s.x - p.x0 - 22 * w) * w; if (!s.mine && !s.dead && s.vx * w < 0 && d > -12 && d < 14 && s.y > p.y - 56 && s.y < p.y + 2) { s.dead = true; ricochet++; FX.spark(s.x, s.y, 8); FX.spray(s.x, s.y, 6, 200, ['#d3405a', '#f0c465', '#8c2a58'], { aim: w > 0 ? 0 : Math.PI, spread: 1.3, life: 420, up: 60 }); sound('ting', .5, .8 + .3 * Math.random(), s.x); } }
+    if (k >= BIG[m].free && act()) { p.clean = Math.max(p.clean, 180); return; } if (e === 'end') { p.clean = 180; play(p, m + '_end'); }
+  },
+  cross(k, w) {
+    const x = p.x0 + 66 * w, y = p.y - 35;
+    if (k === 2 || k === 6) {                                   // the two cuts: whoever they catch hangs in the crossing
+      dust(-14, -w, 1); FX.shake(k === 2 ? 1 : 2, 130); FX.light(160, x, y, 170, '#ff8a9a', 1.2); const a = Math.min(p.x0 - 8 * w, p.x0 + 108 * w), b = Math.max(p.x0 - 8 * w, p.x0 + 108 * w);
+      for (const f of foes) if (f.alive && f.x > a && f.x < b && near(f.y, p.y, 40) && (f.state === 'held' || clear(p.x, p.y - 20, f.x, f.y - 18))) { if (f.state !== 'held') { const n = foes.filter(o => o.state === 'held').length; f.hang = (n % 2 ? -1 : 1) * 9 * Math.ceil(n / 2); f.vx = f.vy = 0; f.face = -w; set(f, 'held', 'foe_hooked'); } else { f.k = 0; f.t = 0; } FX.cut(f.x, f.y - 24, k === 2 ? 148 : 44, 170, 3, 150); FX.spray(f.x, f.y - 26, 7, 220, ['#d3405a', '#ffffff', '#418189'], { aim: w > 0 ? 0 : Math.PI, spread: 1.2, life: 480, up: 120, floor: below(f.x, p.y - 8) }); sound('hit', .7, k === 2 ? 1 : 1.12, f.x); stop = 40; }
+      for (const d of drones) if (d.alive && d.x > a && d.x < b && d.y > p.y - 96 && d.y < p.y) bang(d); for (const s of shots) if (!s.mine && s.x > a && s.x < b && s.y > p.y - 90 && s.y < p.y) { s.dead = true; FX.spark(s.x, s.y, 9); sound('ting', .5, 1.2, s.x); }
+      if (boss && boss.on && boss.x + 20 > a && boss.x - 20 < b && boss.y > p.y - 40) hitBoss(1);
+    }
+    if (k === 13) { slow(.3, 230); close(1, 280, x, y); FX.shake(4, 240); FX.light(260, x, y, 230, '#ff8a9a', 1.8); dust(-16, -w, 1.5); glare = 160; }
+    if (k >= 13 && k < 18) { const [go, arm] = FLIGHT[k - 13]; crush(x + (go - arm * .7 - (k > 13 ? 26 : 0)) * w, x + (go + arm * .7) * w, y - arm * .8, y + 40, 'far', 2); }
+  },
+  veil(k, w) {
+    if (k === 1) dust(-6, -w, 1);
+    if (k === 7) { const y = p.y - 27; slow(.3, 220); close(1, 260, p.x + 60 * w, y); FX.shake(4, 220); FX.light(240, p.x + 90 * w, y, 230, '#ff8a9a', 1.7); dust(-18, -w, 1.5); dust(-24, -w, 1); glare = 160; }
+    if (k === 7 || k === 8) crush(p.x0 - 4 * w, p.x0 + (k === 7 ? 150 : 214) * w, p.y - 42, p.y + 4, 'far', 4);
+  },
+  anchor(k, w) {
+    if (k === 1) { dust(-6, -w, 1.2); FX.light(120, p.x, p.y - 60, 110, '#ff8a9a', .8); }
+    if (k === 6) { const s = p.spot = spot(); FX.clip('anchor_fx', s.x, s.y, 36, w, .85, 'b'); FX.clip('anchor_fx', s.x, s.y, 62, w, .85); }
+    if (k !== 10) return; const { x, y } = p.spot; crush(x - 64, x + 64, y - 176, y + 6, 'up', 5, false); slow(.2, 330); close(2, 360, x, y - 44); FX.shake(9, 560); FX.light(420, x, y - 50, 330, '#ffd0d8', 2.2); glare = 260; dust(-10, -w, 1.2); FX.puff(x + 40, y, 1, 1.8); FX.puff(x - 40, y, -1, 1.8);
+    FX.spray(x, y - 4, 28, 420, ['#b98a5c', '#7a4f4a', '#d3405a', '#8fa3e0'], { aim: -Math.PI / 2, spread: 1.2, life: 1300, up: 160, size: [2, 5], floor: y }); if (y === F && x > 2690 && !inRoom(p)) for (const q of [-58, 60]) FX.clip('spout_s', x + q, SEA + 4, 44, 1, .12);
   },
   recover() { if (pressed('hit') && p.hits < LAST && p.st < 160) return strike(p.hits + 1); if (act()) return; if (dir()) { p.face = dir(); return set(p, 'ground', 'start'); } if (run(p, false, true) === 'end') set(p, 'idle'); walkOff(); },
   guard() {
-    p.vx = toward(p.vx, 0, 1300 * TICK / 1000); move(p, p.vx * TICK / 1000, 0); const e = run(p, false); if (p.anim === 'guard_up' && e === 'end') play(p, 'guard'); if (p.st > 120 && !held.guard && p.guard <= 0) { p.rest = 160; return set(p, 'guard_down'); } if (p.guard <= 0 && held.guard) { sound('mill', .7, 1, p.x); return set(p, 'mill', 'mill_in'); } walkOff();
+    if (pressed('skill') && skill()) return; p.vx = toward(p.vx, 0, 1300 * TICK / 1000); move(p, p.vx * TICK / 1000, 0); const e = run(p, false); if (p.anim === 'guard_up' && e === 'end') play(p, 'guard'); if (p.st > 120 && !held.guard && p.guard <= 0) { p.rest = 160; return set(p, 'guard_down'); } if (p.guard <= 0 && held.guard) { sound('mill', .7, 1, p.x); return set(p, 'mill', 'mill_in'); } walkOff();
   },
   guard_down() { if (act()) return; if (dir()) { p.face = dir(); return set(p, 'ground', 'start'); } if (run(p, false) === 'end') set(p, 'idle'); walkOff(); },
   mill() {
     const d = dir(); if (d) p.face = d; if (p.anim === 'mill_in') { if (run(p, false) === 'end') play(p, 'mill'); } else { const want = d ? 'mill_go' : 'mill'; if (p.anim !== want) { const k = p.k % 6; play(p, want, k); } run(p); } p.vx = d * 52; const r = move(p, p.vx * TICK / 1000, 0); if (p.st % 90 === 0) sound('mill', .32, 1 + .08 * (p.st % 180 ? 1 : 0), p.x);
-    if (pressed('jump') || pressed('dash') || pressed('hit')) { if (act()) return; } if (!held.guard) { p.rest = 160; set(p, 'mill_out'); } walkOff();
+    if (pressed('jump') || pressed('dash') || pressed('hit') || pressed('skill')) { if (act()) return; } if (!held.guard) { p.rest = 160; set(p, 'mill_out'); } walkOff();
   },
   mill_out() { if (act()) return; if (dir()) { p.face = dir(); return set(p, 'ground', 'start'); } if (run(p, false) === 'end') set(p, 'idle'); walkOff(); },
   parry() { const e = run(p, false, true); if (p.k > 0 && act()) return; if (e === 'end') { if (held.guard) set(p, 'mill', 'mill_in'); else set(p, 'riposte'); } walkOff(); },
@@ -214,22 +279,22 @@ function sweep(back, front, up, down) {
 const lift = () => { if (!p.ground) { p.vy = -205; p.airhits = 0; p.dashed = false; } };
 
 // --- what reaches her ------------------------------------------------------------------------------------------------------
-const safe = () => p.blink > 0 || p.clean > 0 || busy() || ['fallen', 'drown', 'finale', 'watch', 'swing', 'parry'].includes(p.state);
+const safe = () => p.blink > 0 || p.clean > 0 || busy() || ['fallen', 'drown', 'finale', 'watch', 'swing', 'parry', 'skill'].includes(p.state);
 /** Somebody strikes at her from x: 'parry', 'dodge', 'hurt'. */
 function meet(x, heavy = false) {
-  if (p.state === 'guard' && p.guard > 0) { parried(x, heavy); return 'parry'; } if (safe()) return 'dodge';
+  if (p.state === 'guard' && p.guard > 0) { parried(x, heavy); return 'parry'; } if (p.state === 'skill' && p.anim === 'veil' && p.k < 7 && !heavy && (x - p.x) * p.face > 0) { sound('clank', .5, 1.3, p.x); FX.spark(p.x + 26 * p.face, p.y - 26, 10); return 'block'; } if (safe()) return 'dodge';
   if (p.state === 'mill' && !heavy && (x - p.x) * p.face > 0) { set(p, 'parry', 'parry', 2); p.clean = 250; FX.shake(2, 140); sound('clank', .8, 1.1, p.x); FX.spark(p.x + 26 * p.face, p.y - 26, 14); return 'block'; } hurt(x); return 'hurt';
 }
 function parried(x, heavy) {
   p.face = Math.sign(x - p.x) || p.face; p.guard = 0; p.rest = 0; p.clean = 260; p.ground = true; set(p, 'parry'); const hx = p.x + 27 * p.face, hy = p.y - 27; slow(heavy ? .10 : .13, heavy ? 300 : 210); close(heavy ? 2 : 1, heavy ? 320 : 230, p.x + 30 * p.face, p.y - 24); sound('parry', 1, heavy ? .85 : 1, p.x); if (heavy) sound('clank', .7, .8, p.x); FX.shake(heavy ? 5 : 3, 220);
-  FX.light(220, hx, hy, 230, '#ffb0b8', 1.7); FX.spray(hx, hy, heavy ? 30 : 16, heavy ? 420 : 330, ['#ffd48a', '#ffffff', '#ff6a7c'], { aim: p.face > 0 ? 0 : Math.PI, spread: 1.3, life: 420, up: 60, kind: 'spark' }); glare = 200; stats.parry++;
+  FX.light(220, hx, hy, 230, '#ffb0b8', 1.7); FX.spray(hx, hy, heavy ? 30 : 16, heavy ? 420 : 330, ['#ffd48a', '#ffffff', '#ff6a7c'], { aim: p.face > 0 ? 0 : Math.PI, spread: 1.3, life: 420, up: 60, kind: 'spark' }); glare = 200; stats.parry++; charge(2);
 }
 function hurt(x) {
   if (safe()) return; const w = Math.sign(p.x - x) || -p.face; p.face = -w; p.hp--; p.rope = null; p.guard = 0; hurtFlash = 1; glare = 160; FX.shake(4, 260); sound('hurt', 1, 1, p.x); FX.spray(p.x, p.y - 24, 12, 260, ['#d3405a', '#ffffff', '#f0c465'], { aim: w > 0 ? 0 : Math.PI, spread: 1.1, up: 120, floor: below(p.x, p.y) });
   if (p.hp <= 0) return die(w); p.vx = w * 190; p.vy = -170; p.ground = false; p.blink = 1200; stop = 70; set(p, 'hurt');
 }
 function die(w) { p.vx = w * 160; p.vy = -190; p.ground = false; set(p, 'fallen'); slow(.25, 700); close(1, 900, p.x, p.y - 20); stats.falls++; if (hooks.fall) hooks.fall(); over = 0; mode = 'down'; downAt = real; }
-let downAt = 0; const stats = { parry: 0, falls: 0 };
+let downAt = 0; const stats = { parry: 0, falls: 0, big: 0 };
 
 // --- smugglers ---------------------------------------------------------------------------------------------------------------
 const dark = () => lamps.every(v => v) && inRoom(p) && cleared === 0;
@@ -238,12 +303,12 @@ function wake(f) { if (f.state !== 'idle') return; f.face = Math.sign(p.x - f.x)
 /** way: where the body flies; how: what did it. */
 function kill(f, way, how = 'hit') {
   f.alive = false; f.gone = time; f.face = -way; stats.kills = (stats.kills || 0) + 1; const top = f.y - 24; FX.spray(f.x, top, 12, 280, ['#d3405a', '#ffffff', '#418189', '#8c2a58'], { aim: way > 0 ? 0 : Math.PI, spread: 1, life: 620, up: 160, floor: below(f.x, f.y) }); sound('hit', .9, .92 + .16 * Math.random(), f.x); glare = Math.max(glare, 130);
-  const [vx, vy] = { hit: [250, -190], up: [130, -350], spin: [190, -230], shot: [300, -180] }[how]; f.vx = way * vx; f.vy = vy; set(f, 'fly', 'foe_fly'); FX.shake(2, 150); last(f); if (!(slowLeft > 0)) stop = 50;
+  charge(2); const [vx, vy] = { hit: [250, -190], up: [130, -350], spin: [190, -230], shot: [300, -180], far: [360, -200] }[how]; f.vx = way * vx; f.vy = vy; set(f, 'fly', 'foe_fly'); FX.shake(2, 150); last(f); if (!(slowLeft > 0)) stop = 50;
 }
 /** The last one of a group falls slowly. */
 function last(f) { const g = foes.filter(o => o.g === f.g && o.alive && near(o.x, f.x, 420)); if (!g.length) { slow(.22, 330); close(1, 380, (f.x + p.x) / 2, f.y - 24); } }
 function slice(f) {
-  if (f.drone) { FX.cut(f.x, f.y, 90, 260, 4, 200); bang(f); return; } if (!f.alive) return; f.alive = false; stats.kills = (stats.kills || 0) + 1; FX.cut(f.x, f.y - 25, 84, 330, 5, 230, below(f.x, f.y)); sound('cut', 1, 1 + .06 * p.passed.size, f.x); FX.shake(2, 160); glare = Math.max(glare, 130); f.vx = f.vy = 0; f.sliced = true; set(f, 'cut', f.kind === 'thug' ? 'foe_cut' : 'foe_cut_gun'); slow(.35, 140); after(900, () => fall(f));
+  if (f.drone) { FX.cut(f.x, f.y, 90, 260, 4, 200); bang(f); return; } if (!f.alive) return; f.alive = false; charge(2); stats.kills = (stats.kills || 0) + 1; FX.cut(f.x, f.y - 25, 84, 330, 5, 230, below(f.x, f.y)); sound('cut', 1, 1 + .06 * p.passed.size, f.x); FX.shake(2, 160); glare = Math.max(glare, 130); f.vx = f.vy = 0; f.sliced = true; set(f, 'cut', f.kind === 'thug' ? 'foe_cut' : 'foe_cut_gun'); slow(.35, 140); after(900, () => fall(f));
 }
 function fall(f) { if (f.state !== 'cut') return; FX.spray(f.x, f.y - 26, 14, 240, ['#d3405a', '#8c2a58', '#ffffff'], { aim: -.6, spread: .8, life: 600, up: 90, floor: below(f.x, f.y) }); sound('hit', .5, .8, f.x); set(f, 'drop', 'foe_drop'); }
 const fallAll = () => foes.filter(f => f.state === 'cut').forEach((f, i) => after(40 + 60 * i, () => fall(f)));
@@ -269,8 +334,10 @@ const FOE = {
   },
   shoot(f) { const e = run(f, false); if (f.burst > 0 && f.st >= 95) { f.burst--; fire(f); } else if (e === 'end') { f.gun = f.kind === 'smg' ? 1500 : 1250 + luck() * 300; set(f, 'aim', 'foe_aim'); } },
   hooked(f) { if (!f.pulled) { if (f.k < 2) run(f, false); f.x += Math.sign(p.x - f.x) * 26 * TICK / 1000; if (f.st > 700) { f.rest = 100; set(f, 'chase', 'foe_ready'); } return; } run(f, false); f.vy += 900 * TICK / 1000; f.x += f.vx * TICK / 1000; f.y += f.vy * TICK / 1000; const fl = below(f.x, f.y - 12); if (f.st >= 200 || (f.vy > 0 && fl !== undefined && f.y >= fl)) { f.y = fl === undefined ? f.y : near(f.y, fl, 30) ? fl : f.y; f.vx = -p.face * -20; set(f, 'stun', 'foe_stun', 1); f.st = 250; f.kind = 'thug'; } },
+  /** Hangs in the X until it flies. */
+  held(f) { if (f.k < 2) run(f, false); if (p.state !== 'skill' || f.st > 1500) { f.y = below(f.x, f.y - 12) ?? f.y; f.vx = 0; set(f, 'stun', 'foe_stun', 1); } },
   fly(f) {
-    run(f, false); f.vy += 900 * TICK / 1000; const r = move(f, f.vx * TICK / 1000, f.vy * TICK / 1000, 6, 12); if (r.wall) { f.vx *= -.3; if (r.wall.name === 'door' && door === 1) knock(true); } for (const o of foes) if (o.alive && near(o.x, f.x, 12) && near(o.y, f.y, 26) && !['stun', 'hooked'].includes(o.state) && Math.abs(f.vx) > 120) { o.vx = f.vx * .5; set(o, 'stun', 'foe_stun'); sound('hit', .5, 1.2, o.x); }
+    run(f, false); f.vy += 900 * TICK / 1000; const r = move(f, f.vx * TICK / 1000, f.vy * TICK / 1000, 6, 12); if (r.wall) { f.vx *= -.3; if (r.wall.name === 'door' && door === 1) knock(true); } for (const o of foes) if (o.alive && near(o.x, f.x, 12) && near(o.y, f.y, 26) && !['stun', 'hooked', 'held'].includes(o.state) && Math.abs(f.vx) > 120) { o.vx = f.vx * .5; set(o, 'stun', 'foe_stun'); sound('hit', .5, 1.2, o.x); }
     if (r.floor) { if (r.floor.name === 'glass') { shatter(); return; } set(f, 'flat', 'foe_flat'); sound('fall', .6, 1, f.x); FX.shake(1, 80); } if (f.y > SEA + 26) sink(f);
   },
   flat(f) { run(f, false); if (f.st < 120) move(f, f.vx * .35 * TICK / 1000, 0, 6, 12); if (!floorAt(f.x, f.y)) { f.vy = 0; set(f, 'fly', 'foe_fly', 6); } },
@@ -283,7 +350,7 @@ function fire(f) {
 }
 
 // --- flying lamps ----------------------------------------------------------------------------------------------------------------
-function bang(d) { if (!d.alive) return; d.alive = false; FX.boom(d.x, d.y, below(d.x, d.y) || 9999); sound('boom', .8, 1.1, d.x); }
+function bang(d) { if (!d.alive) return; d.alive = false; charge(2); FX.boom(d.x, d.y, below(d.x, d.y) || 9999); sound('boom', .8, 1.1, d.x); }
 function flyers() {
   for (const d of drones) {
     if (!d.alive) continue; const dx = p.x - d.x, seen = calm() && Math.abs(dx) < 300 && Math.abs(p.y - d.y) < 190 && !['fallen', 'drown'].includes(p.state); if (seen && !d.on) { d.on = true; sound('drone', .5, 1, d.x); } const T = time / 1000;
@@ -333,7 +400,7 @@ function opening() {                                    // the last one comes ou
 }
 let card = null;
 function hitBoss(n) {
-  const b = boss; if (['fall', 'wait', 'rise'].includes(b.state)) return; if (b.state === 'kneel' || b.state === 'break') return; const open = b.open > 0 || b.state === 'stuck'; n *= open ? 2 : 1; b.hp -= n; b.flash = 60; glare = 100; sound('clank', .9, open ? 1 : 1.25, b.x); FX.shake(open ? 4 : 2, 160); stop = open ? 60 : 30; const w = Math.sign(p.x - b.x) || 1;
+  const b = boss; if (['fall', 'wait', 'rise'].includes(b.state)) return; if (b.state === 'kneel' || b.state === 'break') return; charge(1); const open = b.open > 0 || b.state === 'stuck'; n *= open ? 2 : 1; b.hp -= n; b.flash = 60; glare = 100; sound('clank', .9, open ? 1 : 1.25, b.x); FX.shake(open ? 4 : 2, 160); stop = open ? 60 : 30; const w = Math.sign(p.x - b.x) || 1;
   FX.spray(b.x + w * 14, F - 44 + (b.y - F), open ? 14 : 7, 320, ['#ffd48a', '#ffffff', '#ff6a7c'], { aim: w > 0 ? 0 : Math.PI, spread: 1.2, life: 420, up: 90, kind: 'spark' }); const c = COMBO[p.ground && p.hits || 1]; FX.cut(b.x, b.y - (p.ground ? c.chest : 46), p.ground ? c.cut : 90, open ? 300 : 170, open ? 5 : 3, 200, F);
   if (b.hp <= 0) { b.hp = 0; b.open = 0; b.y = F; set(b, 'break', 'diver_break'); shots = []; slow(.12, 500); close(2, 520, b.x, F - 44); sound('glass', .9, 1.2, b.x); sound('crash', .7, 1.2, b.x); FX.spray(b.x, b.y - 66, 26, 340, ['#ffd48a', '#ff9238', '#ffffff', '#bd8752'], { aim: -Math.PI / 2, spread: 1.7, life: 1100, up: 140, size: [2, 5] }); if (hooks.music) hooks.music('quiet'); return; }
   if (open && b.state === 'recoil') { b.x += -w * (n > 2 ? 7 : 4); set(b, 'recoil', 'diver_hurt'); }
@@ -387,7 +454,7 @@ function tick() {
   time += TICK; FX.now = time; cam.ox = cam.x; cam.oy = cam.y; for (const b of [p, ...foes, ...drones, ...(boss ? [boss] : [])]) { b.ox = b.x; b.oy = b.y; b.st += TICK; }
   if (timers.length) { const due = timers.filter(t => t.at <= time); if (due.length) { timers = timers.filter(t => t.at > time); due.forEach(t => t.f()); } }
   if (mode === 'play' && p.x > LEVEL.start + .01) started = true; if (started && !done && !scene) clock += TICK; if (done) over += TICK;
-  for (const k of ['blink', 'guard', 'rest', 'cool', 'clean', 'ringRest']) if (p[k] > 0) p[k] -= TICK; if (glare > 0) glare -= TICK; if (bolt > 0) bolt -= TICK;
+  for (const k of ['blink', 'guard', 'rest', 'cool', 'clean', 'ringRest', 'lit', 'deny']) if (p[k] > 0) p[k] -= TICK; if (glare > 0) glare -= TICK; if (bolt > 0) bolt -= TICK;
   if (boss && boss.state === 'kneel' && boss.st > 200 && !scene && pressed('hit') && p.ground && !['fallen', 'hurt', 'drown'].includes(p.state)) ending(boss);
   HER[p.state](); if (p.rope && !['cast', 'throwup', 'swing'].includes(p.state)) p.rope = null; for (const f of foes) FOE[f.state](f); flyers(); bullets(); if (boss) { DIVER[boss.state](boss); if (boss.flash > 0) boss.flash -= TICK; if (boss.on) boss.x = clamp(boss.x, 3460, 3966); }
   p.x = clamp(p.x, boss && boss.on ? LEVEL.arena[0] : 14, LEVEL.end); if (p.state !== 'drown' && p.y > SEA + 22) { FX.clip('spout_s', p.x, SEA + 4, 44, 1, .12); sound('splash', .9, 1, p.x); p.hp--; p.rope = null; hurtFlash = 1; p.vx = p.vy = 0; if (p.hp <= 0) { set(p, 'drown', 'fall'); stats.falls++; mode = 'down'; downAt = real; if (hooks.fall) hooks.fall(); } else set(p, 'drown', 'fall'); }
@@ -404,7 +471,7 @@ function advance(ms) {
   if (mode === 'back') return; left += ms * rate; let n = 0; while (left >= TICK && n++ < 20) { tick(); left -= TICK; } if (left > TICK) left = 0;
   if (mode === 'down' && real - downAt > (p.state === 'drown' ? 700 : 1250)) { mode = 'back'; downAt = real; if (hooks.back) hooks.back(); }
 }
-return { TICK, F, SEA, A, clamp, near, held, since, press, release, pressed, use, hooks, sound, tick, advance, reset, begin, again, tape, cam, stats, solids, frame, dir, below, inside, floorAt, inRoom, headOf, LEVEL,
+return { TICK, F, SEA, A, MOON, MOONS, clamp, near, held, since, press, release, pressed, use, hooks, sound, tick, advance, reset, begin, again, tape, cam, stats, solids, frame, dir, below, inside, floorAt, inRoom, headOf, LEVEL,
   get p() { return p; }, get foes() { return foes; }, get drones() { return drones; }, get shots() { return shots; }, get boss() { return boss; }, get lamps() { return lamps; }, get door() { return door; }, get glass() { return glass; }, get sky() { return sky; }, get rain() { return rain; }, get time() { return time; }, get clock() { return clock; }, get done() { return done; }, get over() { return over; }, get mode() { return mode; }, set mode(v) { mode = v; }, get check() { return check; }, set check(v) { check = v; },
   get rate() { return rate; }, get zoom() { return zoom; }, get real() { return real; }, get left() { return left; }, get gain() { return gain; }, get dim() { return dim; }, get glare() { return glare; }, get hurtFlash() { return hurtFlash; }, get white() { return white; }, get black() { return black; }, get words() { return words; }, get card() { return card; }, get bolt() { return bolt; }, get cleared() { return cleared; }, get scene() { return scene; }, get stop() { return stop; }, get luck() { return luck; }, set luck(f) { luck = f; }, get downAt() { return downAt; }, get slowLeft() { return slowLeft; } };
 })();

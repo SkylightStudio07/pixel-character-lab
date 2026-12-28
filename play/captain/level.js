@@ -24,7 +24,8 @@ return {
   ],
   signs: [
     { x: 150, y: F - 74, keys: ['left', 'right'], text: 'run' }, { x: 350, y: F - 84, keys: ['X'], text: 'hit' }, { x: 545, y: F - 84, keys: ['C'], text: 'parry' }, { x: 730, y: F - 84, keys: ['shift', 'X'], text: 'dash' }, { x: 845, y: F - 108, keys: ['V'], text: 'hook' },
-    { x: 975, y: F - 84, keys: ['Z'], text: 'jump' }, { x: 1378, y: 474 - 84, keys: ['V'], text: 'ring' }, { x: g0 - 46, y: F - 84, keys: ['V'], text: 'ring' },
+    { x: 975, y: F - 84, keys: ['Z'], text: 'jump' }, { x: 1378, y: 474 - 84, keys: ['V'], text: 'ring' },
+    { x: 1860, y: F - 146, inside: true, text: 'big', keys: [], rows: [[['B'], 'anchor'], [['left', 'right', 'B'], 'cross'], [['C', 'B'], 'veil']] }, { x: g0 - 46, y: F - 84, keys: ['V'], text: 'ring' },
   ],
   arena: [3436, 3990], boss: 3790,
 };

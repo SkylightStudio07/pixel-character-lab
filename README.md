@@ -20,7 +20,7 @@ No image generator was used for these two. Every pixel comes from a letter in a 
 |---|---|---|---|
 | **[Umbrella Courier, small](#umbrella-courier-small)** | 35 px | a calm game with dark, wide scenes | 15 |
 | **[Umbrella Courier](#umbrella-courier)** | 48 px | fast action close to the camera | 14 |
-| **[Harbour Captain](#harbour-captain)** | 46 px | an action stage, fighting from one end to the other | 15 |
+| **[Harbour Captain](#harbour-captain)** | 46 px | an action stage, fighting from one end to the other | 23 |
 
 The courier has 29 clips and 612 drawings, not counting the films, all in this repository as transparent PNG files at their real size. The captain's drawings are packed into her game. There is also a piece of fan art, [Azusa](#fan-art-azusa).
 
@@ -62,6 +62,7 @@ Fight your way through the smugglers on a rainy pier, up to the boss, the Diver.
 | C | parry right before a hit; hold to block |
 | Shift | dash; press X during it to slash through |
 | V | hook: pull a distant enemy in, or swing from a ring |
+| B | big move, once the moon gauge is full: anchor drop standing still, cross slash while moving, behind the cape while blocking |
 | P, R | pause, restart |
 
 Both games also work with WASD and J, K, L, a gamepad and touch buttons.
@@ -235,7 +236,43 @@ She guards the harbour at night. The style is that of the small courier, with a 
   </tr>
 </table>
 
-The game splits these into 42 smaller clips. With the smugglers, the drones, the Diver and the effects that makes 608 drawings, and the 4160 px stage and its lighting are drawn in code as well.
+### Eight big moves
+
+<p align="center">
+  <img src="docs/captain-moves.webp" width="720" alt="The Harbour Captain uses her eight big moves one after another against smugglers on the pier at night">
+</p>
+
+Each is built around one picture that no other move has. Three of them can be used in the game: the cross slash, the anchor drop and behind the cape.
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/cross.gif" width="393" alt="Harbour Captain, cross slash"><br><b>cross slash</b><br>two cuts hang in the air as an X, then the X flies off</td>
+    <td align="center" valign="bottom"><img src="docs/captain/anchor.gif" width="304" alt="Harbour Captain, anchor drop"><br><b>anchor drop</b><br>the pole goes up and comes down as an anchor</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/veil.gif" width="369" alt="Harbour Captain, behind the cape"><br><b>behind the cape</b><br>only her cape is left, until the thrust comes through it</td>
+    <td align="center" valign="bottom"><img src="docs/captain/toss.gif" width="301" alt="Harbour Captain, toss"><br><b>toss</b><br>hooks an enemy and slams them down behind her</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/furrow.gif" width="376" alt="Harbour Captain, furrow"><br><b>furrow</b><br>the hook drags along the ground and tears it open</td>
+    <td align="center" valign="bottom"><img src="docs/captain/beacon.gif" width="324" alt="Harbour Captain, lighthouse"><br><b>lighthouse</b><br>she plants the pole and kicks her way round it</td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="bottom"><img src="docs/captain/wheel.gif" width="357" alt="Harbour Captain, wheel"><br><b>wheel</b><br>she rolls forward as one spinning blade</td>
+    <td align="center" valign="bottom"><img src="docs/captain/orbit.gif" width="366" alt="Harbour Captain, long line"><br><b>long line</b><br>the hook circles her on a rope, wider with every turn</td>
+  </tr>
+</table>
+
+The game splits her moves into 50 smaller clips. With the smugglers, the drones, the Diver and the effects that makes 714 drawings, and the 4160 px stage and its lighting are drawn in code as well.
 
 ## Fan art: Azusa
 
