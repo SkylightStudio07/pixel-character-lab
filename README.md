@@ -277,10 +277,10 @@ The game splits her moves into 50 smaller clips. With the smugglers, the drones,
 ## Dialogue portraits
 
 <p align="center">
-  <img src="docs/dialogue.gif" width="720" alt="A dialogue scene on the rainy pier: large pixel portraits of the Harbour Captain and the Umbrella Courier talk in turn, with their small sprites standing between them">
+  <img src="docs/dialogue.gif" width="720" alt="A dialogue scene on the rainy pier: large pixel portraits of the Harbour Captain and the Umbrella Courier talk in turn in a window shaped like a parcel tag, with their small sprites standing between them">
 </p>
 
-Both characters also have a large portrait for dialogue scenes, about 200 pixels tall and in about 40 colours. Eyes, eyebrows and mouth are separate parts. Each character has nine faces so far, and she blinks, breathes and moves her lips while she talks. The small figures in the middle are the sprites from the games. This is a sample scene: the games themselves have no dialogue yet.
+Both characters also have a large portrait for dialogue scenes, about 200 pixels tall and in about 40 colours. Eyes, eyebrows and mouth are separate parts. Each character has nine faces so far, and she blinks, breathes and moves her lips while she talks. The small figures in the middle are the sprites from the games. The dialogue window is a parcel tag that points at the speaker. When the other one speaks, a new tag pushes the old one off the screen. It is drawn in code, and the letters are the [Galmuri](https://github.com/quiple/galmuri) pixel font. This is a sample scene: the games themselves have no dialogue yet.
 
 The portraits were made in another way than the sprites. NovelAI Diffusion V5 drew a flat picture of each character, based on the design of her sprite, and a script turned it into pixels with a small set of colours. The model then drew the eyes and mouths as text grids, and added the strands of hair, the folds of the clothes, the badge on the cap and the hook in code.
 
