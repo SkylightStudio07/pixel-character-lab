@@ -387,6 +387,7 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 | `gen/px_*.py` | 도구: 뼈대에 격자 입히기, 공통 동작, 데모 영상, 측정, 검토 |
 | `.claude/skills/pixel-action/` | 모델이 따르는 작업 지침과 지금까지의 수정 기록 |
 | `play/` | 게임을 고르는 화면, 우산 배달부 스테이지와 소리와 그것을 묶는 스크립트, 그리고 `play/captain/`의 항구 경비대장 |
+| `unity/PixelLight/` | 도트 맵용 [유니티 패키지](unity/PixelLight/README.ko.md): 계단식 빛, 벽 그림자, 띠로 끊긴 번짐 |
 | `docs/` | 이 페이지의 그림과 첫 실험 기록 |
 
 `characters/`의 나머지 폴더는 시험용 캐릭터입니다.
