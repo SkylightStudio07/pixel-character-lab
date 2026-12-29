@@ -398,6 +398,7 @@ Neither has an outline, a mouth or a nose. The Harbour Captain is drawn in small
 | `.claude/skills/pixel-action/` | the instructions the model works from, with every correction so far |
 | `play/` | the page to pick a game, the courier stage with its sounds and the scripts that pack both, and Harbour Captain in `play/captain/` |
 | `unity/PixelLight/` | a [Unity package](unity/PixelLight/README.md) for pixel art maps: light in steps, shadows of walls, glow in rings |
+| `unity/PixelUI/` | a [Unity package](unity/PixelUI/README.md) with a combat screen, a dialogue window and settings made of parcel tags: three looks each, and you decide which ones the player may choose |
 | `docs/` | pictures for this page and notes on the first experiment |
 
 The other folders in `characters/` hold test characters.
@@ -407,6 +408,8 @@ The other folders in `characters/` hold test characters.
 [MIT](LICENSE), for the code and the original art, including the Umbrella Courier and the Harbour Captain. You may use, change and sell them as long as you keep the copyright notice.
 
 The sounds in `play/` were generated with Stable Audio 3 Medium and are not under MIT. You may use them, but not to train a generative AI model: that is a condition of the [Stability AI Community License](https://stability.ai/community-license-agreement).
+
+The Galmuri font files in `unity/PixelUI/` are by Lee Minseo and under the [SIL Open Font License 1.1](unity/PixelUI/Runtime/Resources/PixelUI/Galmuri-LICENSE.txt), not MIT.
 
 Azusa (`docs/azusa.gif`) is unofficial fan art of a Blue Archive character and is not under MIT. The rights to Blue Archive and its characters belong to NEXON Games and the other rights holders.
 

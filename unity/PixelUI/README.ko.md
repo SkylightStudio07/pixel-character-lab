@@ -1,0 +1,109 @@
+# Pixel UI
+
+[English](README.md)
+
+![싸우다가 환경설정을 열어 전투 화면과 대화창을 바꾸고, 바뀐 화면으로 이어서 싸운다](Documentation~/settings.ko.gif)
+
+2D 도트 게임의 화면 표시를 담은 유니티 패키지입니다. 소포 꼬리표와 우표, 끈으로 만든 **전투 화면**, **대화창**, **환경설정**이 들어 있습니다. 전투 화면과 대화창은 모양이 세 가지씩 있습니다. 플레이어에게 무엇을 고르게 할지는 에셋 하나에서 미리 정하고, 플레이어는 게임을 하다가 환경설정에서 바로 바꿉니다.
+
+| | 모양 |
+|---|---|
+| 전투 화면 | **Tag** 붙인 꼬리표: 구석에 꼬리표 하나, 보스 체력은 긴 꼬리표가 뜯겨 나간다 · **Hanging** 매단 꼬리표: 작은 꼬리표들이 줄에서 흔들린다 · **Bare** 바탕 없음 |
+| 대화창 | **ParcelTag** 소포 꼬리표 · **ShipLamps** 뱃전 등 · **RainLedge** 빗물 턱 |
+| 인물 | **Captain** 진홍, 달 · **Courier** 청록, 우산 |
+
+640×360 도트 게임에 맞췄습니다. 색을 빼도 읽힙니다. 잃은 것이나 아직 못 쓰는 것은 어두워지기만 하는 게 아니라 모양이 다릅니다.
+
+## 설치
+
+Package Manager의 **Install package from git URL**에 `https://github.com/SkylightStudio07/pixel-character-lab.git?path=/unity/PixelUI`를 넣습니다. 이 폴더를 프로젝트의 `Packages/com.pixelcharacterlab.ui`로 복사해도 됩니다.
+
+먼저 보고 싶으면 패키지의 **Samples** 탭에서 **Pier**를 가져와 `Pier.unity`를 열고 Play를 누릅니다. X 베기, C 맞기, V 회복, B 큰 기술, T 대화, Esc 환경설정, Tab 인물 바꾸기.
+
+## 플레이어가 고를 것 정하기
+
+1. Create > Pixel UI > **Style**로 에셋을 만듭니다. 이름은 `PixelUIStyle` 그대로 두고 `Resources`라는 폴더에 넣습니다.
+2. 인스펙터에서 정합니다.
+
+| 항목 | 뜻 |
+|---|---|
+| `hud`, `dialogue`, `textSpeed` | 처음 값 |
+| `huds`, `dialogues`, `textSpeeds` | 플레이어가 고를 수 있는 것. **하나만 두면 환경설정에 그 줄이 나오지 않는다** |
+| `clock`, `hints`, `shake` | `AskOn`, `AskOff`는 플레이어가 정하고 처음에 켜짐, 꺼짐. `AlwaysOn`, `AlwaysOff`는 만드는 쪽이 정한다 |
+| `language` | 환경설정의 글, 한국어나 영어 |
+| `body`, `bold`, `small` | 갈무리 말고 다른 글꼴을 쓸 때 |
+| `saveAs` | 고른 것을 PlayerPrefs에 이 이름으로 저장한다. 비우면 저장하지 않는다 |
+
+에셋이 없으면 패키지에 든 것을 씁니다. 모두 고를 수 있고, 처음 값은 붙인 꼬리표와 소포 꼬리표입니다. 패키지를 복사해 넣었다면 `Runtime/Resources/PixelUI/Style.asset`을 바로 고쳐도 됩니다.
+
+나중에 선택지 하나를 빼면, 그것을 골라 두었던 플레이어는 처음 값으로 돌아갑니다.
+
+## 쓰기
+
+빈 오브젝트에 **Pixel UI > Pixel Screen**을 붙입니다. 지금 값만 알려 주면 바뀌는 모습은 알아서 그립니다.
+
+```csharp
+using System.Collections; using PixelUI; using UnityEngine;
+
+public class UIExample : MonoBehaviour
+{
+    public PixelScreen ui;
+
+    void Start() { ui.Hud.Person = PixelPerson.Captain; ui.Settings.Closed += () => Time.timeScale = 1; }
+
+    public void Fight()
+    {
+        ui.Hud.Health = 2;                              // 0~3. 우표가 뜯긴다
+        ui.Hud.Gauge += 1;                              // 0~12. 달 두 개, 여섯 단계씩
+        ui.Hud.Use(0);                                  // 첫 번째 큰 기술을 시작했다
+        ui.Hud.ShowBoss("심해의 잠수부", 30); ui.Hud.BossHealth -= 5;
+        ui.Hud.Seconds = Time.timeSinceLevelLoad;
+        ui.Hud.ShowHint("Z", "점프", ui.Dots(Camera.main, transform.position));
+    }
+
+    public IEnumerator Talk()
+    {
+        ui.Dialogue.Say(PixelPerson.Captain, "항구 경비대장", "이 시간에 배달이야?"); while (ui.Dialogue.Busy) yield return null;
+        ui.Dialogue.Ask("소포를 보여 준다", "그냥 돌아간다"); while (ui.Dialogue.Busy) yield return null;
+        Debug.Log(ui.Dialogue.Picked); ui.Dialogue.Close();
+    }
+
+    public void Pause() { Time.timeScale = 0; ui.Settings.Open(); }
+}
+```
+
+**키 입력은 게임이 읽어서** 넘겨 줍니다. 그래서 어떤 입력 방식이든 됩니다.
+
+| 언제 | 부를 것 |
+|---|---|
+| 대화 중 | `Dialogue.Next()`, `Dialogue.Move(-1이나 1)` |
+| 환경설정 중 | `Settings.Move(가로, 세로)`, `Settings.Press()`, `Settings.Close()` |
+
+- **환경설정 화면을 따로 만들 때:** `PixelChoices.Hud`, `PixelChoices.Dialogue` 등에 값을 넣으면 바로 바뀝니다. 고를 수 있는 값과 이름은 `PixelChoices.Offered`와 `PixelSettings.Label`이 알려 줍니다.
+- **카메라 흔들림:** 카메라를 흔들기 전에 `PixelChoices.Shake`도 확인합니다.
+- **큰 기술:** `Hud.Moves = new[] { new PixelMove("cross", "↔B") }`. 그림은 `cross`, `veil`, `anchor`, `throw`, `whirl`, `dive`, 키는 영문자, 숫자, ↔ ← → ↑ ↓.
+- **포트레잇:** 누가 말하는지, 입을 움직일 때인지는 `Dialogue.Spoke`, `Dialogue.Speaker`, `Dialogue.Typing`으로 알 수 있습니다. 포트레잇은 이 패키지가 그리지 않습니다.
+- **작은 화면에 먼저 그리는 게임:** 그 카메라를 `drawnBy`에 넣습니다.
+- **부품만 쓸 때:** 모든 부품이 `Runtime/Resources/PixelUI/parts.png` 안에 스프라이트로 나뉘어 있습니다. 늘어나는 테두리도 잡혀 있어 Image Type을 Sliced로 두면 됩니다.
+
+## 안 되는 것
+
+- 우표는 언제나 세 장, 달은 두 개, 큰 기술은 세 개까지입니다.
+- 마우스와 터치는 없습니다.
+- 화면이 640×360 픽셀보다 작으면 다 들어가지 않습니다.
+- 키 안내와 보스 이름은 줄을 바꾸지 않습니다.
+- Linear 색 공간에서는 비치는 부분(환경설정 뒤의 어둠, 빗물 턱)이 조금 다르게 보입니다. 그림은 Gamma에 맞춰 그렸습니다.
+
+## 확인한 것
+
+유니티 6000.3.13f1, 윈도우에서:
+
+- **원래 그림과 비교:** 녹화한 전투 720장, 대화 216장, 환경설정 12장. 환경설정은 모두 같았습니다. 전투는 한 장 230,400도트 가운데 많아야 123도트가 달랐고, 떨어지는 조각 위에 글자가 겹친 자리였습니다. 대화는 129,600도트 가운데 많아야 80도트로, 밑줄이 자라는 동안이었습니다. Built-in과 URP 2D의 결과가 같습니다.
+- **빌드한 윈도우 게임:** 멈춘 동안 모양 바꾸기, 1706×720 화면, 껐다 켜도 고른 것이 남아 있는지.
+- **비용:** 바뀐 화면 한 장에 CPU 1ms 아래. 전투 화면은 많아야 1초에 25번 바뀝니다.
+
+확인하지 않은 것: 모바일, 웹, 콘솔, 다른 유니티 버전.
+
+## 라이선스
+
+코드와 그림은 MIT입니다. 글꼴 **갈무리**(이민서)는 SIL Open Font License 1.1입니다. 라이선스 전문은 `Runtime/Resources/PixelUI/Galmuri-LICENSE.txt`에 있고, 글꼴과 함께 두어야 합니다.

@@ -1,0 +1,649 @@
+{
+ "width": 480,
+ "height": 270,
+ "windows": [
+  {
+   "name": "tag",
+   "speakers": [
+    {
+     "person": "Captain",
+     "right": false,
+     "layers": [
+      {
+       "sprite": "tag_window_left",
+       "anchor": "stretch",
+       "x": 12,
+       "y": 200,
+       "w": 462,
+       "h": 66
+      },
+      {
+       "sprite": "tag_stamp_moon",
+       "anchor": "right",
+       "x": 428,
+       "y": 216,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "tag_hole_red",
+       "anchor": "left",
+       "x": 21,
+       "y": 229,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "tag_string_left",
+       "anchor": "left",
+       "x": 0,
+       "y": 221,
+       "w": 0,
+       "h": 0
+      }
+     ],
+     "name": {
+      "sprite": "tag_label_red",
+      "icon": "",
+      "iconY": 0,
+      "iconW": 0,
+      "x": 42,
+      "y": 193,
+      "h": 16,
+      "pad": 9,
+      "textY": 195,
+      "color": "#f6f7ff"
+     },
+     "text": {
+      "x": 48,
+      "y": 217,
+      "line": 21,
+      "width": 350,
+      "color": "#2b2450"
+     },
+     "next": {
+      "frames": [
+       "tag_curl_left_0",
+       "tag_curl_left_1",
+       "tag_curl_left_2",
+       "tag_curl_left_1"
+      ],
+      "each": 4,
+      "x": 460,
+      "y": 252,
+      "dy": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "choice": {
+      "x": 161,
+      "y": 114,
+      "w": 138,
+      "h": 22,
+      "pitch": 24,
+      "back": "",
+      "backX": 0,
+      "backY": 0,
+      "on": {
+       "sprite": "tag_option_on",
+       "dx": -7,
+       "dy": 0,
+       "icon": "tag_hole_red",
+       "color": "#2b2450"
+      },
+      "off": {
+       "sprite": "tag_option_off",
+       "dx": 0,
+       "dy": 0,
+       "icon": "tag_hole_off",
+       "color": "#2b2450"
+      },
+      "iconX": 6,
+      "iconY": 7,
+      "textX": 22,
+      "textY": 5,
+      "center": false,
+      "splash": false
+     }
+    },
+    {
+     "person": "Courier",
+     "right": true,
+     "layers": [
+      {
+       "sprite": "tag_window_right",
+       "anchor": "stretch",
+       "x": 6,
+       "y": 200,
+       "w": 462,
+       "h": 66
+      },
+      {
+       "sprite": "tag_stamp_umbrella",
+       "anchor": "left",
+       "x": 19,
+       "y": 216,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "tag_hole_teal",
+       "anchor": "right",
+       "x": 451,
+       "y": 229,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "tag_string_right",
+       "anchor": "right",
+       "x": 450,
+       "y": 221,
+       "w": 0,
+       "h": 0
+      }
+     ],
+     "name": {
+      "sprite": "tag_label_teal",
+      "icon": "",
+      "iconY": 0,
+      "iconW": 0,
+      "x": 438,
+      "y": 193,
+      "h": 16,
+      "pad": 9,
+      "textY": 195,
+      "color": "#f6f7ff"
+     },
+     "text": {
+      "x": 78,
+      "y": 217,
+      "line": 21,
+      "width": 350,
+      "color": "#2b2450"
+     },
+     "next": {
+      "frames": [
+       "tag_curl_right_0",
+       "tag_curl_right_1",
+       "tag_curl_right_2",
+       "tag_curl_right_1"
+      ],
+      "each": 4,
+      "x": 6,
+      "y": 252,
+      "dy": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "choice": {
+      "x": 161,
+      "y": 114,
+      "w": 138,
+      "h": 22,
+      "pitch": 24,
+      "back": "",
+      "backX": 0,
+      "backY": 0,
+      "on": {
+       "sprite": "tag_option_on",
+       "dx": -7,
+       "dy": 0,
+       "icon": "tag_hole_teal",
+       "color": "#2b2450"
+      },
+      "off": {
+       "sprite": "tag_option_off",
+       "dx": 0,
+       "dy": 0,
+       "icon": "tag_hole_off",
+       "color": "#2b2450"
+      },
+      "iconX": 6,
+      "iconY": 7,
+      "textX": 22,
+      "textY": 5,
+      "center": false,
+      "splash": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "plate",
+   "speakers": [
+    {
+     "person": "Captain",
+     "right": false,
+     "layers": [
+      {
+       "sprite": "plate_glow_red",
+       "anchor": "left",
+       "x": 5,
+       "y": 174,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "plate_window",
+       "anchor": "stretch",
+       "x": 8,
+       "y": 200,
+       "w": 464,
+       "h": 66
+      },
+      {
+       "sprite": "plate_lamp_red_on",
+       "anchor": "left",
+       "x": 18,
+       "y": 188,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "plate_lamp_green_off",
+       "anchor": "right",
+       "x": 448,
+       "y": 188,
+       "w": 0,
+       "h": 0
+      }
+     ],
+     "name": {
+      "sprite": "plate_label_red",
+      "icon": "",
+      "iconY": 0,
+      "iconW": 0,
+      "x": 38,
+      "y": 193,
+      "h": 17,
+      "pad": 11,
+      "textY": 195,
+      "color": "#f6f7ff"
+     },
+     "text": {
+      "x": 28,
+      "y": 217,
+      "line": 21,
+      "width": 410,
+      "color": "#f6f7ff"
+     },
+     "next": {
+      "frames": [
+       "plate_next",
+       "plate_next",
+       "plate_next",
+       "plate_next"
+      ],
+      "each": 4,
+      "x": 446,
+      "y": 245,
+      "dy": [
+       0,
+       -1,
+       -2,
+       -1
+      ]
+     },
+     "choice": {
+      "x": 158,
+      "y": 114,
+      "w": 138,
+      "h": 22,
+      "pitch": 24,
+      "back": "",
+      "backX": 0,
+      "backY": 0,
+      "on": {
+       "sprite": "plate_option_red",
+       "dx": 0,
+       "dy": 0,
+       "icon": "plate_bulb_red",
+       "color": "#f6f7ff"
+      },
+      "off": {
+       "sprite": "plate_option_off",
+       "dx": 0,
+       "dy": 0,
+       "icon": "plate_bulb_off",
+       "color": "#98a8de"
+      },
+      "iconX": 8,
+      "iconY": 9,
+      "textX": 19,
+      "textY": 5,
+      "center": false,
+      "splash": false
+     }
+    },
+    {
+     "person": "Courier",
+     "right": true,
+     "layers": [
+      {
+       "sprite": "plate_glow_green",
+       "anchor": "right",
+       "x": 434,
+       "y": 174,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "plate_window",
+       "anchor": "stretch",
+       "x": 8,
+       "y": 200,
+       "w": 464,
+       "h": 66
+      },
+      {
+       "sprite": "plate_lamp_red_off",
+       "anchor": "left",
+       "x": 18,
+       "y": 188,
+       "w": 0,
+       "h": 0
+      },
+      {
+       "sprite": "plate_lamp_green_on",
+       "anchor": "right",
+       "x": 448,
+       "y": 188,
+       "w": 0,
+       "h": 0
+      }
+     ],
+     "name": {
+      "sprite": "plate_label_teal",
+      "icon": "",
+      "iconY": 0,
+      "iconW": 0,
+      "x": 442,
+      "y": 193,
+      "h": 17,
+      "pad": 11,
+      "textY": 195,
+      "color": "#f6f7ff"
+     },
+     "text": {
+      "x": 28,
+      "y": 217,
+      "line": 21,
+      "width": 410,
+      "color": "#f6f7ff"
+     },
+     "next": {
+      "frames": [
+       "plate_next",
+       "plate_next",
+       "plate_next",
+       "plate_next"
+      ],
+      "each": 4,
+      "x": 446,
+      "y": 245,
+      "dy": [
+       0,
+       -1,
+       -2,
+       -1
+      ]
+     },
+     "choice": {
+      "x": 158,
+      "y": 114,
+      "w": 138,
+      "h": 22,
+      "pitch": 24,
+      "back": "",
+      "backX": 0,
+      "backY": 0,
+      "on": {
+       "sprite": "plate_option_teal",
+       "dx": 0,
+       "dy": 0,
+       "icon": "plate_bulb_teal",
+       "color": "#f6f7ff"
+      },
+      "off": {
+       "sprite": "plate_option_off",
+       "dx": 0,
+       "dy": 0,
+       "icon": "plate_bulb_off",
+       "color": "#98a8de"
+      },
+      "iconX": 8,
+      "iconY": 9,
+      "textX": 19,
+      "textY": 5,
+      "center": false,
+      "splash": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "ledge",
+   "speakers": [
+    {
+     "person": "Captain",
+     "right": false,
+     "layers": [
+      {
+       "sprite": "ledge_shade",
+       "anchor": "stretch",
+       "x": 0,
+       "y": 184,
+       "w": 480,
+       "h": 86
+      },
+      {
+       "sprite": "ledge_line_off",
+       "anchor": "stretch",
+       "x": 0,
+       "y": 196,
+       "w": 480,
+       "h": 2
+      },
+      {
+       "sprite": "ledge_line_red",
+       "anchor": "left",
+       "x": 0,
+       "y": 196,
+       "w": 0,
+       "h": 0
+      }
+     ],
+     "name": {
+      "sprite": "",
+      "icon": "ledge_icon_moon",
+      "iconY": 204,
+      "iconW": 14,
+      "x": 22,
+      "y": 203,
+      "h": 0,
+      "pad": 0,
+      "textY": 203,
+      "color": "#f58a78"
+     },
+     "text": {
+      "x": 22,
+      "y": 222,
+      "line": 21,
+      "width": 410,
+      "color": "#f6f7ff"
+     },
+     "next": {
+      "frames": [
+       "ledge_next_red_0",
+       "ledge_next_red_1",
+       "ledge_next_red_2",
+       "ledge_next_red_3",
+       "ledge_next_red_4",
+       "ledge_next_red_5",
+       "ledge_next_red_6",
+       "ledge_next_red_7",
+       "ledge_next_red_8"
+      ],
+      "each": 2,
+      "x": 445,
+      "y": 235,
+      "dy": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "choice": {
+      "x": 168,
+      "y": 116,
+      "w": 116,
+      "h": 0,
+      "pitch": 23,
+      "back": "ledge_option_back",
+      "backX": 150,
+      "backY": 112,
+      "on": {
+       "sprite": "ledge_option_red",
+       "dx": 0,
+       "dy": 15,
+       "icon": "",
+       "color": "#f6f7ff"
+      },
+      "off": {
+       "sprite": "ledge_option_off",
+       "dx": 0,
+       "dy": 15,
+       "icon": "",
+       "color": "#7f8fce"
+      },
+      "iconX": 0,
+      "iconY": 0,
+      "textX": 58,
+      "textY": 0,
+      "center": true,
+      "splash": true
+     }
+    },
+    {
+     "person": "Courier",
+     "right": true,
+     "layers": [
+      {
+       "sprite": "ledge_shade",
+       "anchor": "stretch",
+       "x": 0,
+       "y": 184,
+       "w": 480,
+       "h": 86
+      },
+      {
+       "sprite": "ledge_line_off",
+       "anchor": "stretch",
+       "x": 0,
+       "y": 196,
+       "w": 480,
+       "h": 2
+      },
+      {
+       "sprite": "ledge_line_teal",
+       "anchor": "right",
+       "x": 90,
+       "y": 196,
+       "w": 0,
+       "h": 0
+      }
+     ],
+     "name": {
+      "sprite": "",
+      "icon": "ledge_icon_umbrella",
+      "iconY": 204,
+      "iconW": 14,
+      "x": 458,
+      "y": 203,
+      "h": 0,
+      "pad": 0,
+      "textY": 203,
+      "color": "#58dcc8"
+     },
+     "text": {
+      "x": 22,
+      "y": 222,
+      "line": 21,
+      "width": 410,
+      "color": "#f6f7ff"
+     },
+     "next": {
+      "frames": [
+       "ledge_next_teal_0",
+       "ledge_next_teal_1",
+       "ledge_next_teal_2",
+       "ledge_next_teal_3",
+       "ledge_next_teal_4",
+       "ledge_next_teal_5",
+       "ledge_next_teal_6",
+       "ledge_next_teal_7",
+       "ledge_next_teal_8"
+      ],
+      "each": 2,
+      "x": 445,
+      "y": 235,
+      "dy": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "choice": {
+      "x": 168,
+      "y": 116,
+      "w": 116,
+      "h": 0,
+      "pitch": 23,
+      "back": "ledge_option_back",
+      "backX": 150,
+      "backY": 112,
+      "on": {
+       "sprite": "ledge_option_teal",
+       "dx": 0,
+       "dy": 15,
+       "icon": "",
+       "color": "#f6f7ff"
+      },
+      "off": {
+       "sprite": "ledge_option_off",
+       "dx": 0,
+       "dy": 15,
+       "icon": "",
+       "color": "#7f8fce"
+      },
+      "iconX": 0,
+      "iconY": 0,
+      "textX": 58,
+      "textY": 0,
+      "center": true,
+      "splash": true
+     }
+    }
+   ]
+  }
+ ]
+}

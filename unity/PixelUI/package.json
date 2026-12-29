@@ -1,0 +1,16 @@
+{
+  "name": "com.pixelcharacterlab.ui",
+  "version": "1.0.0",
+  "displayName": "Pixel UI",
+  "description": "Combat screen, dialogue window and settings for 2D pixel art games, made of parcel tags and stamps. Three looks each, chosen by the player in the settings from what you offer.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": { "com.unity.ugui": "2.0.0" },
+  "samples": [
+    {
+      "displayName": "Pier",
+      "description": "A fight, a conversation and the settings, played with the keyboard. Open Pier.unity and press Play.",
+      "path": "Samples~/Pier"
+    }
+  ]
+}
