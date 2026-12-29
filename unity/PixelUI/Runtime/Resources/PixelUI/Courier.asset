@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9cdbdb2a6adf04ead2fc6c6c5dd886, type: 3}
+  m_Name: Courier
+  m_EditorClassIdentifier: PixelUI::PixelUI.PixelPortrait
+  parts:
+  - {fileID: 2958633453698046757, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 5138108252017395036, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -398646775119182740, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 8178462868308324045, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 1551708820712602811, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 8078338052700557778, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -1223439544308053402, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -652322151189414082, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -9121407983141436526, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 4201176369751410504, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 5374334964963571130, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -5357517445997167745, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -1658659644929008986, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 7001268192060179501, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -9002918590607826268, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -5329733755570062223, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 4918191332529076553, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 7687239732896228164, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 849664288961134014, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -9143179695084164607, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -899454827195567819, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 3225287432467294846, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -4546879164293142738, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -3070756823237631086, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 3701835181650967623, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -6039953070173765267, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 7546489597828041509, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -5576259744320397916, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 8690509369777713256, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 1044173668770547154, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 1381969673005636838, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -2015147736781189687, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -1615494862158285320, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 3574199697241049430, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 726798768780295349, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 7029707262596891585, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 4149930208018980282, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 5488933147778305406, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -8926099334185002034, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 1356680025357497272, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -3682784204714239027, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 60175976431470621, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 1766199737888200351, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -7623346093852942341, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 6129980293589283421, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 3416321706554286528, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 6233715839392556338, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -7016161513964535982, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: -7221980220346353132, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 3352568078395548247, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 2898828839301198497, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 2853985982640853728, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  - {fileID: 7683301479085609575, guid: 5f15a899566ca7905bfe075911a8c1d2, type: 3}
+  size: {x: 200, y: 208}
+  margin: 8
+  breath: 200
+  looks:
+  - face: 0
+    eyes: open
+    brows: calm
+    mouth: shut
+    talk:
+    - talk
+    - shut
+    - talk
+    - wide
+    blush: 0
+    still: 0
+  - face: 1
+    eyes: open
+    brows: up
+    mouth: smile
+    talk:
+    - talk
+    - smile
+    - wide
+    - smile
+    blush: 0
+    still: 0
+  - face: 2
+    eyes: glad
+    brows: up
+    mouth: grin
+    talk:
+    - grin
+    - smile
+    blush: 1
+    still: 1
+  - face: 3
+    eyes: half
+    brows: one
+    mouth: sly
+    talk:
+    - talk
+    - sly
+    blush: 0
+    still: 0
+  - face: 4
+    eyes: open
+    brows: sad
+    mouth: wave
+    talk:
+    - talk
+    - flat
+    blush: 0
+    still: 0
+  - face: 5
+    eyes: half
+    brows: down
+    mouth: pout
+    talk:
+    - talk
+    - flat
+    - wide
+    - flat
+    blush: 0
+    still: 0
+  - face: 6
+    eyes: wide
+    brows: high
+    mouth: oh
+    talk:
+    - wide
+    - oh
+    blush: 0
+    still: 0
+  - face: 7
+    eyes: closed
+    brows: calm
+    mouth: shut
+    talk:
+    - talk
+    - shut
+    blush: 0
+    still: 1

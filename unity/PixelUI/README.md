@@ -4,7 +4,7 @@
 
 ![In the middle of a fight the settings are opened, the combat screen and the dialogue window are changed, and the fight goes on](Documentation~/settings.gif)
 
-A Unity package with the UI of a 2D pixel art game, made of parcel tags, stamps and twine: the **title**, a **combat screen**, a **dialogue window**, the **pause**, the **settings**, the **result** and a **leaderboard**. The combat screen and the dialogue window have three looks each. You decide in one asset which of them the player may choose from, and the player changes them in the settings, in the middle of the game.
+A Unity package with the UI of a 2D pixel art game, made of parcel tags, stamps and twine: the **title**, a **combat screen**, a **dialogue window** with moving **portraits**, the **pause**, the **settings**, the **result** and a **leaderboard**. The combat screen and the dialogue window have three looks each. You decide in one asset which of them the player may choose from, and the player changes them in the settings, in the middle of the game.
 
 | | Looks |
 |---|---|
@@ -29,6 +29,8 @@ To try it, open the **Samples** tab of the package, import **Pier**, open `Pier.
 |---|---|
 | `hud`, `dialogue`, `textSpeed` | What is set at first |
 | `huds`, `dialogues`, `textSpeeds` | What the player may choose from. **With fewer than two, the line is not in the settings** |
+| `portraits` | People stand beside the dialogue window |
+| `captain`, `courier` | Portraits of your own in their places. Empty: those of this package |
 | `clock`, `hints`, `shake` | `AskOn` / `AskOff`: the player decides, on or off at first. `AlwaysOn` / `AlwaysOff`: you decide |
 | `language` | Words of the settings, Korean or English |
 | `body`, `bold`, `small` | Other fonts than Galmuri |
@@ -63,7 +65,7 @@ public class UIExample : MonoBehaviour
 
     public IEnumerator Talk()
     {
-        ui.Dialogue.Say(PixelPerson.Captain, "Harbour Captain", "A delivery at this hour?"); while (ui.Dialogue.Busy) yield return null;
+        ui.Dialogue.Say(PixelPerson.Captain, "Harbour Captain", "A delivery at this hour?", PixelFace.Annoyed); while (ui.Dialogue.Busy) yield return null;
         ui.Dialogue.Ask("Show the parcel", "Go home"); while (ui.Dialogue.Busy) yield return null;
         Debug.Log(ui.Dialogue.Picked); ui.Dialogue.Close();
     }
@@ -87,9 +89,31 @@ They go to whatever lies on top. In the pause, Back picks the first line.
 - **A settings screen of your own:** set `PixelChoices.Hud`, `PixelChoices.Dialogue` and so on. It takes effect at once. `PixelChoices.Offered` and `PixelSettings.Label` give you the values and their names.
 - **Your camera's shake:** ask `PixelChoices.Shake` too.
 - **Big moves:** `Hud.Moves = new[] { new PixelMove("cross", "↔B") }`. Signs: `cross`, `veil`, `anchor`, `throw`, `whirl`, `dive`. Keys: letters, digits and ↔ ← → ↑ ↓.
-- **Portraits:** `Dialogue.Spoke`, `Dialogue.Speaker` and `Dialogue.Typing` say who talks and whether the mouth moves. The package draws no portraits.
+- **A sound for the letters:** `Dialogue.Typing` is true while they appear, and `Dialogue.Spoke` tells who begins.
 - **A game that renders into a small picture first:** give its camera to `drawnBy`.
 - **The parts alone:** every part is a sprite in `Runtime/Resources/PixelUI/parts.png`, with its borders set for a sliced Image.
+
+## Portraits
+
+![The captain looks annoyed, the courier worried. The player shows the parcel, both are startled, and then both smile](Documentation~/portraits.gif)
+
+Whoever talks comes in from the side. The mouth moves while letters appear and rests between words, the eyes blink, the hair sways, and the listener stands in the shade. You only say how somebody feels:
+
+```csharp
+IEnumerator Surprise()
+{
+    var talk = ui.Dialogue;
+    talk.Say(PixelPerson.Captain, "Harbour Captain", "Wait, this one is for me!", PixelFace.Startled);
+    talk.Look(PixelPerson.Courier, PixelFace.Startled);        // the listener, at the same moment
+    while (talk.Busy) yield return null;
+    talk.Leave(PixelPerson.Courier);                           // goes out; Close() ends it for both
+}
+```
+
+- **Feelings:** `Calm`, `Smile`, `Glad`, `Sly`, `Worried`, `Annoyed`, `Startled`, `Quiet` (eyes closed). Without one, `Say` means `Calm`. The face stays after the line.
+- **Somebody else:** Create > Pixel UI > **Portrait**. Cut the picture into sprites and drag them all to `parts`. `body` is enough to begin with. The other names are `eyes_open`, `eyes_half`, `eyes_closed`, `mouth_shut`, `mouth_talk`, `brows_calm`, `blush`, `behind` (does not breathe) and `lock0_0` to `lock0_4` (one lock of hair, from left to right). In `looks` you say which eyes, brows and mouths make a feeling.
+- **Where the parts go:** the pivot of every sprite is the upper left corner of the whole portrait, so it usually lies outside the sprite. `Runtime/Portraits` shows how. Drawing all parts at full size and in the same place works too: then every pivot is simply Top Left.
+- **Putting it in:** into `captain` or `courier` of the style, or during the game with `Dialogue.Portrait(PixelPerson.Courier, portrait)`. The left place is the captain's, the right one the courier's.
 
 ## Title, pause, result, leaderboard
 
@@ -129,6 +153,7 @@ void ShowBoard()
 ## What it cannot do
 
 - Always three stamps, two moons and at most three big moves.
+- Two portraits at most, one on each side. The side decides the colour of the window too.
 - No mouse or touch.
 - A receipt has at most six lines, and the leaderboard shows eight at once.
 - Below 640×360 screen pixels it does not fit.
@@ -139,7 +164,7 @@ void ShowBoard()
 
 With Unity 6000.3.13f1 on Windows:
 
-- **Against the drawings:** 720 pictures of a recorded fight, 216 of dialogue 12 of the settings and 14 of the menus. The settings were identical, and so were the menus, apart from an arrow that Unity adds under a long leaderboard. In a picture of the fight at most 123 of 230,400 dots differed, where a letter lies over a falling scrap, and in one of dialogue at most 80 of 129,600, while an underline grows. The numbers are the same in the Built-in pipeline and in URP 2D.
+- **Against the drawings:** 720 pictures of a recorded fight, 216 of dialogue, 480 of the portraits, 12 of the settings and 14 of the menus. The portraits and the settings were identical, and so were the menus, apart from an arrow that Unity adds under a long leaderboard. In a picture of the fight at most 123 of 230,400 dots differed, where a letter lies over a falling scrap, and in one of dialogue at most 80 of 129,600, while an underline grows. The numbers are the same in the Built-in pipeline and in URP 2D.
 - **In a built Windows game:** changing the looks while the game is paused, a screen of 1706×720, and that the choices are still there after a restart. The sample was played from the title to the leaderboard with simulated keys of the Input System 1.19.0, a Korean name included.
 - **Cost:** about 1 ms on the processor for a picture that changes. The combat screen changes at most 25 times a second.
 
@@ -147,4 +172,4 @@ Not checked: a real Korean keyboard, with either input system (the letters were 
 
 ## Licence
 
-Code and pictures: MIT. The font **Galmuri** by Lee Minseo is under the SIL Open Font License 1.1. Its licence is in `Runtime/Resources/PixelUI/Galmuri-LICENSE.txt` and must go with the font.
+Code and pictures: MIT. The image generator NovelAI drew the originals of the two portraits; a script turned them into pixels, and eyes, brows, mouths, hair strands and badges were drawn in code. The font **Galmuri** by Lee Minseo is under the SIL Open Font License 1.1. Its licence is in `Runtime/Resources/PixelUI/Galmuri-LICENSE.txt` and must go with the font.

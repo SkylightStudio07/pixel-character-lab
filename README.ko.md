@@ -398,7 +398,7 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 | `.claude/skills/pixel-action/` | 모델이 따르는 작업 지침과 지금까지의 수정 기록 |
 | `play/` | 게임을 고르는 화면, 우산 배달부 스테이지와 소리와 그것을 묶는 스크립트, 그리고 `play/captain/`의 항구 경비대장 |
 | `unity/PixelLight/` | 도트 맵용 [유니티 패키지](unity/PixelLight/README.ko.md): 계단식 빛, 벽 그림자, 띠로 끊긴 번짐 |
-| `unity/PixelUI/` | 소포 꼬리표로 만든 제목, 전투 화면, 대화창, 일시정지, 환경설정, 결과, 순위표를 담은 [유니티 패키지](unity/PixelUI/README.ko.md): 전투 화면과 대화창은 모양이 세 가지씩 있고, 플레이어가 무엇을 고를 수 있는지 미리 정한다 |
+| `unity/PixelUI/` | 소포 꼬리표로 만든 제목, 전투 화면, 움직이는 포트레잇이 붙은 대화창, 일시정지, 환경설정, 결과, 순위표를 담은 [유니티 패키지](unity/PixelUI/README.ko.md): 전투 화면과 대화창은 모양이 세 가지씩 있고, 플레이어가 무엇을 고를 수 있는지 미리 정한다 |
 | `docs/` | 이 페이지의 그림과 첫 실험 기록 |
 
 `characters/`의 나머지 폴더는 시험용 캐릭터입니다.

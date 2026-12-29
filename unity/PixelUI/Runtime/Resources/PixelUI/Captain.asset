@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9cdbdb2a6adf04ead2fc6c6c5dd886, type: 3}
+  m_Name: Captain
+  m_EditorClassIdentifier: PixelUI::PixelUI.PixelPortrait
+  parts:
+  - {fileID: 8445116169629305025, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 3312556091161888527, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -1318399642912915410, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -9030205712379895500, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -2303337821032285079, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -4134981885781074748, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -4750113569277619787, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 5008778215495247922, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 4215330682223086563, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -594318396294810879, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 3901560133444176265, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -7851959527430969110, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 640576049650000141, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -1721203971095356062, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 6951827013802621506, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 4514918155260038036, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -1966697965482561027, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -2444186193659665204, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -6478616207656012457, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -7379402732228521692, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -1121553754362487294, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 3850110309759971525, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 2253462933470767785, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 1344568424482219532, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -5916596558138353337, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 1197768804393616653, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -3339912018957618209, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 255155975587583885, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -836789172242164826, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -7375728406058516844, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -4729750345452764482, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 7905233697289555890, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -6674244859753620488, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 369773749006058467, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 8033584389294594981, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 7293088125987138477, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -1259862393181715157, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 1795466926860454063, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 9197831948563244652, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 1554669041391722609, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 1623420740608901606, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: -3607258063406954610, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  - {fileID: 9010370960300602685, guid: 25af215b0a41cfb05d445ea6d6496184, type: 3}
+  size: {x: 216, y: 208}
+  margin: 3
+  breath: 200
+  looks:
+  - face: 0
+    eyes: open
+    brows: calm
+    mouth: shut
+    talk:
+    - talk
+    - shut
+    - talk
+    - wide
+    blush: 0
+    still: 0
+  - face: 1
+    eyes: open
+    brows: up
+    mouth: smile
+    talk:
+    - talk
+    - smile
+    - wide
+    - smile
+    blush: 0
+    still: 0
+  - face: 2
+    eyes: glad
+    brows: up
+    mouth: grin
+    talk:
+    - grin
+    - smile
+    blush: 1
+    still: 1
+  - face: 3
+    eyes: open
+    brows: one
+    mouth: smile
+    talk:
+    - talk
+    - smile
+    - talk
+    - smile
+    blush: 0
+    still: 0
+  - face: 4
+    eyes: open
+    brows: sad
+    mouth: frown
+    talk:
+    - talk
+    - frown
+    - talk
+    - shut
+    blush: 0
+    still: 0
+  - face: 5
+    eyes: half
+    brows: down
+    mouth: flat
+    talk:
+    - talk
+    - flat
+    blush: 0
+    still: 0
+  - face: 6
+    eyes: wide
+    brows: high
+    mouth: oh
+    talk:
+    - wide
+    - oh
+    blush: 0
+    still: 0
+  - face: 7
+    eyes: closed
+    brows: soft
+    mouth: shut
+    talk:
+    - talk
+    - shut
+    blush: 0
+    still: 1

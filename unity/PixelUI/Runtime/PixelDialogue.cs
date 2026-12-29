@@ -41,24 +41,31 @@ namespace PixelUI
         static readonly int[] NameDrop = { 0, -9, -4, 1, 0 }, FromSide = { 60, 18, -3, 0 }, FromBelow = { 8, 3, -1, 0 };
         readonly PixelScreen ui; readonly Pen pen; bool dirty = true, enter; int W, H, age, time, optionAge, chosenAge = -1, shown; double letters; Line now, old; string[] options; int selected;
 
-        internal PixelDialogue(PixelScreen ui, Pen pen) { this.ui = ui; this.pen = pen; }
+        readonly Bust[] busts; int chat;
+        internal PixelDialogue(PixelScreen ui, Pen pen, Bust[] busts = null) { this.ui = ui; this.pen = pen; this.busts = busts ?? new Bust[0]; }
 
         public bool IsOpen => now != null;
         /// <summary>True until the player has gone on after the line, or has picked an answer.</summary>
         public bool Busy { get; private set; }
         /// <summary>The answer that was picked, counted from 0.</summary>
         public int Picked { get; private set; } = -1;
-        /// <summary>Letters still appear. For the mouth of a portrait and for the sound of typing.</summary>
+        /// <summary>Letters still appear. For the sound of typing.</summary>
         public bool Typing => now != null && shown < PageLength;
         public PixelPerson Speaker => now?.who ?? default;
-        /// <summary>A person starts a line. For portraits: light this one, dim the other.</summary>
+        /// <summary>A person starts a line.</summary>
         public event Action<PixelPerson> Spoke;
 
-        /// <summary>A line. More than two rows are shown one page after the other.</summary>
-        public void Say(PixelPerson who, string name, string text)
+        /// <summary>A line. More than two rows are shown one page after the other. face: how the portrait looks while it says so, and afterwards.</summary>
+        public void Say(PixelPerson who, string name, string text, PixelFace face = PixelFace.Calm)
         {
-            enter = now == null || now.who != who; old = enter ? now : null; now = new Line { who = who, name = name, text = text }; options = null; chosenAge = -1; age = 0; shown = 0; letters = 0; Busy = true; Picked = -1; dirty = true; Spoke?.Invoke(who);
+            enter = now == null || now.who != who; old = enter ? now : null; now = new Line { who = who, name = name, text = text }; options = null; chosenAge = -1; age = 0; shown = 0; letters = 0; Busy = true; Picked = -1; dirty = true; chat = 0; if (busts.Length > 0) busts[(int)who].Feel(face, true); Spoke?.Invoke(who);
         }
+        /// <summary>Changes a portrait, also while the other one talks. A person who is not there yet comes in; before the first line, both come in together.</summary>
+        public void Look(PixelPerson who, PixelFace face) { if (busts.Length > 0) busts[(int)who].Feel(face, now != null && now.who == who); }
+        /// <summary>The portrait goes out at its side.</summary>
+        public void Leave(PixelPerson who) { if (busts.Length > 0) busts[(int)who].Leave(); }
+        /// <summary>Somebody else stands at this side from now on. Null: the portrait of the style again.</summary>
+        public void Portrait(PixelPerson side, PixelPortrait portrait) { if (busts.Length > 0) busts[(int)side].Give(portrait); }
         /// <summary>Answers to the line that stands there now.</summary>
         public void Ask(params string[] answers) { if (now == null) throw new InvalidOperationException("Pixel UI: Say a line before you Ask"); options = answers; selected = 0; optionAge = 0; chosenAge = -1; Busy = true; Picked = -1; dirty = true; }
         /// <summary>The key that goes on: finishes the letters, turns the page, picks the answer, or ends the line.</summary>
@@ -72,15 +79,29 @@ namespace PixelUI
         }
         /// <summary>Up (-1) or down (1) among the answers.</summary>
         public void Move(int by) { if (options == null || chosenAge >= 0) return; selected = (selected + by % options.Length + options.Length) % options.Length; dirty = true; }
-        public void Close() { now = old = null; options = null; Busy = false; dirty = true; }
+        public void Close() { now = old = null; options = null; Busy = false; dirty = true; foreach (var b in busts) b.Gone(); }
 
         int PageLength { get { if (now.rows == null) return now.text.Length; int n = 0; for (int i = now.page * Rows; i < Math.Min(now.rows.Count, (now.page + 1) * Rows); i++) n += now.rows[i].Length; return n; } }
         internal void Touch() { dirty = true; }
+        /// <summary>Counts up while a mouth has something to say, -1 in the gaps between words and at the end.</summary>
+        int Talk
+        {
+            get
+            {
+                if (chat > 0) return age / 3; if (!Typing || shown < 1 || options != null) return -1; int i = shown - 1; string s = now.text;
+                if (now.rows != null) for (int r = now.page * Rows; r < now.rows.Count; r++) { s = now.rows[r]; if (i < s.Length) break; i -= s.Length; }
+                return i < s.Length && " .…,!?".IndexOf(s[i]) < 0 ? age / 3 : -1;
+            }
+        }
         internal void Step()
         {
-            time++; if (now == null) return; age++; dirty = true; optionAge++;
+            if (now != null) { Letters(); for (int i = 0; i < busts.Length; i++) busts[i].Step((int)now.who == i, Talk); if (chat > 0) chat--; } else time++;
+        }
+        void Letters()
+        {
+            time++; age++; dirty = true; optionAge++;
             if (chosenAge >= 0 && ++chosenAge >= Blink) { Picked = selected; options = null; chosenAge = -1; Busy = false; }
-            if (age < (enter ? Lead : 1) || !Typing) return; var s = PixelChoices.TextSpeed; if (s == TextSpeed.AtOnce) { shown = PageLength; return; }
+            if (age < (enter ? Lead : 1) || !Typing) return; var s = PixelChoices.TextSpeed; if (s == TextSpeed.AtOnce) { shown = PageLength; chat = Math.Max(4, Math.Min(24, shown / 2)); return; }
             int at = Math.Min(shown, now.text.Length - 1); bool wide = now.text.Length > 0 && now.text[at] >= 0x1100; letters += (s == TextSpeed.Slow ? 1 / 3.0 : s == TextSpeed.Normal ? .5 : 1) * (wide ? 1 : 2); shown = Math.Min(PageLength, (int)letters);
         }
 
@@ -105,6 +126,7 @@ namespace PixelUI
         // ---------------------------------------------------------------- pictures
         internal void Draw(int width, int height, bool show = true)
         {
+            for (int i = 0; i < busts.Length; i++) busts[i].Draw(width, height - 58, height - (PixelChoices.Dialogue == DialogueWindow.ParcelTag ? 58 : 70), show && now != null, ui.Covered);
             if (!dirty && W == width && H == height && show == visible) return; visible = show; bool resized = W != width; W = width; H = height; dirty = false; pen.Begin();
             if (now != null && show)
             {

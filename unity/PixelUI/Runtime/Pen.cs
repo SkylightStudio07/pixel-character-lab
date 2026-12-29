@@ -37,12 +37,14 @@ namespace PixelUI
     {
         struct Quad { public float x, y, w, h, u, v, uw, vh; public Color32 c; }
         readonly List<Quad> quads = new List<Quad>(256);
-        public override Texture mainTexture => Sheet.Texture;
+        /// <summary>Another picture than the sheet of the UI: a portrait.</summary>
+        public Texture2D sheet;
+        public override Texture mainTexture => sheet ? sheet : Sheet.Texture;
         public int Count => quads.Count;
         public void Clear() => quads.Clear();
         public void Add(int x, int y, int w, int h, float sx, float sy, float sw, float sh, Color32 c)
         {
-            if (w <= 0 || h <= 0) return; var t = Sheet.Texture; float W = t.width, H = t.height;
+            if (w <= 0 || h <= 0) return; var t = mainTexture; float W = t.width, H = t.height;
             quads.Add(new Quad { x = x, y = -y, w = w, h = h, u = sx / W, v = 1 - sy / H, uw = sw / W, vh = sh / H, c = c });
         }
         protected override void OnPopulateMesh(VertexHelper vh)
@@ -113,6 +115,7 @@ namespace PixelUI
             }
         }
         public const int BodyAscent = 15, SmallAscent = 12;
+        public static PixelPainter Painter(Transform parent, string name) { var p = Make(parent, name).gameObject.AddComponent<PixelPainter>(); p.raycastTarget = false; return p; }
         static RectTransform Make(Transform parent, string name)
         {
             var r = (RectTransform)new GameObject(name, typeof(RectTransform)) { hideFlags = HideFlags.DontSave, layer = parent.gameObject.layer }.transform;

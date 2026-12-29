@@ -66,11 +66,13 @@ namespace PixelUI.Samples
         IEnumerator Talk()
         {
             string captain = Korean ? "항구 경비대장" : "Harbour Captain", courier = Korean ? "우산 배달부" : "Umbrella Courier"; var d = ui.Dialogue;
-            d.Say(PixelPerson.Captain, captain, Korean ? "이 시간에 배달이야? 부두는 벌써 닫았는데." : "A delivery at this hour? The pier's already closed."); while (d.Busy) yield return null;
-            d.Say(PixelPerson.Courier, courier, Korean ? "급한 소포인데 어쩌죠..." : "It's an urgent one. What do I do?"); while (d.Busy) yield return null;
+            d.Say(PixelPerson.Captain, captain, Korean ? "이 시간에 배달이야? 부두는 벌써 닫았는데." : "A delivery at this hour? The pier's already closed.", PixelFace.Annoyed); while (d.Busy) yield return null;
+            d.Say(PixelPerson.Courier, courier, Korean ? "급한 소포인데 어쩌죠..." : "It's an urgent one. What do I do?", PixelFace.Worried); d.Look(PixelPerson.Captain, PixelFace.Calm); while (d.Busy) yield return null;
             if (Korean) d.Ask("소포를 보여 준다", "다른 길을 묻는다", "그냥 돌아간다"); else d.Ask("Show the parcel", "Ask for another way", "Go home"); while (d.Busy) yield return null;
-            string[] say = Korean ? new[] { "정말 급한 거네. 불 켜 둘 테니까 다녀와.", "저쪽 길은 물에 잠겼어. 이쪽으로 와.", "그래. 발밑 조심하고." } : new[] { "That is urgent. Go on, I'll leave the light on.", "The road over there is flooded. Come this way.", "All right. Watch your step." };
-            d.Say(PixelPerson.Captain, captain, say[d.Picked]); while (d.Busy) yield return null;
+            string[] say = Korean ? new[] { "잠깐, 이거 내 앞으로 온 소포잖아!", "저쪽 길은 물에 잠겼어. 이쪽으로 와.", "그래. 발밑 조심하고." } : new[] { "Wait, this one is for me!", "The road over there is flooded. Come this way.", "All right. Watch your step." };
+            string[] answer = Korean ? new[] { "네? 그럼 배달 끝났네요!", "고맙습니다!", "네, 안녕히 계세요." } : new[] { "Really? Then I'm done for today!", "Thank you!", "I will. Good night." }; int i = d.Picked;
+            d.Say(PixelPerson.Captain, captain, say[i], new[] { PixelFace.Startled, PixelFace.Smile, PixelFace.Quiet }[i]); while (d.Busy) yield return null;
+            d.Say(PixelPerson.Courier, courier, answer[i], new[] { PixelFace.Glad, PixelFace.Glad, PixelFace.Smile }[i]); d.Look(PixelPerson.Captain, PixelFace.Sly); while (d.Busy) yield return null;
             d.Close(); talk = null;
         }
 

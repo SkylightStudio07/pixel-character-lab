@@ -18,6 +18,9 @@ MonoBehaviour:
   dialogues: 000000000100000002000000
   textSpeed: 1
   textSpeeds: 00000000010000000200000003000000
+  portraits: 1
+  captain: {fileID: 0}
+  courier: {fileID: 0}
   clock: 0
   hints: 0
   shake: 0

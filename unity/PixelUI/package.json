@@ -1,8 +1,8 @@
 {
   "name": "com.pixelcharacterlab.ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "Pixel UI",
-  "description": "Title, combat screen, dialogue window, pause, settings, result and leaderboard for 2D pixel art games, made of parcel tags and stamps. Three looks of the combat screen and the dialogue window, chosen by the player in the settings from what you offer.",
+  "description": "Title, combat screen, dialogue window with portraits, pause, settings, result and leaderboard for 2D pixel art games, made of parcel tags and stamps. Three looks of the combat screen and the dialogue window, chosen by the player in the settings from what you offer.",
   "unity": "6000.0",
   "license": "MIT",
   "dependencies": { "com.unity.ugui": "2.0.0" },

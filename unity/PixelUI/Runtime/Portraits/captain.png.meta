@@ -1,0 +1,1235 @@
+fileFormatVersion: 2
+guid: 25af215b0a41cfb05d445ea6d6496184
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8445116169629305025
+    second: behind
+  - first:
+      213: 3312556091161888527
+    second: blush
+  - first:
+      213: -1318399642912915410
+    second: body
+  - first:
+      213: -9030205712379895500
+    second: brows_calm
+  - first:
+      213: -2303337821032285079
+    second: brows_down
+  - first:
+      213: -4134981885781074748
+    second: brows_high
+  - first:
+      213: -4750113569277619787
+    second: brows_one
+  - first:
+      213: 5008778215495247922
+    second: brows_sad
+  - first:
+      213: 4215330682223086563
+    second: brows_soft
+  - first:
+      213: -594318396294810879
+    second: brows_up
+  - first:
+      213: 3901560133444176265
+    second: eyes_closed
+  - first:
+      213: -7851959527430969110
+    second: eyes_glad
+  - first:
+      213: 640576049650000141
+    second: eyes_half
+  - first:
+      213: -1721203971095356062
+    second: eyes_open
+  - first:
+      213: 6951827013802621506
+    second: eyes_wide
+  - first:
+      213: 4514918155260038036
+    second: lock0_0
+  - first:
+      213: -1966697965482561027
+    second: lock0_1
+  - first:
+      213: -2444186193659665204
+    second: lock0_2
+  - first:
+      213: -6478616207656012457
+    second: lock0_3
+  - first:
+      213: -7379402732228521692
+    second: lock0_4
+  - first:
+      213: -1121553754362487294
+    second: lock1_0
+  - first:
+      213: 3850110309759971525
+    second: lock1_1
+  - first:
+      213: 2253462933470767785
+    second: lock1_2
+  - first:
+      213: 1344568424482219532
+    second: lock1_3
+  - first:
+      213: -5916596558138353337
+    second: lock1_4
+  - first:
+      213: 1197768804393616653
+    second: lock2_0
+  - first:
+      213: -3339912018957618209
+    second: lock2_1
+  - first:
+      213: 255155975587583885
+    second: lock2_2
+  - first:
+      213: -836789172242164826
+    second: lock2_3
+  - first:
+      213: -7375728406058516844
+    second: lock2_4
+  - first:
+      213: -4729750345452764482
+    second: lock3_0
+  - first:
+      213: 7905233697289555890
+    second: lock3_1
+  - first:
+      213: -6674244859753620488
+    second: lock3_2
+  - first:
+      213: 369773749006058467
+    second: lock3_3
+  - first:
+      213: 8033584389294594981
+    second: lock3_4
+  - first:
+      213: 7293088125987138477
+    second: mouth_flat
+  - first:
+      213: -1259862393181715157
+    second: mouth_frown
+  - first:
+      213: 1795466926860454063
+    second: mouth_grin
+  - first:
+      213: 9197831948563244652
+    second: mouth_oh
+  - first:
+      213: 1554669041391722609
+    second: mouth_shut
+  - first:
+      213: 1623420740608901606
+    second: mouth_smile
+  - first:
+      213: -3607258063406954610
+    second: mouth_talk
+  - first:
+      213: 9010370960300602685
+    second: mouth_wide
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0, y: 1}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: behind
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 92
+        width: 65
+        height: 171
+      alignment: 9
+      pivot: {x: -2.184615, y: 1.011696}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d4cabc25cdcc0ca1412c5d8f976ca1
+      internalID: 8445116169629305025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blush
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 8
+        width: 47
+        height: 4
+      alignment: 9
+      pivot: {x: -1.489362, y: 28.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d74c88cc03fd09efa65c70f4c096587
+      internalID: 3312556091161888527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: body
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 62
+        width: 156
+        height: 201
+      alignment: 9
+      pivot: {x: -0.04487179, y: 1.034826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3114bdb846d3942eb768168019e3ae04
+      internalID: -1318399642912915410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: brows_calm
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 7
+        width: 58
+        height: 5
+      alignment: 9
+      pivot: {x: -1.155172, y: 18}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b73d3870a2a88bf2f5282962fd1efbe
+      internalID: -9030205712379895500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: brows_down
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 5
+        width: 59
+        height: 7
+      alignment: 9
+      pivot: {x: -1.135593, y: 13}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f661ad001d60ddc4802b180279c1c4
+      internalID: -2303337821032285079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: brows_high
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 7
+        width: 57
+        height: 5
+      alignment: 9
+      pivot: {x: -1.175439, y: 17.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf03ce4976eaccf603633bd862d245c
+      internalID: -4134981885781074748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: brows_one
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 51
+        width: 58
+        height: 10
+      alignment: 9
+      pivot: {x: -1.155172, y: 9.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d77e43471774680ce9fe5d1adb9005ce
+      internalID: -4750113569277619787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: brows_sad
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 51
+        width: 56
+        height: 10
+      alignment: 9
+      pivot: {x: -1.196429, y: 9.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d514318c45fa906f3e7678e18e12f4
+      internalID: 5008778215495247922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: brows_soft
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 53
+        width: 57
+        height: 8
+      alignment: 9
+      pivot: {x: -1.192982, y: 11.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3897c307dc62ca0816ff8cfa4593646
+      internalID: 4215330682223086563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: brows_up
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 7
+        width: 57
+        height: 5
+      alignment: 9
+      pivot: {x: -1.175439, y: 17.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee1a1408726dca0638b17624d31bf31
+      internalID: -594318396294810879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eyes_closed
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 53
+        width: 63
+        height: 8
+      alignment: 9
+      pivot: {x: -1.015873, y: 13.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e999bc74e876a21b828dd4c095cc804
+      internalID: 3901560133444176265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eyes_glad
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 4
+        width: 63
+        height: 8
+      alignment: 9
+      pivot: {x: -1.015873, y: 12.75}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91f2a76beed22dc766b8ab77c48f51b
+      internalID: -7851959527430969110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eyes_half
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 45
+        width: 63
+        height: 16
+      alignment: 9
+      pivot: {x: -1.015873, y: 6.6875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79505fd04a292c7abadf0f6b62ce0c1
+      internalID: 640576049650000141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eyes_open
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 44
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: -1.015873, y: 6.294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e367b05475fb6bad0a221e7e7538f5
+      internalID: -1721203971095356062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eyes_wide
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 44
+        width: 63
+        height: 17
+      alignment: 9
+      pivot: {x: -1.015873, y: 6.294118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6aad3dc564b2ac2a83cbb282ecd0cc
+      internalID: 6951827013802621506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock0_0
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 215
+        width: 16
+        height: 48
+      alignment: 9
+      pivot: {x: -1.375, y: 3.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0fc308f905cfae71af81cb16738d1e8
+      internalID: 4514918155260038036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock0_1
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 215
+        width: 15
+        height: 48
+      alignment: 9
+      pivot: {x: -1.533333, y: 3.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042f7ab18858d5db4188702eb5aa6374
+      internalID: -1966697965482561027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock0_2
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 215
+        width: 14
+        height: 48
+      alignment: 9
+      pivot: {x: -1.714286, y: 3.333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947d329b40bf9c227796ca676509e14e
+      internalID: -2444186193659665204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock0_3
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 214
+        width: 14
+        height: 49
+      alignment: 9
+      pivot: {x: -1.714286, y: 3.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a937b10eba7bfe129a36c345a916f0a4
+      internalID: -6478616207656012457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock0_4
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 214
+        width: 13
+        height: 49
+      alignment: 9
+      pivot: {x: -1.923077, y: 3.285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481260271a43cb7c03d14c029212489f
+      internalID: -7379402732228521692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock1_0
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 215
+        width: 21
+        height: 48
+      alignment: 9
+      pivot: {x: -0.7619048, y: 3.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3b272027aecf31d9e6bd7808ad38de
+      internalID: -1121553754362487294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock1_1
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 215
+        width: 20
+        height: 48
+      alignment: 9
+      pivot: {x: -0.85, y: 3.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b948d3c20408a2847660d0e4532a8c7
+      internalID: 3850110309759971525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock1_2
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 215
+        width: 19
+        height: 48
+      alignment: 9
+      pivot: {x: -0.9473684, y: 3.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d30d1280a5fbf1d8002d8ca04c5fe0
+      internalID: 2253462933470767785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock1_3
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 215
+        width: 18
+        height: 48
+      alignment: 9
+      pivot: {x: -1.055556, y: 3.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fde88f42b2d5e14ef1d656e4d0dd6cc
+      internalID: 1344568424482219532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock1_4
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 13
+        width: 17
+        height: 48
+      alignment: 9
+      pivot: {x: -1.176471, y: 3.458333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1eafb379f9ba1fa0eaba6a32d374e30
+      internalID: -5916596558138353337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock2_0
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 206
+        width: 6
+        height: 57
+      alignment: 9
+      pivot: {x: -23.16667, y: 2.684211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67384791b1dd19d9caf9c1766194b345
+      internalID: 1197768804393616653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock2_1
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 206
+        width: 7
+        height: 57
+      alignment: 9
+      pivot: {x: -19.85714, y: 2.684211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b40a25d173381f4b4b5c262bf7e86f
+      internalID: -3339912018957618209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock2_2
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 206
+        width: 8
+        height: 57
+      alignment: 9
+      pivot: {x: -17.375, y: 2.684211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89d64df20cef5a28abe5d28336c14bc
+      internalID: 255155975587583885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock2_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 206
+        width: 9
+        height: 57
+      alignment: 9
+      pivot: {x: -15.44444, y: 2.684211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c379430e5fa98787a5da04673832e3
+      internalID: -836789172242164826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock2_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 206
+        width: 10
+        height: 57
+      alignment: 9
+      pivot: {x: -13.9, y: 2.684211}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5779ffe7d807656ae1fac653595a7357
+      internalID: -7375728406058516844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock3_0
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 202
+        width: 12
+        height: 61
+      alignment: 9
+      pivot: {x: -11.41667, y: 2.639344}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d433dcac3814ede3e3fb0e6e0c97d57
+      internalID: -4729750345452764482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock3_1
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 202
+        width: 13
+        height: 61
+      alignment: 9
+      pivot: {x: -10.53846, y: 2.639344}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a066c1090d6263d0288de1d653a05a
+      internalID: 7905233697289555890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock3_2
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 203
+        width: 13
+        height: 60
+      alignment: 9
+      pivot: {x: -10.53846, y: 2.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f745dbb20c59fe84ba5d705154ed9e
+      internalID: -6674244859753620488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock3_3
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 203
+        width: 14
+        height: 60
+      alignment: 9
+      pivot: {x: -9.785714, y: 2.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e48ed88cb44603fd32fa2851ab1f02
+      internalID: 369773749006058467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lock3_4
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 203
+        width: 15
+        height: 60
+      alignment: 9
+      pivot: {x: -9.133333, y: 2.666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdcef45928189a9c26088092be3c4cc0
+      internalID: 8033584389294594981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_flat
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 10
+        width: 11
+        height: 2
+      alignment: 9
+      pivot: {x: -8.181818, y: 62.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4578909fc7604c5ba5c0c5f96a3f5f6
+      internalID: 7293088125987138477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_frown
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 9
+        width: 10
+        height: 3
+      alignment: 9
+      pivot: {x: -9.1, y: 41.66667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f28d72bb976ea61b26a576fd81f648
+      internalID: -1259862393181715157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_grin
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 5
+        width: 15
+        height: 7
+      alignment: 9
+      pivot: {x: -5.8, y: 18.14286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5b3c1d7eff468ea86a70550792f719
+      internalID: 1795466926860454063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_oh
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 7
+        width: 6
+        height: 5
+      alignment: 9
+      pivot: {x: -15.33333, y: 25.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9e12deca5d923541061fd98989f72a
+      internalID: 9197831948563244652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_shut
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 10
+        width: 12
+        height: 2
+      alignment: 9
+      pivot: {x: -7.5, y: 62}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c99824b3547c48829d2d91dadf8963
+      internalID: 1554669041391722609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_smile
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 9
+        width: 16
+        height: 3
+      alignment: 9
+      pivot: {x: -5.375, y: 41}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e15b2d1696ac4c1534c10512b564df0
+      internalID: 1623420740608901606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_talk
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 8
+        width: 11
+        height: 4
+      alignment: 9
+      pivot: {x: -8.181818, y: 31.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3970fec6dcdc08c6adeddfa83aa9e7
+      internalID: -3607258063406954610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouth_wide
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 5
+        width: 11
+        height: 7
+      alignment: 9
+      pivot: {x: -8.181818, y: 18.28571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16d8c205edc35f25fb3847d2adc2f59
+      internalID: 9010370960300602685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2dfcad1db5103bc911b13d6f693e2373
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      behind: 8445116169629305025
+      blush: 3312556091161888527
+      body: -1318399642912915410
+      brows_calm: -9030205712379895500
+      brows_down: -2303337821032285079
+      brows_high: -4134981885781074748
+      brows_one: -4750113569277619787
+      brows_sad: 5008778215495247922
+      brows_soft: 4215330682223086563
+      brows_up: -594318396294810879
+      eyes_closed: 3901560133444176265
+      eyes_glad: -7851959527430969110
+      eyes_half: 640576049650000141
+      eyes_open: -1721203971095356062
+      eyes_wide: 6951827013802621506
+      lock0_0: 4514918155260038036
+      lock0_1: -1966697965482561027
+      lock0_2: -2444186193659665204
+      lock0_3: -6478616207656012457
+      lock0_4: -7379402732228521692
+      lock1_0: -1121553754362487294
+      lock1_1: 3850110309759971525
+      lock1_2: 2253462933470767785
+      lock1_3: 1344568424482219532
+      lock1_4: -5916596558138353337
+      lock2_0: 1197768804393616653
+      lock2_1: -3339912018957618209
+      lock2_2: 255155975587583885
+      lock2_3: -836789172242164826
+      lock2_4: -7375728406058516844
+      lock3_0: -4729750345452764482
+      lock3_1: 7905233697289555890
+      lock3_2: -6674244859753620488
+      lock3_3: 369773749006058467
+      lock3_4: 8033584389294594981
+      mouth_flat: 7293088125987138477
+      mouth_frown: -1259862393181715157
+      mouth_grin: 1795466926860454063
+      mouth_oh: 9197831948563244652
+      mouth_shut: 1554669041391722609
+      mouth_smile: 1623420740608901606
+      mouth_talk: -3607258063406954610
+      mouth_wide: 9010370960300602685
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

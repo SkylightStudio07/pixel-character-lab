@@ -27,6 +27,9 @@ namespace PixelUI
         [Tooltip("What the player may choose from")] public DialogueWindow[] dialogues = { DialogueWindow.ParcelTag, DialogueWindow.ShipLamps, DialogueWindow.RainLedge };
         [Tooltip("Set at first")] public TextSpeed textSpeed = TextSpeed.Normal;
         [Tooltip("What the player may choose from")] public TextSpeed[] textSpeeds = { TextSpeed.Slow, TextSpeed.Normal, TextSpeed.Fast, TextSpeed.AtOnce };
+        [Tooltip("People stand beside the dialogue window")] public bool portraits = true;
+        [Tooltip("Empty: the one of this package")] public PixelPortrait captain;
+        [Tooltip("Empty: the one of this package")] public PixelPortrait courier;
         [Header("Switches")]
         public Offer clock = Offer.AskOn;
         [Tooltip("The small tags that explain a key")] public Offer hints = Offer.AskOn;

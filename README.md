@@ -398,7 +398,7 @@ Neither has an outline, a mouth or a nose. The Harbour Captain is drawn in small
 | `.claude/skills/pixel-action/` | the instructions the model works from, with every correction so far |
 | `play/` | the page to pick a game, the courier stage with its sounds and the scripts that pack both, and Harbour Captain in `play/captain/` |
 | `unity/PixelLight/` | a [Unity package](unity/PixelLight/README.md) for pixel art maps: light in steps, shadows of walls, glow in rings |
-| `unity/PixelUI/` | a [Unity package](unity/PixelUI/README.md) with the whole UI made of parcel tags: title, combat screen, dialogue window, pause, settings, result and leaderboard. The combat screen and the dialogue window have three looks each, and you decide which ones the player may choose |
+| `unity/PixelUI/` | a [Unity package](unity/PixelUI/README.md) with the whole UI made of parcel tags: title, combat screen, dialogue window with moving portraits, pause, settings, result and leaderboard. The combat screen and the dialogue window have three looks each, and you decide which ones the player may choose |
 | `docs/` | pictures for this page and notes on the first experiment |
 
 The other folders in `characters/` hold test characters.
