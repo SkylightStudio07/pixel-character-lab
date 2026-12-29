@@ -6,6 +6,42 @@ TextureImporter:
       213: 1563899416312178380
     second: arrow
   - first:
+      213: -6063089927208834583
+    second: big_0
+  - first:
+      213: 4343928487349991343
+    second: big_1
+  - first:
+      213: 672751859732948842
+    second: big_2
+  - first:
+      213: 1490224262730310012
+    second: big_3
+  - first:
+      213: 5639167761438239170
+    second: big_4
+  - first:
+      213: -2163716194179245341
+    second: big_5
+  - first:
+      213: 3048394776104991551
+    second: big_6
+  - first:
+      213: 9206046438156280399
+    second: big_7
+  - first:
+      213: -3846010191776642339
+    second: big_8
+  - first:
+      213: 8401611559859769996
+    second: big_9
+  - first:
+      213: 2115104375053405451
+    second: big_colon
+  - first:
+      213: 3259709876797005404
+    second: big_dot
+  - first:
       213: 2499566078714704446
     second: bosscard_off
   - first:
@@ -159,6 +195,9 @@ TextureImporter:
       213: -190371750465338380
     second: gap
   - first:
+      213: -1113179308992936691
+    second: gap_paper
+  - first:
       213: 7335936475814764478
     second: glyph_0
   - first:
@@ -282,6 +321,9 @@ TextureImporter:
       213: 4732846269372178903
     second: glyph_up
   - first:
+      213: -2663405628309525209
+    second: glyph_updown
+  - first:
       213: 7938928343365182724
     second: half_C_0_0
   - first:
@@ -402,6 +444,9 @@ TextureImporter:
       213: 8308751833791758164
     second: label_C
   - first:
+      213: 7713719252868882636
+    second: label_S
+  - first:
       213: 1796530293462841513
     second: label_U
   - first:
@@ -497,6 +542,18 @@ TextureImporter:
   - first:
       213: 6441780728509629978
     second: ledge_splash_2
+  - first:
+      213: -2499138329287249661
+    second: logo_en_C
+  - first:
+      213: 1289080086553997098
+    second: logo_en_U
+  - first:
+      213: 4453571380739876129
+    second: logo_ko_C
+  - first:
+      213: 4009364522473596882
+    second: logo_ko_U
   - first:
       213: 3556635678592745773
     second: main_C
@@ -594,6 +651,15 @@ TextureImporter:
       213: -5881422345775114988
     second: rag_23
   - first:
+      213: 2041746763552701602
+    second: rank_0
+  - first:
+      213: -6088406217047418786
+    second: rank_1
+  - first:
+      213: 6126977077365165307
+    second: rank_2
+  - first:
       213: -609152252174262715
     second: ring_off
   - first:
@@ -608,6 +674,15 @@ TextureImporter:
   - first:
       213: 3683499450606346266
     second: row_on
+  - first:
+      213: -2176906179654239374
+    second: sealround
+  - first:
+      213: 3794097309703338792
+    second: sealsquare
+  - first:
+      213: -7727589918939521952
+    second: sheet
   - first:
       213: 1133409114631402802
     second: skillcard_C
@@ -653,6 +728,12 @@ TextureImporter:
   - first:
       213: -9175279056978553594
     second: skilltag_white
+  - first:
+      213: 5476649264779511740
+    second: slip
+  - first:
+      213: 5610317997733708529
+    second: slip_lost
   - first:
       213: 2579587746941057489
     second: stamp_C_0
@@ -707,6 +788,12 @@ TextureImporter:
   - first:
       213: 839695818332031914
     second: stripmid_on
+  - first:
+      213: -2397023204564406066
+    second: tab_off
+  - first:
+      213: 4804125500158313714
+    second: tab_on
   - first:
       213: 5451271069432770069
     second: tag_curl_left_0
@@ -770,6 +857,12 @@ TextureImporter:
   - first:
       213: -508433819072132770
     second: tag_window_right
+  - first:
+      213: -4530701840120526430
+    second: titletag_C
+  - first:
+      213: 2130275865304765927
+    second: titletag_U
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -868,8 +961,8 @@ TextureImporter:
       name: arrow
       rect:
         serializedVersion: 2
-        x: 321
-        y: 16
+        x: 482
+        y: 25
         width: 4
         height: 7
       alignment: 0
@@ -887,11 +980,275 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: big_0
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 578f2f98ec705264b134c2cac50968cc
+      internalID: -6063089927208834583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_1
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53dab058917b46f3ba4c765a4de627a
+      internalID: 4343928487349991343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_2
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5051c30a55e997cea8c592862d3eff
+      internalID: 672751859732948842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_3
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c8143f27656fad354a3fc540564a1d
+      internalID: 1490224262730310012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_4
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e399586cdef38cf8097ed788cd452917
+      internalID: 5639167761438239170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_5
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f1183ece58a80bb5a9e83aa52f9b93c
+      internalID: -2163716194179245341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_6
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce6d252589288e910335e7728cb4835
+      internalID: 3048394776104991551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_7
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee38bae5bba7162847522f691b931dc
+      internalID: 9206046438156280399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_8
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43ca9985652dafd819bac0f2694365e4
+      internalID: -3846010191776642339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_9
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 191
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee6c71975cd6184326d798573f388fc
+      internalID: 8401611559859769996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_colon
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 191
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c3def3ef570dc452ef5f98129e81b0
+      internalID: 2115104375053405451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_dot
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 191
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2325aa14bf27ff97aa7d35876c75da0
+      internalID: 3259709876797005404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: bosscard_off
       rect:
         serializedVersion: 2
-        x: 290
-        y: 129
+        x: 218
+        y: 139
         width: 21
         height: 23
       alignment: 0
@@ -912,8 +1269,8 @@ TextureImporter:
       name: bosscard_on
       rect:
         serializedVersion: 2
-        x: 313
-        y: 129
+        x: 241
+        y: 139
         width: 21
         height: 23
       alignment: 0
@@ -934,8 +1291,8 @@ TextureImporter:
       name: brolly_0
       rect:
         serializedVersion: 2
-        x: 162
-        y: 26
+        x: 316
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -956,8 +1313,8 @@ TextureImporter:
       name: brolly_1
       rect:
         serializedVersion: 2
-        x: 177
-        y: 26
+        x: 331
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -978,8 +1335,8 @@ TextureImporter:
       name: brolly_2
       rect:
         serializedVersion: 2
-        x: 192
-        y: 26
+        x: 346
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -1000,8 +1357,8 @@ TextureImporter:
       name: brolly_3
       rect:
         serializedVersion: 2
-        x: 207
-        y: 26
+        x: 361
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -1022,8 +1379,8 @@ TextureImporter:
       name: brolly_4
       rect:
         serializedVersion: 2
-        x: 222
-        y: 26
+        x: 376
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -1044,8 +1401,8 @@ TextureImporter:
       name: brolly_5
       rect:
         serializedVersion: 2
-        x: 237
-        y: 26
+        x: 391
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -1066,8 +1423,8 @@ TextureImporter:
       name: brolly_6
       rect:
         serializedVersion: 2
-        x: 252
-        y: 26
+        x: 406
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -1088,8 +1445,8 @@ TextureImporter:
       name: burst_0
       rect:
         serializedVersion: 2
-        x: 451
-        y: 281
+        x: 410
+        y: 371
         width: 37
         height: 37
       alignment: 0
@@ -1110,8 +1467,8 @@ TextureImporter:
       name: burst_1
       rect:
         serializedVersion: 2
-        x: 2
-        y: 213
+        x: 449
+        y: 371
         width: 37
         height: 37
       alignment: 0
@@ -1132,8 +1489,8 @@ TextureImporter:
       name: burst_2
       rect:
         serializedVersion: 2
-        x: 41
-        y: 213
+        x: 2
+        y: 329
         width: 37
         height: 37
       alignment: 0
@@ -1154,8 +1511,8 @@ TextureImporter:
       name: burst_3
       rect:
         serializedVersion: 2
-        x: 80
-        y: 213
+        x: 41
+        y: 329
         width: 37
         height: 37
       alignment: 0
@@ -1176,8 +1533,8 @@ TextureImporter:
       name: burst_4
       rect:
         serializedVersion: 2
-        x: 119
-        y: 213
+        x: 80
+        y: 329
         width: 37
         height: 37
       alignment: 0
@@ -1198,8 +1555,8 @@ TextureImporter:
       name: burst_5
       rect:
         serializedVersion: 2
-        x: 158
-        y: 213
+        x: 119
+        y: 329
         width: 37
         height: 37
       alignment: 0
@@ -1220,8 +1577,8 @@ TextureImporter:
       name: burst_6
       rect:
         serializedVersion: 2
-        x: 197
-        y: 213
+        x: 158
+        y: 329
         width: 37
         height: 37
       alignment: 0
@@ -1243,7 +1600,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 174
-        y: 104
+        y: 114
         width: 40
         height: 22
       alignment: 0
@@ -1265,7 +1622,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 216
-        y: 104
+        y: 114
         width: 40
         height: 22
       alignment: 0
@@ -1286,8 +1643,8 @@ TextureImporter:
       name: clock_5
       rect:
         serializedVersion: 2
-        x: 244
-        y: 61
+        x: 263
+        y: 71
         width: 74
         height: 18
       alignment: 0
@@ -1308,8 +1665,8 @@ TextureImporter:
       name: clock_6
       rect:
         serializedVersion: 2
-        x: 160
-        y: 61
+        x: 179
+        y: 71
         width: 82
         height: 18
       alignment: 0
@@ -1331,7 +1688,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 132
-        y: 81
+        y: 91
         width: 21
         height: 21
       alignment: 0
@@ -1352,8 +1709,8 @@ TextureImporter:
       name: dot
       rect:
         serializedVersion: 2
-        x: 366
-        y: 19
+        x: 17
+        y: 13
         width: 4
         height: 4
       alignment: 0
@@ -1374,8 +1731,8 @@ TextureImporter:
       name: fall_C_0_0
       rect:
         serializedVersion: 2
-        x: 187
-        y: 156
+        x: 122
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1397,7 +1754,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 308
-        y: 105
+        y: 115
         width: 24
         height: 21
       alignment: 0
@@ -1418,8 +1775,8 @@ TextureImporter:
       name: fall_C_0_2
       rect:
         serializedVersion: 2
-        x: 210
-        y: 156
+        x: 145
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1441,7 +1798,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 334
-        y: 105
+        y: 115
         width: 24
         height: 21
       alignment: 0
@@ -1462,8 +1819,8 @@ TextureImporter:
       name: fall_C_1_0
       rect:
         serializedVersion: 2
-        x: 233
-        y: 156
+        x: 168
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1485,7 +1842,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 360
-        y: 105
+        y: 115
         width: 24
         height: 21
       alignment: 0
@@ -1506,8 +1863,8 @@ TextureImporter:
       name: fall_C_1_2
       rect:
         serializedVersion: 2
-        x: 256
-        y: 156
+        x: 191
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1529,7 +1886,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 386
-        y: 105
+        y: 115
         width: 24
         height: 21
       alignment: 0
@@ -1550,8 +1907,8 @@ TextureImporter:
       name: fall_C_2_0
       rect:
         serializedVersion: 2
-        x: 279
-        y: 156
+        x: 214
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1573,7 +1930,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 412
-        y: 105
+        y: 115
         width: 24
         height: 21
       alignment: 0
@@ -1594,8 +1951,8 @@ TextureImporter:
       name: fall_C_2_2
       rect:
         serializedVersion: 2
-        x: 302
-        y: 156
+        x: 237
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1617,7 +1974,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 438
-        y: 105
+        y: 115
         width: 24
         height: 21
       alignment: 0
@@ -1638,8 +1995,8 @@ TextureImporter:
       name: fall_U_0_0
       rect:
         serializedVersion: 2
-        x: 325
-        y: 156
+        x: 260
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1661,7 +2018,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 464
-        y: 105
+        y: 115
         width: 24
         height: 21
       alignment: 0
@@ -1682,8 +2039,8 @@ TextureImporter:
       name: fall_U_0_2
       rect:
         serializedVersion: 2
-        x: 348
-        y: 156
+        x: 283
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1705,7 +2062,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 81
+        y: 91
         width: 24
         height: 21
       alignment: 0
@@ -1726,8 +2083,8 @@ TextureImporter:
       name: fall_U_1_0
       rect:
         serializedVersion: 2
-        x: 371
-        y: 156
+        x: 306
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1749,7 +2106,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 28
-        y: 81
+        y: 91
         width: 24
         height: 21
       alignment: 0
@@ -1770,8 +2127,8 @@ TextureImporter:
       name: fall_U_1_2
       rect:
         serializedVersion: 2
-        x: 394
-        y: 156
+        x: 329
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1793,7 +2150,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 54
-        y: 81
+        y: 91
         width: 24
         height: 21
       alignment: 0
@@ -1814,8 +2171,8 @@ TextureImporter:
       name: fall_U_2_0
       rect:
         serializedVersion: 2
-        x: 417
-        y: 156
+        x: 352
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1837,7 +2194,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 80
-        y: 81
+        y: 91
         width: 24
         height: 21
       alignment: 0
@@ -1858,8 +2215,8 @@ TextureImporter:
       name: fall_U_2_2
       rect:
         serializedVersion: 2
-        x: 440
-        y: 156
+        x: 375
+        y: 164
         width: 21
         height: 24
       alignment: 0
@@ -1881,7 +2238,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 106
-        y: 81
+        y: 91
         width: 24
         height: 21
       alignment: 0
@@ -1902,8 +2259,8 @@ TextureImporter:
       name: fall_boss_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 41
+        x: 132
+        y: 51
         width: 21
         height: 16
       alignment: 0
@@ -1925,7 +2282,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 155
-        y: 81
+        y: 91
         width: 16
         height: 21
       alignment: 0
@@ -1946,8 +2303,8 @@ TextureImporter:
       name: fall_boss_2
       rect:
         serializedVersion: 2
-        x: 25
-        y: 41
+        x: 155
+        y: 51
         width: 21
         height: 16
       alignment: 0
@@ -1969,7 +2326,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 173
-        y: 81
+        y: 91
         width: 16
         height: 21
       alignment: 0
@@ -1991,7 +2348,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 191
-        y: 82
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -2009,11 +2366,33 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: gap_paper
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 92
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1971c589b4c64ad7f17eec6d4f4b7b7
+      internalID: -1113179308992936691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: glyph_0
       rect:
         serializedVersion: 2
-        x: 41
-        y: 16
+        x: 195
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2034,8 +2413,8 @@ TextureImporter:
       name: glyph_1
       rect:
         serializedVersion: 2
-        x: 48
-        y: 16
+        x: 202
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2056,8 +2435,8 @@ TextureImporter:
       name: glyph_2
       rect:
         serializedVersion: 2
-        x: 55
-        y: 16
+        x: 209
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2078,8 +2457,8 @@ TextureImporter:
       name: glyph_3
       rect:
         serializedVersion: 2
-        x: 62
-        y: 16
+        x: 216
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2100,8 +2479,8 @@ TextureImporter:
       name: glyph_4
       rect:
         serializedVersion: 2
-        x: 69
-        y: 16
+        x: 223
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2122,8 +2501,8 @@ TextureImporter:
       name: glyph_5
       rect:
         serializedVersion: 2
-        x: 76
-        y: 16
+        x: 230
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2144,8 +2523,8 @@ TextureImporter:
       name: glyph_6
       rect:
         serializedVersion: 2
-        x: 83
-        y: 16
+        x: 237
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2166,8 +2545,8 @@ TextureImporter:
       name: glyph_7
       rect:
         serializedVersion: 2
-        x: 90
-        y: 16
+        x: 244
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2188,8 +2567,8 @@ TextureImporter:
       name: glyph_8
       rect:
         serializedVersion: 2
-        x: 97
-        y: 16
+        x: 251
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2210,8 +2589,8 @@ TextureImporter:
       name: glyph_9
       rect:
         serializedVersion: 2
-        x: 104
-        y: 16
+        x: 258
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2232,8 +2611,8 @@ TextureImporter:
       name: glyph_A
       rect:
         serializedVersion: 2
-        x: 111
-        y: 16
+        x: 265
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2254,8 +2633,8 @@ TextureImporter:
       name: glyph_B
       rect:
         serializedVersion: 2
-        x: 118
-        y: 16
+        x: 272
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2276,8 +2655,8 @@ TextureImporter:
       name: glyph_C
       rect:
         serializedVersion: 2
-        x: 125
-        y: 16
+        x: 279
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2298,8 +2677,8 @@ TextureImporter:
       name: glyph_D
       rect:
         serializedVersion: 2
-        x: 132
-        y: 16
+        x: 286
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2320,8 +2699,8 @@ TextureImporter:
       name: glyph_E
       rect:
         serializedVersion: 2
-        x: 139
-        y: 16
+        x: 293
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2342,8 +2721,8 @@ TextureImporter:
       name: glyph_F
       rect:
         serializedVersion: 2
-        x: 146
-        y: 16
+        x: 300
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2364,8 +2743,8 @@ TextureImporter:
       name: glyph_G
       rect:
         serializedVersion: 2
-        x: 153
-        y: 16
+        x: 307
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2386,8 +2765,8 @@ TextureImporter:
       name: glyph_H
       rect:
         serializedVersion: 2
-        x: 160
-        y: 16
+        x: 314
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2408,8 +2787,8 @@ TextureImporter:
       name: glyph_I
       rect:
         serializedVersion: 2
-        x: 167
-        y: 16
+        x: 321
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2430,8 +2809,8 @@ TextureImporter:
       name: glyph_J
       rect:
         serializedVersion: 2
-        x: 174
-        y: 16
+        x: 328
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2452,8 +2831,8 @@ TextureImporter:
       name: glyph_K
       rect:
         serializedVersion: 2
-        x: 181
-        y: 16
+        x: 335
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2474,8 +2853,8 @@ TextureImporter:
       name: glyph_L
       rect:
         serializedVersion: 2
-        x: 188
-        y: 16
+        x: 342
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2496,8 +2875,8 @@ TextureImporter:
       name: glyph_M
       rect:
         serializedVersion: 2
-        x: 195
-        y: 16
+        x: 349
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2518,8 +2897,8 @@ TextureImporter:
       name: glyph_N
       rect:
         serializedVersion: 2
-        x: 202
-        y: 16
+        x: 356
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2540,8 +2919,8 @@ TextureImporter:
       name: glyph_O
       rect:
         serializedVersion: 2
-        x: 209
-        y: 16
+        x: 363
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2562,8 +2941,8 @@ TextureImporter:
       name: glyph_P
       rect:
         serializedVersion: 2
-        x: 216
-        y: 16
+        x: 370
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2584,8 +2963,8 @@ TextureImporter:
       name: glyph_Q
       rect:
         serializedVersion: 2
-        x: 223
-        y: 16
+        x: 377
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2606,8 +2985,8 @@ TextureImporter:
       name: glyph_R
       rect:
         serializedVersion: 2
-        x: 230
-        y: 16
+        x: 384
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2628,8 +3007,8 @@ TextureImporter:
       name: glyph_S
       rect:
         serializedVersion: 2
-        x: 237
-        y: 16
+        x: 391
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2650,8 +3029,8 @@ TextureImporter:
       name: glyph_T
       rect:
         serializedVersion: 2
-        x: 244
-        y: 16
+        x: 398
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2672,8 +3051,8 @@ TextureImporter:
       name: glyph_U
       rect:
         serializedVersion: 2
-        x: 251
-        y: 16
+        x: 405
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2694,8 +3073,8 @@ TextureImporter:
       name: glyph_V
       rect:
         serializedVersion: 2
-        x: 258
-        y: 16
+        x: 412
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2716,8 +3095,8 @@ TextureImporter:
       name: glyph_W
       rect:
         serializedVersion: 2
-        x: 265
-        y: 16
+        x: 419
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2738,8 +3117,8 @@ TextureImporter:
       name: glyph_X
       rect:
         serializedVersion: 2
-        x: 272
-        y: 16
+        x: 426
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2760,8 +3139,8 @@ TextureImporter:
       name: glyph_Y
       rect:
         serializedVersion: 2
-        x: 279
-        y: 16
+        x: 433
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2782,8 +3161,8 @@ TextureImporter:
       name: glyph_Z
       rect:
         serializedVersion: 2
-        x: 286
-        y: 16
+        x: 440
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2804,8 +3183,8 @@ TextureImporter:
       name: glyph_down
       rect:
         serializedVersion: 2
-        x: 293
-        y: 16
+        x: 447
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2826,8 +3205,8 @@ TextureImporter:
       name: glyph_left
       rect:
         serializedVersion: 2
-        x: 300
-        y: 16
+        x: 454
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2848,8 +3227,8 @@ TextureImporter:
       name: glyph_move
       rect:
         serializedVersion: 2
-        x: 12
-        y: 16
+        x: 166
+        y: 25
         width: 9
         height: 7
       alignment: 0
@@ -2870,8 +3249,8 @@ TextureImporter:
       name: glyph_right
       rect:
         serializedVersion: 2
-        x: 307
-        y: 16
+        x: 461
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2892,8 +3271,8 @@ TextureImporter:
       name: glyph_up
       rect:
         serializedVersion: 2
-        x: 314
-        y: 16
+        x: 468
+        y: 25
         width: 5
         height: 7
       alignment: 0
@@ -2911,11 +3290,33 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: glyph_updown
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 25
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba6815da305d8672ceef1f82d9fef81
+      internalID: -2663405628309525209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: half_C_0_0
       rect:
         serializedVersion: 2
-        x: 210
-        y: 82
+        x: 229
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -2936,8 +3337,8 @@ TextureImporter:
       name: half_C_0_1
       rect:
         serializedVersion: 2
-        x: 229
-        y: 82
+        x: 248
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -2958,8 +3359,8 @@ TextureImporter:
       name: half_C_1_0
       rect:
         serializedVersion: 2
-        x: 248
-        y: 82
+        x: 267
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -2980,8 +3381,8 @@ TextureImporter:
       name: half_C_1_1
       rect:
         serializedVersion: 2
-        x: 267
-        y: 82
+        x: 286
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3002,8 +3403,8 @@ TextureImporter:
       name: half_C_2_0
       rect:
         serializedVersion: 2
-        x: 286
-        y: 82
+        x: 305
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3024,8 +3425,8 @@ TextureImporter:
       name: half_C_2_1
       rect:
         serializedVersion: 2
-        x: 305
-        y: 82
+        x: 324
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3046,8 +3447,8 @@ TextureImporter:
       name: half_U_0_0
       rect:
         serializedVersion: 2
-        x: 324
-        y: 82
+        x: 343
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3068,8 +3469,8 @@ TextureImporter:
       name: half_U_0_1
       rect:
         serializedVersion: 2
-        x: 343
-        y: 82
+        x: 362
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3090,8 +3491,8 @@ TextureImporter:
       name: half_U_1_0
       rect:
         serializedVersion: 2
-        x: 362
-        y: 82
+        x: 381
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3112,8 +3513,8 @@ TextureImporter:
       name: half_U_1_1
       rect:
         serializedVersion: 2
-        x: 381
-        y: 82
+        x: 400
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3134,8 +3535,8 @@ TextureImporter:
       name: half_U_2_0
       rect:
         serializedVersion: 2
-        x: 400
-        y: 82
+        x: 419
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3156,8 +3557,8 @@ TextureImporter:
       name: half_U_2_1
       rect:
         serializedVersion: 2
-        x: 419
-        y: 82
+        x: 438
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -3179,7 +3580,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 258
-        y: 105
+        y: 115
         width: 48
         height: 21
       alignment: 0
@@ -3200,8 +3601,8 @@ TextureImporter:
       name: hole_C
       rect:
         serializedVersion: 2
-        x: 327
-        y: 17
+        x: 488
+        y: 26
         width: 6
         height: 6
       alignment: 0
@@ -3222,8 +3623,8 @@ TextureImporter:
       name: hole_U
       rect:
         serializedVersion: 2
-        x: 335
-        y: 17
+        x: 496
+        y: 26
         width: 6
         height: 6
       alignment: 0
@@ -3244,8 +3645,8 @@ TextureImporter:
       name: hole_off
       rect:
         serializedVersion: 2
-        x: 343
-        y: 17
+        x: 504
+        y: 26
         width: 6
         height: 6
       alignment: 0
@@ -3266,8 +3667,8 @@ TextureImporter:
       name: hole_steel
       rect:
         serializedVersion: 2
-        x: 351
-        y: 17
+        x: 2
+        y: 11
         width: 6
         height: 6
       alignment: 0
@@ -3288,8 +3689,8 @@ TextureImporter:
       name: icon_anchor
       rect:
         serializedVersion: 2
-        x: 174
-        y: 42
+        x: 330
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3310,8 +3711,8 @@ TextureImporter:
       name: icon_anchor_off
       rect:
         serializedVersion: 2
-        x: 191
-        y: 42
+        x: 347
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3332,8 +3733,8 @@ TextureImporter:
       name: icon_anchor_shade
       rect:
         serializedVersion: 2
-        x: 208
-        y: 42
+        x: 364
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3354,8 +3755,8 @@ TextureImporter:
       name: icon_cross
       rect:
         serializedVersion: 2
-        x: 225
-        y: 42
+        x: 381
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3376,8 +3777,8 @@ TextureImporter:
       name: icon_cross_off
       rect:
         serializedVersion: 2
-        x: 242
-        y: 42
+        x: 398
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3398,8 +3799,8 @@ TextureImporter:
       name: icon_cross_shade
       rect:
         serializedVersion: 2
-        x: 259
-        y: 42
+        x: 415
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3420,8 +3821,8 @@ TextureImporter:
       name: icon_dive
       rect:
         serializedVersion: 2
-        x: 276
-        y: 42
+        x: 432
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3442,8 +3843,8 @@ TextureImporter:
       name: icon_dive_off
       rect:
         serializedVersion: 2
-        x: 293
-        y: 42
+        x: 449
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3464,8 +3865,8 @@ TextureImporter:
       name: icon_dive_shade
       rect:
         serializedVersion: 2
-        x: 310
-        y: 42
+        x: 466
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3486,8 +3887,8 @@ TextureImporter:
       name: icon_throw
       rect:
         serializedVersion: 2
-        x: 327
-        y: 42
+        x: 483
+        y: 52
         width: 15
         height: 15
       alignment: 0
@@ -3508,8 +3909,8 @@ TextureImporter:
       name: icon_throw_off
       rect:
         serializedVersion: 2
-        x: 344
-        y: 42
+        x: 2
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3530,8 +3931,8 @@ TextureImporter:
       name: icon_throw_shade
       rect:
         serializedVersion: 2
-        x: 361
-        y: 42
+        x: 19
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3552,8 +3953,8 @@ TextureImporter:
       name: icon_veil
       rect:
         serializedVersion: 2
-        x: 378
-        y: 42
+        x: 36
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3574,8 +3975,8 @@ TextureImporter:
       name: icon_veil_off
       rect:
         serializedVersion: 2
-        x: 395
-        y: 42
+        x: 53
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3596,8 +3997,8 @@ TextureImporter:
       name: icon_veil_shade
       rect:
         serializedVersion: 2
-        x: 412
-        y: 42
+        x: 70
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3618,8 +4019,8 @@ TextureImporter:
       name: icon_whirl
       rect:
         serializedVersion: 2
-        x: 429
-        y: 42
+        x: 87
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3640,8 +4041,8 @@ TextureImporter:
       name: icon_whirl_off
       rect:
         serializedVersion: 2
-        x: 446
-        y: 42
+        x: 104
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3662,8 +4063,8 @@ TextureImporter:
       name: icon_whirl_shade
       rect:
         serializedVersion: 2
-        x: 463
-        y: 42
+        x: 121
+        y: 34
         width: 15
         height: 15
       alignment: 0
@@ -3684,8 +4085,8 @@ TextureImporter:
       name: key_off
       rect:
         serializedVersion: 2
-        x: 372
-        y: 26
+        x: 17
+        y: 19
         width: 11
         height: 13
       alignment: 0
@@ -3706,8 +4107,8 @@ TextureImporter:
       name: key_on
       rect:
         serializedVersion: 2
-        x: 385
-        y: 26
+        x: 30
+        y: 19
         width: 11
         height: 13
       alignment: 0
@@ -3728,8 +4129,8 @@ TextureImporter:
       name: key_shade
       rect:
         serializedVersion: 2
-        x: 398
-        y: 26
+        x: 43
+        y: 19
         width: 11
         height: 13
       alignment: 0
@@ -3750,8 +4151,8 @@ TextureImporter:
       name: knob
       rect:
         serializedVersion: 2
-        x: 359
-        y: 18
+        x: 10
+        y: 12
         width: 5
         height: 5
       alignment: 0
@@ -3772,8 +4173,8 @@ TextureImporter:
       name: label_C
       rect:
         serializedVersion: 2
-        x: 388
-        y: 63
+        x: 2
+        y: 51
         width: 24
         height: 16
       alignment: 0
@@ -3791,11 +4192,33 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: label_S
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 51
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 2, y: 0, z: 2, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143b7656ba0e4603160ee55ce312c649
+      internalID: 7713719252868882636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: label_U
       rect:
         serializedVersion: 2
-        x: 414
-        y: 63
+        x: 54
+        y: 51
         width: 24
         height: 16
       alignment: 0
@@ -3816,8 +4239,8 @@ TextureImporter:
       name: ledge_icon_moon
       rect:
         serializedVersion: 2
-        x: 481
-        y: 31
+        x: 126
+        y: 24
         width: 8
         height: 8
       alignment: 0
@@ -3838,8 +4261,8 @@ TextureImporter:
       name: ledge_icon_umbrella
       rect:
         serializedVersion: 2
-        x: 470
-        y: 30
+        x: 115
+        y: 23
         width: 9
         height: 9
       alignment: 0
@@ -3882,8 +4305,8 @@ TextureImporter:
       name: ledge_line_red
       rect:
         serializedVersion: 2
-        x: 2
-        y: 11
+        x: 68
+        y: 15
         width: 390
         height: 2
       alignment: 0
@@ -3926,8 +4349,8 @@ TextureImporter:
       name: ledge_next_red_0
       rect:
         serializedVersion: 2
-        x: 463
-        y: 156
+        x: 398
+        y: 164
         width: 16
         height: 24
       alignment: 0
@@ -3948,8 +4371,8 @@ TextureImporter:
       name: ledge_next_red_1
       rect:
         serializedVersion: 2
-        x: 481
-        y: 156
+        x: 416
+        y: 164
         width: 16
         height: 24
       alignment: 0
@@ -3970,8 +4393,8 @@ TextureImporter:
       name: ledge_next_red_2
       rect:
         serializedVersion: 2
-        x: 2
-        y: 128
+        x: 434
+        y: 164
         width: 16
         height: 24
       alignment: 0
@@ -3992,8 +4415,8 @@ TextureImporter:
       name: ledge_next_red_3
       rect:
         serializedVersion: 2
-        x: 20
-        y: 128
+        x: 452
+        y: 164
         width: 16
         height: 24
       alignment: 0
@@ -4014,8 +4437,8 @@ TextureImporter:
       name: ledge_next_red_4
       rect:
         serializedVersion: 2
-        x: 38
-        y: 128
+        x: 470
+        y: 164
         width: 16
         height: 24
       alignment: 0
@@ -4036,8 +4459,8 @@ TextureImporter:
       name: ledge_next_red_5
       rect:
         serializedVersion: 2
-        x: 56
-        y: 128
+        x: 488
+        y: 164
         width: 16
         height: 24
       alignment: 0
@@ -4058,8 +4481,8 @@ TextureImporter:
       name: ledge_next_red_6
       rect:
         serializedVersion: 2
-        x: 74
-        y: 128
+        x: 2
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4080,8 +4503,8 @@ TextureImporter:
       name: ledge_next_red_7
       rect:
         serializedVersion: 2
-        x: 92
-        y: 128
+        x: 20
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4102,8 +4525,8 @@ TextureImporter:
       name: ledge_next_red_8
       rect:
         serializedVersion: 2
-        x: 110
-        y: 128
+        x: 38
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4124,8 +4547,8 @@ TextureImporter:
       name: ledge_next_teal_0
       rect:
         serializedVersion: 2
-        x: 128
-        y: 128
+        x: 56
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4146,8 +4569,8 @@ TextureImporter:
       name: ledge_next_teal_1
       rect:
         serializedVersion: 2
-        x: 146
-        y: 128
+        x: 74
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4168,8 +4591,8 @@ TextureImporter:
       name: ledge_next_teal_2
       rect:
         serializedVersion: 2
-        x: 164
-        y: 128
+        x: 92
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4190,8 +4613,8 @@ TextureImporter:
       name: ledge_next_teal_3
       rect:
         serializedVersion: 2
-        x: 182
-        y: 128
+        x: 110
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4212,8 +4635,8 @@ TextureImporter:
       name: ledge_next_teal_4
       rect:
         serializedVersion: 2
-        x: 200
-        y: 128
+        x: 128
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4234,8 +4657,8 @@ TextureImporter:
       name: ledge_next_teal_5
       rect:
         serializedVersion: 2
-        x: 218
-        y: 128
+        x: 146
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4256,8 +4679,8 @@ TextureImporter:
       name: ledge_next_teal_6
       rect:
         serializedVersion: 2
-        x: 236
-        y: 128
+        x: 164
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4278,8 +4701,8 @@ TextureImporter:
       name: ledge_next_teal_7
       rect:
         serializedVersion: 2
-        x: 254
-        y: 128
+        x: 182
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4300,8 +4723,8 @@ TextureImporter:
       name: ledge_next_teal_8
       rect:
         serializedVersion: 2
-        x: 272
-        y: 128
+        x: 200
+        y: 138
         width: 16
         height: 24
       alignment: 0
@@ -4322,8 +4745,8 @@ TextureImporter:
       name: ledge_option_back
       rect:
         serializedVersion: 2
-        x: 12
-        y: 334
+        x: 154
+        y: 534
         width: 152
         height: 72
       alignment: 0
@@ -4411,7 +4834,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 320
+        y: 608
         width: 8
         height: 86
       alignment: 0
@@ -4432,8 +4855,8 @@ TextureImporter:
       name: ledge_splash_0
       rect:
         serializedVersion: 2
-        x: 390
-        y: 20
+        x: 41
+        y: 14
         width: 7
         height: 3
       alignment: 0
@@ -4454,8 +4877,8 @@ TextureImporter:
       name: ledge_splash_1
       rect:
         serializedVersion: 2
-        x: 399
-        y: 20
+        x: 50
+        y: 14
         width: 7
         height: 3
       alignment: 0
@@ -4476,8 +4899,8 @@ TextureImporter:
       name: ledge_splash_2
       rect:
         serializedVersion: 2
-        x: 408
-        y: 20
+        x: 59
+        y: 14
         width: 7
         height: 3
       alignment: 0
@@ -4495,11 +4918,99 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: main_C
+      name: logo_en_C
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 417
+        width: 308
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1e75aaab9456f99bce8549c13aadc4
+      internalID: -2499138329287249661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: logo_en_U
       rect:
         serializedVersion: 2
         x: 2
-        y: 182
+        y: 292
+        width: 317
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9ecc35fe87019d971db886d2f7f8fc
+      internalID: 1289080086553997098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: logo_ko_C
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 255
+        width: 231
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb3e424dcfbaca5c3e84b696d76bd71
+      internalID: 4453571380739876129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: logo_ko_U
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 255
+        width: 195
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae2d930c98bdeb3c9800908ca01033aa
+      internalID: 4009364522473596882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: main_C
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 224
         width: 154
         height: 29
       alignment: 0
@@ -4520,8 +5031,8 @@ TextureImporter:
       name: main_U
       rect:
         serializedVersion: 2
-        x: 158
-        y: 182
+        x: 320
+        y: 224
         width: 154
         height: 29
       alignment: 0
@@ -4542,8 +5053,8 @@ TextureImporter:
       name: moon_0
       rect:
         serializedVersion: 2
-        x: 267
-        y: 26
+        x: 421
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -4564,8 +5075,8 @@ TextureImporter:
       name: moon_1
       rect:
         serializedVersion: 2
-        x: 282
-        y: 26
+        x: 436
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -4586,8 +5097,8 @@ TextureImporter:
       name: moon_2
       rect:
         serializedVersion: 2
-        x: 297
-        y: 26
+        x: 451
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -4608,8 +5119,8 @@ TextureImporter:
       name: moon_3
       rect:
         serializedVersion: 2
-        x: 312
-        y: 26
+        x: 466
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -4630,8 +5141,8 @@ TextureImporter:
       name: moon_4
       rect:
         serializedVersion: 2
-        x: 327
-        y: 26
+        x: 481
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -4652,8 +5163,8 @@ TextureImporter:
       name: moon_5
       rect:
         serializedVersion: 2
-        x: 342
-        y: 26
+        x: 496
+        y: 36
         width: 13
         height: 13
       alignment: 0
@@ -4674,8 +5185,8 @@ TextureImporter:
       name: moon_6
       rect:
         serializedVersion: 2
-        x: 357
-        y: 26
+        x: 2
+        y: 19
         width: 13
         height: 13
       alignment: 0
@@ -4696,8 +5207,8 @@ TextureImporter:
       name: mooncard_C
       rect:
         serializedVersion: 2
-        x: 306
-        y: 218
+        x: 2
+        y: 221
         width: 27
         height: 32
       alignment: 0
@@ -4718,8 +5229,8 @@ TextureImporter:
       name: mooncard_U
       rect:
         serializedVersion: 2
-        x: 335
-        y: 218
+        x: 31
+        y: 221
         width: 27
         height: 32
       alignment: 0
@@ -4740,8 +5251,8 @@ TextureImporter:
       name: mooncard_off
       rect:
         serializedVersion: 2
-        x: 364
-        y: 218
+        x: 60
+        y: 221
         width: 27
         height: 32
       alignment: 0
@@ -4762,8 +5273,8 @@ TextureImporter:
       name: pin
       rect:
         serializedVersion: 2
-        x: 23
-        y: 16
+        x: 177
+        y: 25
         width: 7
         height: 7
       alignment: 0
@@ -4784,8 +5295,8 @@ TextureImporter:
       name: pin_done
       rect:
         serializedVersion: 2
-        x: 32
-        y: 16
+        x: 186
+        y: 25
         width: 7
         height: 7
       alignment: 0
@@ -4806,8 +5317,8 @@ TextureImporter:
       name: plate_bulb_off
       rect:
         serializedVersion: 2
-        x: 372
-        y: 19
+        x: 23
+        y: 13
         width: 4
         height: 4
       alignment: 0
@@ -4828,8 +5339,8 @@ TextureImporter:
       name: plate_bulb_red
       rect:
         serializedVersion: 2
-        x: 378
-        y: 19
+        x: 29
+        y: 13
         width: 4
         height: 4
       alignment: 0
@@ -4850,8 +5361,8 @@ TextureImporter:
       name: plate_bulb_teal
       rect:
         serializedVersion: 2
-        x: 384
-        y: 19
+        x: 35
+        y: 13
         width: 4
         height: 4
       alignment: 0
@@ -4872,8 +5383,8 @@ TextureImporter:
       name: plate_glow_green
       rect:
         serializedVersion: 2
-        x: 459
-        y: 185
+        x: 322
+        y: 193
         width: 41
         height: 26
       alignment: 0
@@ -4894,8 +5405,8 @@ TextureImporter:
       name: plate_glow_red
       rect:
         serializedVersion: 2
-        x: 2
-        y: 154
+        x: 365
+        y: 193
         width: 41
         height: 26
       alignment: 0
@@ -4916,8 +5427,8 @@ TextureImporter:
       name: plate_label_red
       rect:
         serializedVersion: 2
-        x: 320
-        y: 62
+        x: 365
+        y: 72
         width: 32
         height: 17
       alignment: 0
@@ -4938,8 +5449,8 @@ TextureImporter:
       name: plate_label_teal
       rect:
         serializedVersion: 2
-        x: 354
-        y: 62
+        x: 399
+        y: 72
         width: 32
         height: 17
       alignment: 0
@@ -4960,8 +5471,8 @@ TextureImporter:
       name: plate_lamp_green_off
       rect:
         serializedVersion: 2
-        x: 98
-        y: 26
+        x: 252
+        y: 36
         width: 14
         height: 13
       alignment: 0
@@ -4982,8 +5493,8 @@ TextureImporter:
       name: plate_lamp_green_on
       rect:
         serializedVersion: 2
-        x: 114
-        y: 26
+        x: 268
+        y: 36
         width: 14
         height: 13
       alignment: 0
@@ -5004,8 +5515,8 @@ TextureImporter:
       name: plate_lamp_red_off
       rect:
         serializedVersion: 2
-        x: 130
-        y: 26
+        x: 284
+        y: 36
         width: 14
         height: 13
       alignment: 0
@@ -5026,8 +5537,8 @@ TextureImporter:
       name: plate_lamp_red_on
       rect:
         serializedVersion: 2
-        x: 146
-        y: 26
+        x: 300
+        y: 36
         width: 14
         height: 13
       alignment: 0
@@ -5048,8 +5559,8 @@ TextureImporter:
       name: plate_next
       rect:
         serializedVersion: 2
-        x: 411
-        y: 28
+        x: 56
+        y: 21
         width: 9
         height: 11
       alignment: 0
@@ -5070,8 +5581,8 @@ TextureImporter:
       name: plate_option_off
       rect:
         serializedVersion: 2
-        x: 109
-        y: 156
+        x: 44
+        y: 164
         width: 24
         height: 24
       alignment: 0
@@ -5092,8 +5603,8 @@ TextureImporter:
       name: plate_option_red
       rect:
         serializedVersion: 2
-        x: 135
-        y: 156
+        x: 70
+        y: 164
         width: 24
         height: 24
       alignment: 0
@@ -5114,8 +5625,8 @@ TextureImporter:
       name: plate_option_teal
       rect:
         serializedVersion: 2
-        x: 161
-        y: 156
+        x: 96
+        y: 164
         width: 24
         height: 24
       alignment: 0
@@ -5136,8 +5647,8 @@ TextureImporter:
       name: plate_window
       rect:
         serializedVersion: 2
-        x: 233
-        y: 270
+        x: 2
+        y: 410
         width: 48
         height: 48
       alignment: 0
@@ -5158,8 +5669,8 @@ TextureImporter:
       name: rag_21
       rect:
         serializedVersion: 2
-        x: 447
-        y: 30
+        x: 92
+        y: 23
         width: 21
         height: 9
       alignment: 0
@@ -5180,8 +5691,8 @@ TextureImporter:
       name: rag_23
       rect:
         serializedVersion: 2
-        x: 422
-        y: 30
+        x: 67
+        y: 23
         width: 23
         height: 9
       alignment: 0
@@ -5199,11 +5710,77 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: rank_0
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 72
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba20c7618fb574fadf41c1676d2fd41
+      internalID: 2041746763552701602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rank_1
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 72
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a7023e60e8dfd77326f49f210203a5
+      internalID: -6088406217047418786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rank_2
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 72
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4adc90d41cc9c437c70a346b2df79f6
+      internalID: 6126977077365165307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: ring_off
       rect:
         serializedVersion: 2
-        x: 97
-        y: 60
+        x: 116
+        y: 70
         width: 19
         height: 19
       alignment: 0
@@ -5224,8 +5801,8 @@ TextureImporter:
       name: ring_on
       rect:
         serializedVersion: 2
-        x: 118
-        y: 60
+        x: 137
+        y: 70
         width: 19
         height: 19
       alignment: 0
@@ -5246,8 +5823,8 @@ TextureImporter:
       name: ring_white
       rect:
         serializedVersion: 2
-        x: 139
-        y: 60
+        x: 158
+        y: 70
         width: 19
         height: 19
       alignment: 0
@@ -5268,8 +5845,8 @@ TextureImporter:
       name: row_off
       rect:
         serializedVersion: 2
-        x: 336
-        y: 130
+        x: 264
+        y: 140
         width: 170
         height: 22
       alignment: 0
@@ -5291,7 +5868,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 2
-        y: 104
+        y: 114
         width: 170
         height: 22
       alignment: 0
@@ -5309,11 +5886,77 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: sealround
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 475
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2144cc25dadd47188d377ba411e5a8
+      internalID: -2176906179654239374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sealsquare
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 164
+        width: 40
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 8, y: 0, z: 8, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2beadb0e09b82459c826be94c4026f61
+      internalID: 3794097309703338792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sheet
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 368
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 8, y: 8, z: 8, w: 8}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4924e7d4ca61da76f30c241c2a6c2f7a
+      internalID: -7727589918939521952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: skillcard_C
       rect:
         serializedVersion: 2
-        x: 314
-        y: 182
+        x: 476
+        y: 224
         width: 27
         height: 29
       alignment: 0
@@ -5334,8 +5977,8 @@ TextureImporter:
       name: skillcard_U
       rect:
         serializedVersion: 2
-        x: 343
-        y: 182
+        x: 2
+        y: 190
         width: 27
         height: 29
       alignment: 0
@@ -5356,8 +5999,8 @@ TextureImporter:
       name: skillcard_lit
       rect:
         serializedVersion: 2
-        x: 372
-        y: 182
+        x: 31
+        y: 190
         width: 27
         height: 29
       alignment: 0
@@ -5378,8 +6021,8 @@ TextureImporter:
       name: skillcard_off
       rect:
         serializedVersion: 2
-        x: 401
-        y: 182
+        x: 60
+        y: 190
         width: 27
         height: 29
       alignment: 0
@@ -5400,8 +6043,8 @@ TextureImporter:
       name: skillcard_white
       rect:
         serializedVersion: 2
-        x: 430
-        y: 182
+        x: 89
+        y: 190
         width: 27
         height: 29
       alignment: 0
@@ -5422,8 +6065,8 @@ TextureImporter:
       name: skilltag_C_0
       rect:
         serializedVersion: 2
-        x: 410
-        y: 340
+        x: 124
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5444,8 +6087,8 @@ TextureImporter:
       name: skilltag_C_1
       rect:
         serializedVersion: 2
-        x: 443
-        y: 340
+        x: 157
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5466,8 +6109,8 @@ TextureImporter:
       name: skilltag_C_2
       rect:
         serializedVersion: 2
-        x: 476
-        y: 340
+        x: 190
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5488,8 +6131,8 @@ TextureImporter:
       name: skilltag_U_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 252
+        x: 223
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5510,8 +6153,8 @@ TextureImporter:
       name: skilltag_U_1
       rect:
         serializedVersion: 2
-        x: 35
-        y: 252
+        x: 256
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5532,8 +6175,8 @@ TextureImporter:
       name: skilltag_U_2
       rect:
         serializedVersion: 2
-        x: 68
-        y: 252
+        x: 289
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5554,8 +6197,8 @@ TextureImporter:
       name: skilltag_off_0
       rect:
         serializedVersion: 2
-        x: 101
-        y: 252
+        x: 322
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5576,8 +6219,8 @@ TextureImporter:
       name: skilltag_off_1
       rect:
         serializedVersion: 2
-        x: 134
-        y: 252
+        x: 355
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5598,8 +6241,8 @@ TextureImporter:
       name: skilltag_off_2
       rect:
         serializedVersion: 2
-        x: 167
-        y: 252
+        x: 388
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5620,8 +6263,8 @@ TextureImporter:
       name: skilltag_white
       rect:
         serializedVersion: 2
-        x: 200
-        y: 252
+        x: 421
+        y: 460
         width: 31
         height: 66
       alignment: 0
@@ -5639,11 +6282,55 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: slip
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 368
+        width: 196
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 6, z: 0, w: 6}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b00d6bc14cdc9fc99beaf51d40b9233
+      internalID: 5476649264779511740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: slip_lost
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 614
+        width: 196
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 40, z: 0, w: 6}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53216c1aca2a11594ef6ec9b60c2873c
+      internalID: 5610317997733708529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: stamp_C_0
       rect:
         serializedVersion: 2
-        x: 438
-        y: 82
+        x: 457
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -5664,8 +6351,8 @@ TextureImporter:
       name: stamp_C_1
       rect:
         serializedVersion: 2
-        x: 457
-        y: 82
+        x: 476
+        y: 92
         width: 17
         height: 20
       alignment: 0
@@ -5686,8 +6373,8 @@ TextureImporter:
       name: stamp_C_2
       rect:
         serializedVersion: 2
-        x: 476
-        y: 82
+        x: 2
+        y: 69
         width: 17
         height: 20
       alignment: 0
@@ -5708,8 +6395,8 @@ TextureImporter:
       name: stamp_D
       rect:
         serializedVersion: 2
-        x: 2
-        y: 59
+        x: 21
+        y: 69
         width: 17
         height: 20
       alignment: 0
@@ -5730,8 +6417,8 @@ TextureImporter:
       name: stamp_U_0
       rect:
         serializedVersion: 2
-        x: 21
-        y: 59
+        x: 40
+        y: 69
         width: 17
         height: 20
       alignment: 0
@@ -5752,8 +6439,8 @@ TextureImporter:
       name: stamp_U_1
       rect:
         serializedVersion: 2
-        x: 40
-        y: 59
+        x: 59
+        y: 69
         width: 17
         height: 20
       alignment: 0
@@ -5774,8 +6461,8 @@ TextureImporter:
       name: stamp_U_2
       rect:
         serializedVersion: 2
-        x: 59
-        y: 59
+        x: 78
+        y: 69
         width: 17
         height: 20
       alignment: 0
@@ -5796,8 +6483,8 @@ TextureImporter:
       name: stamp_white
       rect:
         serializedVersion: 2
-        x: 78
-        y: 59
+        x: 97
+        y: 69
         width: 17
         height: 20
       alignment: 0
@@ -5818,8 +6505,8 @@ TextureImporter:
       name: stampcard_C
       rect:
         serializedVersion: 2
-        x: 393
-        y: 218
+        x: 89
+        y: 221
         width: 23
         height: 32
       alignment: 0
@@ -5840,8 +6527,8 @@ TextureImporter:
       name: stampcard_U
       rect:
         serializedVersion: 2
-        x: 418
-        y: 218
+        x: 114
+        y: 221
         width: 23
         height: 32
       alignment: 0
@@ -5862,8 +6549,8 @@ TextureImporter:
       name: stampcard_white
       rect:
         serializedVersion: 2
-        x: 443
-        y: 218
+        x: 139
+        y: 221
         width: 23
         height: 32
       alignment: 0
@@ -5884,8 +6571,8 @@ TextureImporter:
       name: strip_off
       rect:
         serializedVersion: 2
-        x: 48
-        y: 42
+        x: 178
+        y: 52
         width: 40
         height: 15
       alignment: 0
@@ -5906,8 +6593,8 @@ TextureImporter:
       name: strip_on
       rect:
         serializedVersion: 2
-        x: 90
-        y: 42
+        x: 220
+        y: 52
         width: 40
         height: 15
       alignment: 0
@@ -5928,8 +6615,8 @@ TextureImporter:
       name: strip_white
       rect:
         serializedVersion: 2
-        x: 132
-        y: 42
+        x: 262
+        y: 52
         width: 40
         height: 15
       alignment: 0
@@ -5950,8 +6637,8 @@ TextureImporter:
       name: stripend_off
       rect:
         serializedVersion: 2
-        x: 492
-        y: 42
+        x: 150
+        y: 34
         width: 1
         height: 15
       alignment: 0
@@ -5972,8 +6659,8 @@ TextureImporter:
       name: stripend_on
       rect:
         serializedVersion: 2
-        x: 495
-        y: 42
+        x: 153
+        y: 34
         width: 1
         height: 15
       alignment: 0
@@ -5994,8 +6681,8 @@ TextureImporter:
       name: stripmid_off
       rect:
         serializedVersion: 2
-        x: 480
-        y: 42
+        x: 138
+        y: 34
         width: 4
         height: 15
       alignment: 0
@@ -6016,8 +6703,8 @@ TextureImporter:
       name: stripmid_on
       rect:
         serializedVersion: 2
-        x: 486
-        y: 42
+        x: 144
+        y: 34
         width: 4
         height: 15
       alignment: 0
@@ -6035,11 +6722,55 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: tab_off
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 52
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 6, y: 0, z: 6, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7526f95aca0bc015fbf5bc3e744972
+      internalID: -2397023204564406066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tab_on
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 71
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 6, y: 0, z: 6, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f59dd56d52228979880dc0e3af558ca
+      internalID: 4804125500158313714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: tag_curl_left_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 25
+        x: 156
+        y: 35
         width: 14
         height: 14
       alignment: 0
@@ -6060,8 +6791,8 @@ TextureImporter:
       name: tag_curl_left_1
       rect:
         serializedVersion: 2
-        x: 18
-        y: 25
+        x: 172
+        y: 35
         width: 14
         height: 14
       alignment: 0
@@ -6082,8 +6813,8 @@ TextureImporter:
       name: tag_curl_left_2
       rect:
         serializedVersion: 2
-        x: 34
-        y: 25
+        x: 188
+        y: 35
         width: 14
         height: 14
       alignment: 0
@@ -6104,8 +6835,8 @@ TextureImporter:
       name: tag_curl_right_0
       rect:
         serializedVersion: 2
-        x: 50
-        y: 25
+        x: 204
+        y: 35
         width: 14
         height: 14
       alignment: 0
@@ -6126,8 +6857,8 @@ TextureImporter:
       name: tag_curl_right_1
       rect:
         serializedVersion: 2
-        x: 66
-        y: 25
+        x: 220
+        y: 35
         width: 14
         height: 14
       alignment: 0
@@ -6148,8 +6879,8 @@ TextureImporter:
       name: tag_curl_right_2
       rect:
         serializedVersion: 2
-        x: 82
-        y: 25
+        x: 236
+        y: 35
         width: 14
         height: 14
       alignment: 0
@@ -6170,8 +6901,8 @@ TextureImporter:
       name: tag_hole_off
       rect:
         serializedVersion: 2
-        x: 491
-        y: 31
+        x: 136
+        y: 24
         width: 8
         height: 8
       alignment: 0
@@ -6192,8 +6923,8 @@ TextureImporter:
       name: tag_hole_red
       rect:
         serializedVersion: 2
-        x: 501
-        y: 31
+        x: 146
+        y: 24
         width: 8
         height: 8
       alignment: 0
@@ -6214,8 +6945,8 @@ TextureImporter:
       name: tag_hole_teal
       rect:
         serializedVersion: 2
-        x: 2
-        y: 15
+        x: 156
+        y: 24
         width: 8
         height: 8
       alignment: 0
@@ -6236,8 +6967,8 @@ TextureImporter:
       name: tag_label_red
       rect:
         serializedVersion: 2
-        x: 440
-        y: 63
+        x: 80
+        y: 51
         width: 24
         height: 16
       alignment: 0
@@ -6258,8 +6989,8 @@ TextureImporter:
       name: tag_label_teal
       rect:
         serializedVersion: 2
-        x: 466
-        y: 63
+        x: 106
+        y: 51
         width: 24
         height: 16
       alignment: 0
@@ -6280,8 +7011,8 @@ TextureImporter:
       name: tag_option_off
       rect:
         serializedVersion: 2
-        x: 283
-        y: 278
+        x: 242
+        y: 368
         width: 40
         height: 40
       alignment: 0
@@ -6302,8 +7033,8 @@ TextureImporter:
       name: tag_option_on
       rect:
         serializedVersion: 2
-        x: 325
-        y: 278
+        x: 284
+        y: 368
         width: 40
         height: 40
       alignment: 0
@@ -6324,8 +7055,8 @@ TextureImporter:
       name: tag_paper_left
       rect:
         serializedVersion: 2
-        x: 367
-        y: 278
+        x: 326
+        y: 368
         width: 40
         height: 40
       alignment: 0
@@ -6346,8 +7077,8 @@ TextureImporter:
       name: tag_paper_right
       rect:
         serializedVersion: 2
-        x: 409
-        y: 278
+        x: 368
+        y: 368
         width: 40
         height: 40
       alignment: 0
@@ -6368,8 +7099,8 @@ TextureImporter:
       name: tag_stamp_moon
       rect:
         serializedVersion: 2
-        x: 236
-        y: 217
+        x: 432
+        y: 257
         width: 33
         height: 33
       alignment: 0
@@ -6390,8 +7121,8 @@ TextureImporter:
       name: tag_stamp_umbrella
       rect:
         serializedVersion: 2
-        x: 271
-        y: 217
+        x: 467
+        y: 257
         width: 33
         height: 33
       alignment: 0
@@ -6412,8 +7143,8 @@ TextureImporter:
       name: tag_string_left
       rect:
         serializedVersion: 2
-        x: 45
-        y: 154
+        x: 408
+        y: 193
         width: 30
         height: 26
       alignment: 0
@@ -6434,8 +7165,8 @@ TextureImporter:
       name: tag_string_right
       rect:
         serializedVersion: 2
-        x: 77
-        y: 154
+        x: 440
+        y: 193
         width: 30
         height: 26
       alignment: 0
@@ -6456,8 +7187,8 @@ TextureImporter:
       name: tag_window_left
       rect:
         serializedVersion: 2
-        x: 166
-        y: 340
+        x: 308
+        y: 540
         width: 120
         height: 66
       alignment: 0
@@ -6478,8 +7209,8 @@ TextureImporter:
       name: tag_window_right
       rect:
         serializedVersion: 2
-        x: 288
-        y: 340
+        x: 2
+        y: 460
         width: 120
         height: 66
       alignment: 0
@@ -6492,6 +7223,50 @@ TextureImporter:
       bones: []
       spriteID: c8a52ce9efe89e16ce1807bcac8184d5
       internalID: -508433819072132770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titletag_C
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 616
+        width: 150
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 0, z: 80, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b203620b1065e07e3de19060eb135310
+      internalID: -4530701840120526430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titletag_U
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 528
+        width: 150
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 50, y: 0, z: 80, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c9e7e6621bcaffc988faab7ea83f79
+      internalID: 2130275865304765927
       vertices: []
       indices: 
       edges: []
@@ -6511,6 +7286,18 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       arrow: 1563899416312178380
+      big_0: -6063089927208834583
+      big_1: 4343928487349991343
+      big_2: 672751859732948842
+      big_3: 1490224262730310012
+      big_4: 5639167761438239170
+      big_5: -2163716194179245341
+      big_6: 3048394776104991551
+      big_7: 9206046438156280399
+      big_8: -3846010191776642339
+      big_9: 8401611559859769996
+      big_colon: 2115104375053405451
+      big_dot: 3259709876797005404
       bosscard_off: 2499566078714704446
       bosscard_on: -1810092726608490720
       brolly_0: 9095994080803871653
@@ -6562,6 +7349,7 @@ TextureImporter:
       fall_boss_2: 3123165179833224354
       fall_boss_3: 7071993037151132050
       gap: -190371750465338380
+      gap_paper: -1113179308992936691
       glyph_0: 7335936475814764478
       glyph_1: -3569891247730665260
       glyph_2: 3793882364210432095
@@ -6603,6 +7391,7 @@ TextureImporter:
       glyph_move: 4804808669458671325
       glyph_right: -1062800380984146445
       glyph_up: 4732846269372178903
+      glyph_updown: -2663405628309525209
       half_C_0_0: 7938928343365182724
       half_C_0_1: -2950362745219880374
       half_C_1_0: -3737094035021821765
@@ -6643,6 +7432,7 @@ TextureImporter:
       key_shade: -372804790059458023
       knob: -4800015626809858953
       label_C: 8308751833791758164
+      label_S: 7713719252868882636
       label_U: 1796530293462841513
       ledge_icon_moon: 2994188473824993494
       ledge_icon_umbrella: 5223483618080359856
@@ -6675,6 +7465,10 @@ TextureImporter:
       ledge_splash_0: -1781948737891538796
       ledge_splash_1: 5849930138997586690
       ledge_splash_2: 6441780728509629978
+      logo_en_C: -2499138329287249661
+      logo_en_U: 1289080086553997098
+      logo_ko_C: 4453571380739876129
+      logo_ko_U: 4009364522473596882
       main_C: 3556635678592745773
       main_U: 5876738157285608762
       moon_0: 3485653234651196595
@@ -6707,11 +7501,17 @@ TextureImporter:
       plate_window: -8994126151973669687
       rag_21: 3535350841845013609
       rag_23: -5881422345775114988
+      rank_0: 2041746763552701602
+      rank_1: -6088406217047418786
+      rank_2: 6126977077365165307
       ring_off: -609152252174262715
       ring_on: -8670238221242335555
       ring_white: -3456158411940733051
       row_off: 4975624556704365831
       row_on: 3683499450606346266
+      sealround: -2176906179654239374
+      sealsquare: 3794097309703338792
+      sheet: -7727589918939521952
       skillcard_C: 1133409114631402802
       skillcard_U: -4989332116593590541
       skillcard_lit: 5535397127783068943
@@ -6727,6 +7527,8 @@ TextureImporter:
       skilltag_off_1: -6286237391147435156
       skilltag_off_2: 8874200325001036868
       skilltag_white: -9175279056978553594
+      slip: 5476649264779511740
+      slip_lost: 5610317997733708529
       stamp_C_0: 2579587746941057489
       stamp_C_1: 8667840020703411258
       stamp_C_2: -4388669503078339554
@@ -6745,6 +7547,8 @@ TextureImporter:
       stripend_on: 2866027382484556393
       stripmid_off: -8542232063369181071
       stripmid_on: 839695818332031914
+      tab_off: -2397023204564406066
+      tab_on: 4804125500158313714
       tag_curl_left_0: 5451271069432770069
       tag_curl_left_1: -1340272633949325926
       tag_curl_left_2: -2456571880367492589
@@ -6766,6 +7570,8 @@ TextureImporter:
       tag_string_right: -641943865695046370
       tag_window_left: -3719157290992068294
       tag_window_right: -508433819072132770
+      titletag_C: -4530701840120526430
+      titletag_U: 2130275865304765927
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

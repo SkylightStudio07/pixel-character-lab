@@ -4,7 +4,7 @@
 
 ![싸우다가 환경설정을 열어 전투 화면과 대화창을 바꾸고, 바뀐 화면으로 이어서 싸운다](Documentation~/settings.ko.gif)
 
-2D 도트 게임의 화면 표시를 담은 유니티 패키지입니다. 소포 꼬리표와 우표, 끈으로 만든 **전투 화면**, **대화창**, **환경설정**이 들어 있습니다. 전투 화면과 대화창은 모양이 세 가지씩 있습니다. 플레이어에게 무엇을 고르게 할지는 에셋 하나에서 미리 정하고, 플레이어는 게임을 하다가 환경설정에서 바로 바꿉니다.
+2D 도트 게임의 화면 표시를 담은 유니티 패키지입니다. 소포 꼬리표와 우표, 끈으로 만든 **제목**, **전투 화면**, **대화창**, **일시정지**, **환경설정**, **결과**, **순위표**가 들어 있습니다. 전투 화면과 대화창은 모양이 세 가지씩 있습니다. 플레이어에게 무엇을 고르게 할지는 에셋 하나에서 미리 정하고, 플레이어는 게임을 하다가 환경설정에서 바로 바꿉니다.
 
 | | 모양 |
 |---|---|
@@ -18,7 +18,7 @@
 
 Package Manager의 **Install package from git URL**에 `https://github.com/SkylightStudio07/pixel-character-lab.git?path=/unity/PixelUI`를 넣습니다. 이 폴더를 프로젝트의 `Packages/com.pixelcharacterlab.ui`로 복사해도 됩니다.
 
-먼저 보고 싶으면 패키지의 **Samples** 탭에서 **Pier**를 가져와 `Pier.unity`를 열고 Play를 누릅니다. X 베기, C 맞기, V 회복, B 큰 기술, T 대화, Esc 환경설정, Tab 인물 바꾸기.
+먼저 보고 싶으면 패키지의 **Samples** 탭에서 **Pier**를 가져와 `Pier.unity`를 열고 Play를 누릅니다. 방향키와 Z로 고르고 Esc로 돌아갑니다. 싸울 때는 X 베기, C 맞기, V 회복, B 큰 기술, T 대화, Tab 인물 바꾸기, Esc 일시정지입니다.
 
 ## 플레이어가 고를 것 정하기
 
@@ -76,8 +76,13 @@ public class UIExample : MonoBehaviour
 
 | 언제 | 부를 것 |
 |---|---|
-| 대화 중 | `Dialogue.Next()`, `Dialogue.Move(-1이나 1)` |
-| 환경설정 중 | `Settings.Move(가로, 세로)`, `Settings.Press()`, `Settings.Close()` |
+| 방향키 | `ui.Move(가로, 세로)`, 값은 -1, 0, 1 |
+| 확인 | `ui.Press()` |
+| 뒤로 | `ui.Back()`. 닫을 것이 없었으면 false이니 그때 일시정지를 연다 |
+| 키가 누구 것인지 | `ui.Busy`가 참이면 열린 화면이 있으니 캐릭터를 움직이지 않는다 |
+| `ui.Board.Writing`인 동안 | 먼저 `ui.Board.Type(Input.inputString)`과 `ui.Board.Composing = Input.compositionString`을 부르고, 그다음 Enter에만 `ui.Press()`. Input System이면 샘플처럼 `Keyboard.onTextInput`과 `onIMECompositionChange`를 쓴다 |
+
+맨 위에 열린 화면이 받습니다. 일시정지에서 뒤로를 누르면 첫 줄을 고른 것이 됩니다.
 
 - **환경설정 화면을 따로 만들 때:** `PixelChoices.Hud`, `PixelChoices.Dialogue` 등에 값을 넣으면 바로 바뀝니다. 고를 수 있는 값과 이름은 `PixelChoices.Offered`와 `PixelSettings.Label`이 알려 줍니다.
 - **카메라 흔들림:** 카메라를 흔들기 전에 `PixelChoices.Shake`도 확인합니다.
@@ -86,23 +91,59 @@ public class UIExample : MonoBehaviour
 - **작은 화면에 먼저 그리는 게임:** 그 카메라를 `drawnBy`에 넣습니다.
 - **부품만 쓸 때:** 모든 부품이 `Runtime/Resources/PixelUI/parts.png` 안에 스프라이트로 나뉘어 있습니다. 늘어나는 테두리도 잡혀 있어 Image Type을 Sliced로 두면 됩니다.
 
+## 제목, 일시정지, 결과, 순위표
+
+![제목에서 싸움을 시작해 일시정지를 거치고, 결과 영수증에 도장이 찍힌 뒤 순위표에 이름을 쓴다](Documentation~/menus.ko.gif)
+
+```csharp
+void Start()
+{
+    ui.Menu.OpenTitle("항구 경비대장", "제4부두 야간 경비", new[] { "시작하기", "순위표" });
+    ui.Menu.Chose += line => { if (!ui.Menu.IsTitle) return; if (line == 0) ui.Menu.Close(); else ShowBoard(); };
+    ui.Result.Chose += line => ui.Result.Close();
+    ui.Board.Wrote += name => Debug.Log(name);          // 저장은 게임에서
+}
+
+void Pause() { Time.timeScale = 0; ui.Menu.OpenPause("일시정지", "계속하기", "환경설정", "제목으로"); }
+
+void Finish()
+{
+    ui.Result.Open(new PixelRun { heading = "임무 완료", seconds = 37.48, health = 2, seal = "새 기록",
+        names = new[] { "쓰러뜨린 적", "맞은 횟수" }, numbers = new[] { "14", "1" } }, "다시 하기", "제목으로");
+}
+
+void ShowBoard()
+{
+    ui.Board.Open("순위표", "전체 기록", "내 기록");                  // 뒤의 둘은 탭
+    ui.Board.Show(new[] { new PixelRecord("moonhop", 33.87), new PixelRecord("", 37.48) }, 1);
+    ui.Board.Write();                                   // 플레이어가 둘째 줄에 이름을 쓴다
+}
+```
+
+- **닫을 때까지 열려 있습니다.** 그래서 제목이나 일시정지 위에 환경설정이나 순위표를 열었다가 닫으면 그대로 돌아옵니다.
+- **`Menu.Chose`는 제목과 일시정지가 함께 씁니다.** 어느 쪽인지는 `Menu.IsTitle`로 압니다.
+- **게임 이름:** 이 패키지의 두 인물은 그려 둔 제목 글자가 있습니다. 다른 이름은 큰 글꼴로 씁니다. 직접 그린 그림을 쓰려면 `OpenTitle`의 마지막 인수로 넣습니다. 크기는 340×40도트쯤까지입니다.
+- **졌을 때:** `lost = true`면 영수증이 찢어지고 도장이 네모가 됩니다. `Result.Sealed`는 도장이 찍히는 순간이라 소리를 넣기 좋습니다.
+- **기록:** 이 패키지는 기록을 저장하거나 보내지 않습니다. 플레이어가 탭을 넘기면 `Board.Turned`로 알려 주고, `Show`를 부를 때까지 불러오는 중이라고 씁니다. 순위가 한참 아래면 앞뒤 기록과 함께 보여 줍니다.
+
 ## 안 되는 것
 
 - 우표는 언제나 세 장, 달은 두 개, 큰 기술은 세 개까지입니다.
 - 마우스와 터치는 없습니다.
+- 결과 영수증은 여섯 줄까지, 순위표는 한 번에 여덟 줄까지 보입니다.
 - 화면이 640×360 픽셀보다 작으면 다 들어가지 않습니다.
-- 키 안내와 보스 이름은 줄을 바꾸지 않습니다.
+- 키 안내, 보스 이름, 메뉴의 줄은 줄을 바꾸지 않습니다.
 - Linear 색 공간에서는 비치는 부분(환경설정 뒤의 어둠, 빗물 턱)이 조금 다르게 보입니다. 그림은 Gamma에 맞춰 그렸습니다.
 
 ## 확인한 것
 
 유니티 6000.3.13f1, 윈도우에서:
 
-- **원래 그림과 비교:** 녹화한 전투 720장, 대화 216장, 환경설정 12장. 환경설정은 모두 같았습니다. 전투는 한 장 230,400도트 가운데 많아야 123도트가 달랐고, 떨어지는 조각 위에 글자가 겹친 자리였습니다. 대화는 129,600도트 가운데 많아야 80도트로, 밑줄이 자라는 동안이었습니다. Built-in과 URP 2D의 결과가 같습니다.
-- **빌드한 윈도우 게임:** 멈춘 동안 모양 바꾸기, 1706×720 화면, 껐다 켜도 고른 것이 남아 있는지.
-- **비용:** 바뀐 화면 한 장에 CPU 1ms 아래. 전투 화면은 많아야 1초에 25번 바뀝니다.
+- **원래 그림과 비교:** 녹화한 전투 720장, 대화 216장, 환경설정 12장, 메뉴 14장. 환경설정은 모두 같았고, 메뉴도 긴 순위표 아래에 유니티 쪽만 그리는 화살표를 빼면 같았습니다. 전투는 한 장 230,400도트 가운데 많아야 123도트가 달랐고, 떨어지는 조각 위에 글자가 겹친 자리였습니다. 대화는 129,600도트 가운데 많아야 80도트로, 밑줄이 자라는 동안이었습니다. Built-in과 URP 2D의 결과가 같습니다.
+- **빌드한 윈도우 게임:** 멈춘 동안 모양 바꾸기, 1706×720 화면, 껐다 켜도 고른 것이 남아 있는지. 샘플을 제목부터 순위표까지, 한글 이름 쓰기를 포함해 Input System 1.19.0의 가상 키 입력으로 해 보았습니다.
+- **비용:** 바뀐 화면 한 장에 CPU 1ms쯤. 전투 화면은 많아야 1초에 25번 바뀝니다.
 
-확인하지 않은 것: 모바일, 웹, 콘솔, 다른 유니티 버전.
+확인하지 않은 것: 실제 한글 키보드 입력(두 입력 방식 모두, 검사에서는 글자를 만들어 넣었습니다), 모바일, 웹, 콘솔, 다른 유니티 버전.
 
 ## 라이선스
 

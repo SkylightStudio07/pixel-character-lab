@@ -27,11 +27,11 @@ namespace PixelUI
         /// <summary>Stop the game yourself (Time.timeScale = 0).</summary>
         public void Open()
         {
-            if (IsOpen) return; IsOpen = true; age = 0; nudge = 99; selected = 0; rows.Clear();
+            if (IsOpen) return; IsOpen = true; ui.Touch(); age = 0; nudge = 99; selected = 0; rows.Clear();
             for (int i = 0; i < 6; i++) { var v = PixelChoices.Offered((Choice)i); if (v.Length > 1) rows.Add(new Row { what = (Choice)i, values = v }); }
             if (rows.Count > 0) rows.Add(new Row { button = true, back = true }); rows.Add(new Row { button = true }); Example(false); dirty = true; ui.Hud.Touch();
         }
-        public void Close() { if (!IsOpen) return; IsOpen = false; preview.Close(); dirty = true; ui.Hud.Touch(); Closed?.Invoke(); }
+        public void Close() { if (!IsOpen) return; IsOpen = false; preview.Close(); ui.Touch(); Closed?.Invoke(); }
         /// <summary>The arrow keys: across changes the value, down goes to the next line.</summary>
         public void Move(int across, int down)
         {

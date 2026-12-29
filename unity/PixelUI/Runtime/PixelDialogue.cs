@@ -103,10 +103,10 @@ namespace PixelUI
         }
 
         // ---------------------------------------------------------------- pictures
-        internal void Draw(int width, int height)
+        internal void Draw(int width, int height, bool show = true)
         {
-            if (!dirty && W == width && H == height) return; bool resized = W != width; W = width; H = height; dirty = false; pen.Begin();
-            if (now != null)
+            if (!dirty && W == width && H == height && show == visible) return; visible = show; bool resized = W != width; W = width; H = height; dirty = false; pen.Begin();
+            if (now != null && show)
             {
                 Load(); var kind = PixelChoices.Dialogue; if (kind != laidOut || resized) { if (now.rows != null && now.rows.Count > 0) now.rows = null; laidOut = kind; } if (now.rows == null) { bool all = shown >= now.text.Length; now.rows = Wrap(now.text, Speak(kind, now.who).text.width + W - file.width); if (now.page * Rows >= now.rows.Count) now.page = 0; if (all) shown = PageLength; shown = Math.Min(shown, PageLength); }
                 int d = now.who == PixelPerson.Captain ? 1 : -1;
@@ -120,7 +120,7 @@ namespace PixelUI
             }
             pen.End();
         }
-        DialogueWindow laidOut;
+        DialogueWindow laidOut; bool visible;
         static Side Speak(DialogueWindow kind, PixelPerson who) => file.windows[(int)kind].speakers[(int)who];
 
         void Paint(DialogueWindow kind, Line l, int upTo, int t, bool more)

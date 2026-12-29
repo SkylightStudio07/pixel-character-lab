@@ -28,7 +28,8 @@ namespace PixelUI
         public static Part[] Row(string name, int n) { var a = new Part[n]; for (int i = 0; i < n; i++) a[i] = Get(name + i); return a; }
     }
 
-    enum Face { Body, Bold, Small }
+    /// <summary>Huge: the small one three times as large, for a title without a picture of its own.</summary>
+    enum Face { Body, Bold, Small, Huge }
 
     /// <summary>Draws parts of the sheet, whole dots only. Made by PixelScreen.</summary>
     [AddComponentMenu(""), RequireComponent(typeof(CanvasRenderer))]
@@ -104,11 +105,11 @@ namespace PixelUI
 
         public Pen(Transform parent, string name, int layers, Font[] fonts)
         {
-            root = Make(parent, name).gameObject; parts = new PixelPainter[layers]; words = new PixelWriter[layers, 3];
+            root = Make(parent, name).gameObject; parts = new PixelPainter[layers]; words = new PixelWriter[layers, 4];
             for (int i = 0; i < layers; i++)
             {
                 parts[i] = Make(root.transform, "parts").gameObject.AddComponent<PixelPainter>(); parts[i].raycastTarget = false;
-                for (int f = 0; f < 3; f++) { var w = words[i, f] = Make(root.transform, ((Face)f).ToString()).gameObject.AddComponent<PixelWriter>(); w.raycastTarget = false; w.Use(fonts[f], f == 0 ? 15 : 12, f == 0 ? BodyAscent : SmallAscent); }
+                for (int f = 0; f < 4; f++) { var w = words[i, f] = Make(root.transform, ((Face)f).ToString()).gameObject.AddComponent<PixelWriter>(); w.raycastTarget = false; int size = f == 0 ? 15 : f == 3 ? 36 : 12; w.Use(fonts[Math.Min(f, 2)], size, f == 0 ? BodyAscent : SmallAscent * size / 12); }
             }
         }
         public const int BodyAscent = 15, SmallAscent = 12;
@@ -133,6 +134,8 @@ namespace PixelUI
         }
         public void Put(Part p, int x, int y) => Quad(x, y, p.w, p.h, p.x, p.y, p.w, p.h, White);
         public void Tint(Part p, int x, int y, Color32 c, bool mirror = false) => Quad(x, y, p.w, p.h, mirror ? p.x + p.w : p.x, p.y, mirror ? -p.w : p.w, p.h, c);
+        /// <summary>Coloured and stretched sideways between its borders.</summary>
+        public void Tint(Part p, int x, int y, int w, Color32 c) { Quad(x, y, p.l, p.h, p.x, p.y, p.l, p.h, c); Quad(x + p.l, y, w - p.l - p.r, p.h, p.x + p.l, p.y, p.w - p.l - p.r, p.h, c); Quad(x + w - p.r, y, p.r, p.h, p.x + p.w - p.r, p.y, p.r, p.h, c); }
         /// <summary>A piece of a part, stretched to w x h.</summary>
         public void Cut(Part p, int sx, int sy, int sw, int sh, int x, int y, int w, int h) => Quad(x, y, w, h, p.x + sx, p.y + sy, sw, sh, White);
         /// <summary>In nine pieces: the borders keep their size.</summary>
@@ -144,6 +147,16 @@ namespace PixelUI
                 Quad(x + (i == 0 ? 0 : i == 1 ? p.l : w - p.r), y + (j == 0 ? 0 : j == 1 ? p.t : h - p.b), i == 0 ? p.l : i == 1 ? w - p.l - p.r : p.r, j == 0 ? p.t : j == 1 ? h - p.t - p.b : p.b, p.x + (i == 0 ? 0 : i == 1 ? p.l : p.w - p.r), p.y + (j == 0 ? 0 : j == 1 ? p.t : p.h - p.b), i == 0 ? p.l : i == 1 ? mw : p.r, j == 0 ? p.t : j == 1 ? mh : p.b, White);
         }
         public void Rect(int x, int y, int w, int h, Color32 c) { if (w > 0 && h > 0) Quad(x, y, w, h, dot.x + 1, dot.y + 1, 2, 2, c); }
+        Image picture;
+        /// <summary>A picture that is not on the sheet, one dot for one of its pixels. Null: none. Lies on everything of this pen.</summary>
+        public void Picture(Sprite s, int x, int y)
+        {
+            if (!picture) { if (!s) return; picture = Make(root.transform, "picture").gameObject.AddComponent<Image>(); picture.raycastTarget = false; var t = picture.rectTransform; t.anchorMin = t.anchorMax = new Vector2(0, 1); }
+            picture.enabled = s; if (!s) return; picture.sprite = s; picture.rectTransform.sizeDelta = s.rect.size; picture.rectTransform.anchoredPosition = new Vector2(x + ox, -y - oy);
+        }
+        /// <summary>A time in letters of one width, so that it does not tremble. Returns its width.</summary>
+        public static int DigitsWidth(string s) { int w = 0; foreach (char c in s) w += c >= '0' && c <= '9' ? 8 : 5; return w; }
+        public void Digits(int x, int y, string s, Color32 c) { foreach (char ch in s) { int w = ch >= '0' && ch <= '9' ? 8 : 5; Letter(Face.Bold, x + ((w - Width(Face.Bold, One(ch))) >> 1), y, ch, c); x += w; } }
         public int Width(Face f, string s) => words[0, (int)f].Width(s);
         public void Text(Face f, int x, int y, string s, Color32 c) => words[layer, (int)f].Add(x + ox, y + oy, s, c);
         public void Letter(Face f, int x, int y, char ch, Color32 c) => Text(f, x, y, One(ch), c);

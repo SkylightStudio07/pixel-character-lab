@@ -113,7 +113,7 @@ namespace PixelUI
             skillcardLit = Sheet.Get("skillcard_lit"); skillcardOff = Sheet.Get("skillcard_off"); skillcardWhite = Sheet.Get("skillcard_white"); rag23 = Sheet.Get("rag_23"); rag21 = Sheet.Get("rag_21"); bosscardOn = Sheet.Get("bosscard_on"); bosscardOff = Sheet.Get("bosscard_off");
             stripOn = Sheet.Get("strip_on"); stripOff = Sheet.Get("strip_off"); stripWhite = Sheet.Get("strip_white"); midOn = Sheet.Get("stripmid_on"); midOff = Sheet.Get("stripmid_off"); endOn = Sheet.Get("stripend_on"); endOff = Sheet.Get("stripend_off");
             for (char c = '0'; c <= '9'; c++) glyphs[c] = Sheet.Get("glyph_" + c); for (char c = 'A'; c <= 'Z'; c++) glyphs[c] = Sheet.Get("glyph_" + c);
-            glyphs['↔'] = Sheet.Get("glyph_move"); glyphs['←'] = Sheet.Get("glyph_left"); glyphs['→'] = Sheet.Get("glyph_right"); glyphs['↑'] = Sheet.Get("glyph_up"); glyphs['↓'] = Sheet.Get("glyph_down");
+            glyphs['↔'] = Sheet.Get("glyph_move"); glyphs['←'] = Sheet.Get("glyph_left"); glyphs['→'] = Sheet.Get("glyph_right"); glyphs['↑'] = Sheet.Get("glyph_up"); glyphs['↓'] = Sheet.Get("glyph_down"); glyphs['↕'] = Sheet.Get("glyph_updown");
         }
         Look Load()
         {
@@ -141,10 +141,12 @@ namespace PixelUI
         bool shown;
 
         // --- shared
-        int KeysWidth(string keys) { int w = 0; foreach (char c in keys) w += (glyphs.TryGetValue(char.ToUpperInvariant(c), out var g) ? g.w : 5) + 7; return w; }
+        internal static int KeysWidth(string keys) { LoadShared(); int w = 0; foreach (char c in keys) w += (glyphs.TryGetValue(char.ToUpperInvariant(c), out var g) ? g.w : 5) + 7; return w; }
         /// <summary>kind 0: can be used, 1: cannot, 2: with a shade behind.</summary>
-        void Keys(int x, int y, string keys, int kind)
+        void Keys(int x, int y, string keys, int kind) => Keys(pen, x, y, keys, kind);
+        internal static void Keys(Pen pen, int x, int y, string keys, int kind)
         {
+            LoadShared();
             foreach (char c in keys)
             {
                 glyphs.TryGetValue(char.ToUpperInvariant(c), out var g); int w = (g?.w ?? 5) + 6;
@@ -186,7 +188,7 @@ namespace PixelUI
         void Label(int x, int y, string s) { int w = pen.Width(Face.Bold, s) + 18; pen.Put(label, x, y, w, 16); pen.Text(Face.Bold, x + 9, y + 2, s, White); }
         void Hint(bool paper)
         {
-            if (hintText == null || !PixelChoices.Hints || ui.Settings.IsOpen) return; int kw = KeysWidth(hintKeys), w = kw + pen.Width(Face.Small, hintText) + (paper ? 27 : 6), x = R(Math.Min(Math.Max(hintX - w / 2.0, 6), W - 6 - w)), y = hintY + At(Land, hintAge);
+            if (hintText == null || !PixelChoices.Hints || ui.Covered) return; int kw = KeysWidth(hintKeys), w = kw + pen.Width(Face.Small, hintText) + (paper ? 27 : 6), x = R(Math.Min(Math.Max(hintX - w / 2.0, 6), W - 6 - w)), y = hintY + At(Land, hintAge);
             if (paper) { pen.Put(hint, x, y, w, 21); Keys(x + 17, y + 4, hintKeys, 0); pen.Text(Face.Small, x + 21 + kw, y + 4, hintText, White); }
             else { x += 2; Keys(x, y + 4, hintKeys, 0); pen.Text(Face.Small, x + kw + 5, y + 5, hintText, Deep); pen.Text(Face.Small, x + kw + 4, y + 4, hintText, White); }
         }

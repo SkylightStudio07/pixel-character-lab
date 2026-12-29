@@ -4,7 +4,7 @@
 
 ![In the middle of a fight the settings are opened, the combat screen and the dialogue window are changed, and the fight goes on](Documentation~/settings.gif)
 
-A Unity package with the UI of a 2D pixel art game, made of parcel tags, stamps and twine: a **combat screen**, a **dialogue window** and the **settings**. There are three looks of the first two. You decide in one asset which of them the player may choose from, and the player changes them in the settings, in the middle of the game.
+A Unity package with the UI of a 2D pixel art game, made of parcel tags, stamps and twine: the **title**, a **combat screen**, a **dialogue window**, the **pause**, the **settings**, the **result** and a **leaderboard**. The combat screen and the dialogue window have three looks each. You decide in one asset which of them the player may choose from, and the player changes them in the settings, in the middle of the game.
 
 | | Looks |
 |---|---|
@@ -18,7 +18,7 @@ It is made for a game of 640×360 dots. Everything can be read without colour: w
 
 Give `https://github.com/SkylightStudio07/pixel-character-lab.git?path=/unity/PixelUI` to **Install package from git URL** in the Package Manager, or copy this folder to `Packages/com.pixelcharacterlab.ui` in your project.
 
-To try it, open the **Samples** tab of the package, import **Pier**, open `Pier.unity` and press Play. X cut, C take a blow, V heal, B big move, T talk, Esc settings, Tab the other person.
+To try it, open the **Samples** tab of the package, import **Pier**, open `Pier.unity` and press Play. Arrows and Z choose, Esc goes back. In the fight: X cut, C take a blow, V heal, B big move, T talk, Tab the other person, Esc pause.
 
 ## Decide what the player may choose
 
@@ -76,8 +76,13 @@ public class UIExample : MonoBehaviour
 
 | When | Call |
 |---|---|
-| In a conversation | `Dialogue.Next()`, `Dialogue.Move(-1 or 1)` |
-| In the settings | `Settings.Move(across, down)`, `Settings.Press()`, `Settings.Close()` |
+| Arrows | `ui.Move(across, down)`, each -1, 0 or 1 |
+| Yes | `ui.Press()` |
+| Back | `ui.Back()`. False if nothing was open that it could close: then open the pause |
+| Whose keys are they? | `ui.Busy`: something of the UI is open, the figure should stand still |
+| While `ui.Board.Writing` | First `ui.Board.Type(Input.inputString)` and `ui.Board.Composing = Input.compositionString`, then `ui.Press()` on Enter only. With the Input System: `Keyboard.onTextInput` and `onIMECompositionChange`, as in the sample |
+
+They go to whatever lies on top. In the pause, Back picks the first line.
 
 - **A settings screen of your own:** set `PixelChoices.Hud`, `PixelChoices.Dialogue` and so on. It takes effect at once. `PixelChoices.Offered` and `PixelSettings.Label` give you the values and their names.
 - **Your camera's shake:** ask `PixelChoices.Shake` too.
@@ -86,23 +91,59 @@ public class UIExample : MonoBehaviour
 - **A game that renders into a small picture first:** give its camera to `drawnBy`.
 - **The parts alone:** every part is a sprite in `Runtime/Resources/PixelUI/parts.png`, with its borders set for a sliced Image.
 
+## Title, pause, result, leaderboard
+
+![From the title into the fight, a pause, the receipt with its stamp, and the name written into the leaderboard](Documentation~/menus.gif)
+
+```csharp
+void Start()
+{
+    ui.Menu.OpenTitle("Harbour Captain", "Night watch at Pier 4", new[] { "Start", "Leaderboard" });
+    ui.Menu.Chose += line => { if (!ui.Menu.IsTitle) return; if (line == 0) ui.Menu.Close(); else ShowBoard(); };
+    ui.Result.Chose += line => ui.Result.Close();
+    ui.Board.Wrote += name => Debug.Log(name);          // keep it
+}
+
+void Pause() { Time.timeScale = 0; ui.Menu.OpenPause("Paused", "Go on", "Settings", "Title"); }
+
+void Finish()
+{
+    ui.Result.Open(new PixelRun { heading = "Job done", seconds = 37.48, health = 2, seal = "BEST",
+        names = new[] { "Foes beaten", "Blows taken" }, numbers = new[] { "14", "1" } }, "Again", "Title");
+}
+
+void ShowBoard()
+{
+    ui.Board.Open("Leaderboard", "All", "Mine");                  // the last two are tabs
+    ui.Board.Show(new[] { new PixelRecord("moonhop", 33.87), new PixelRecord("", 37.48) }, 1);
+    ui.Board.Write();                                   // the player writes into the second line
+}
+```
+
+- **They stay open** until you close them. So the settings or the leaderboard can lie on top of the title or the pause and give it back.
+- **`Menu.Chose` serves both** the title and the pause; `Menu.IsTitle` tells which.
+- **Name of the game:** the two characters of this package have drawn titles. Any other name is written in the large font, or give a picture of your own, at most about 340×40 dots, as the last argument of `OpenTitle`.
+- **A lost run:** `lost = true` tears the receipt and makes the stamp square. `Result.Sealed` is the moment the stamp comes down, for a sound.
+- **Records:** the package does not store or send any. When the player turns to another tab, `Board.Turned` asks you for its records; until you call `Show` the board says that it is loading. A record far down is shown together with those around it.
+
 ## What it cannot do
 
 - Always three stamps, two moons and at most three big moves.
 - No mouse or touch.
+- A receipt has at most six lines, and the leaderboard shows eight at once.
 - Below 640×360 screen pixels it does not fit.
-- `Hint` texts and boss names do not wrap.
+- Hints, boss names and lines of a menu do not wrap.
 - In Linear colour space the see-through parts (the dark behind the settings, the rain ledge) look a little different. Gamma is what they were drawn for.
 
 ## What was checked
 
 With Unity 6000.3.13f1 on Windows:
 
-- **Against the drawings:** 720 pictures of a recorded fight, 216 of dialogue and 12 of the settings. The settings were identical. In a picture of the fight at most 123 of 230,400 dots differed, where a letter lies over a falling scrap, and in one of dialogue at most 80 of 129,600, while an underline grows. The numbers are the same in the Built-in pipeline and in URP 2D.
-- **In a built Windows game:** changing the looks while the game is paused, a screen of 1706×720, and that the choices are still there after a restart.
-- **Cost:** below 1 ms on the processor for a picture that changes. The combat screen changes at most 25 times a second.
+- **Against the drawings:** 720 pictures of a recorded fight, 216 of dialogue 12 of the settings and 14 of the menus. The settings were identical, and so were the menus, apart from an arrow that Unity adds under a long leaderboard. In a picture of the fight at most 123 of 230,400 dots differed, where a letter lies over a falling scrap, and in one of dialogue at most 80 of 129,600, while an underline grows. The numbers are the same in the Built-in pipeline and in URP 2D.
+- **In a built Windows game:** changing the looks while the game is paused, a screen of 1706×720, and that the choices are still there after a restart. The sample was played from the title to the leaderboard with simulated keys of the Input System 1.19.0, a Korean name included.
+- **Cost:** about 1 ms on the processor for a picture that changes. The combat screen changes at most 25 times a second.
 
-Not checked: mobile, web, consoles, and versions of Unity other than this one.
+Not checked: a real Korean keyboard, with either input system (the letters were simulated), mobile, web, consoles, and versions of Unity other than this one.
 
 ## Licence
 
