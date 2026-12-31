@@ -399,6 +399,7 @@ Neither has an outline, a mouth or a nose. The Harbour Captain is drawn in small
 | `play/` | the page to pick a game, the courier stage with its sounds and the scripts that pack both, and Harbour Captain in `play/captain/` |
 | `unity/PixelLight/` | a [Unity package](unity/PixelLight/README.md) for pixel art maps: light in steps, shadows of walls, glow in rings |
 | `unity/PixelWeather/` | a [Unity package](unity/PixelWeather/README.md) with weather for pixel art scenes: rain, wet ground with reflections, snow with footprints, wind, mist. Ported from [Wet Pixels](https://github.com/DeadInternetStudios/wet-pixels) |
+| `unity/PixelPalette/` | a [Unity package](unity/PixelPalette/README.md) that changes the colours of sprites with one table picture: enemy variants, a flash on a hit, freezing from the feet up. Also ported from Wet Pixels |
 | `unity/PixelUI/` | a [Unity package](unity/PixelUI/README.md) with the whole UI made of parcel tags: title, combat screen, dialogue window with moving portraits, pause, settings, result and leaderboard. The combat screen and the dialogue window have three looks each, and you decide which ones the player may choose |
 | `docs/` | pictures for this page and notes on the first experiment |
 
@@ -412,7 +413,7 @@ The sounds in `play/` were generated with Stable Audio 3 Medium and are not unde
 
 The Galmuri font files in `unity/PixelUI/` are by Lee Minseo and under the [SIL Open Font License 1.1](unity/PixelUI/Runtime/Resources/PixelUI/Galmuri-LICENSE.txt), not MIT.
 
-The weather rules in `unity/PixelWeather/` are ported from Wet Pixels, Copyright (c) 2026 Dead Internet Studios, also [MIT](unity/PixelWeather/LICENSE.md).
+The weather rules in `unity/PixelWeather/` and the colour lookup in `unity/PixelPalette/` are ported from Wet Pixels, Copyright (c) 2026 Dead Internet Studios, also [MIT](unity/PixelWeather/LICENSE.md).
 
 Azusa (`docs/azusa.gif`) is unofficial fan art of a Blue Archive character and is not under MIT. The rights to Blue Archive and its characters belong to NEXON Games and the other rights holders.
 

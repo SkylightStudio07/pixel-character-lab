@@ -1,0 +1,15 @@
+{
+  "name": "com.pixelcharacterlab.palette",
+  "version": "1.0.0",
+  "displayName": "Pixel Palette",
+  "description": "Colour variants of pixel art sprites from one small table picture: other uniforms, a flash on a hit, a change that spreads over the figure. Works in the Built-in pipeline and in URP, in Gamma and in Linear.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "samples": [
+    {
+      "displayName": "Gang",
+      "description": "Four smugglers from one sprite sheet, each with colours of his own. They are hit, freeze from the feet up and thaw. Open Gang.unity and press Play.",
+      "path": "Samples~/Gang"
+    }
+  ]
+}
