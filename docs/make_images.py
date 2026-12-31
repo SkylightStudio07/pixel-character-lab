@@ -1,4 +1,4 @@
-"""Pictures for the README: docs/lineup.gif (both styles at the same scale), docs/how.png (grids -> bones -> sprite) and
+"""Pictures for the README: docs/lineup.gif (the characters at the same scale), docs/how.png (grids -> bones -> sprite) and
 docs/film-*.gif (the demo films at exactly twice their real size, so that they stay sharp on the page)."""
 import sys
 from pathlib import Path
@@ -16,12 +16,14 @@ from px_rig import rgb, rows_of
 BG, FLOOR, LINE, INK, DESK = '#1c2752', '#25325f', '#8798d2', '#c9d3f2', '#161d40'
 
 
-def lineup(cast=(('umbrella-courier', 82), ('umbrella-courier-small', 158)), size=(232, 72), ground=62, zoom=6):
-    """cast: folder name and the x where the character stands. All idles have 16 drawings of 80 ms."""
-    out = []
+def lineup(size=(160, 66), ground=57, zoom=8):
+    """Both couriers from their PNG drawings; the captain from docs/captain/idle.gif, four times its real size on one flat colour. All idles have 16 drawings of 80 ms."""
+    out = []; captain = Image.open(HERE / 'captain/idle.gif')
     for k in range(16):
         o = Image.new('RGBA', size, BG); d = ImageDraw.Draw(o); d.rectangle([0, ground, *size], fill=FLOOR); d.line([0, ground, size[0], ground], fill=LINE)
-        for name, x in cast: im = Image.open(ROOT / f'characters/{name}/out/idle/{k:02}.png').convert('RGBA'); o.alpha_composite(im.crop((146 - 72, 156 - ground, 146 + 72, 156)), (x - 72, 0)) if x >= 72 else None
+        for name, x in (('umbrella-courier', 38), ('umbrella-courier-small', 86)): im = Image.open(ROOT / f'characters/{name}/out/idle/{k:02}.png').convert('RGBA').crop((146 - 36, 156 - ground, 146 + 36, 156)); o.alpha_composite(im, (x - 36, 0))
+        captain.seek(k); im = captain.convert('RGB').resize((captain.width // 4, captain.height // 4), Image.NEAREST).convert('RGBA'); back = im.getpixel((0, 0)); im.putdata([(0, 0, 0, 0) if q == back else q for q in im.getdata()])
+        o.alpha_composite(im, (110, ground - im.getbbox()[3]))
         out.append(o.convert('RGB').resize((size[0] * zoom, size[1] * zoom), Image.NEAREST))
     out[0].save(HERE / 'lineup.gif', save_all=True, append_images=out[1:], duration=80, loop=0, disposal=1)
 
