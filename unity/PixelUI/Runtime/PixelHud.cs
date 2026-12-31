@@ -24,7 +24,7 @@ namespace PixelUI
         string bossName = "", bossStamp = ""; int boss, bossMax = 1, tBoss = -1, tGone, tHit = Long, hold; float lag; bool open; readonly int[] fall = new int[10];
         struct Torn { public int t; public float from, to; } readonly List<Torn> torn = new List<Torn>();
         string hintText, hintKeys; int hintX, hintY, hintAge; double seconds;
-        PixelPerson person; PixelMove[] moves; bool visible = true;
+        PixelPerson person; PixelMove[] moves; bool visible = true, drawn;
 
         internal PixelHud(PixelScreen ui, Pen pen) { this.ui = ui; this.pen = pen; moves = Usual(person); }
 
@@ -34,8 +34,10 @@ namespace PixelUI
         /// <summary>Up to three big moves.</summary>
         public PixelMove[] Moves { get => moves; set { moves = value ?? new PixelMove[0]; look = null; dirty = true; } }
         public bool Visible { get => visible; set { visible = value; dirty = true; } }
+        /// <summary>Only what is seen is heard: a game that sets everything up behind a menu makes no noise.</summary>
+        void Hear(PixelSound s) { if (drawn) ui.Hear(s); }
         /// <summary>0 to 3.</summary>
-        public int Health { get => hp; set { value = Mathf.Clamp(value, 0, MaxHealth); if (value == hp) return; was = hp; hp = value; tHp = 0; dirty = true; } }
+        public int Health { get => hp; set { value = Mathf.Clamp(value, 0, MaxHealth); if (value == hp) return; was = hp; hp = value; tHp = 0; dirty = true; Hear(hp < was ? PixelSound.Tear : PixelSound.Stick); } }
         /// <summary>0 to 12: two moons, six steps each. One full moon pays for one big move.</summary>
         public int Gauge
         {
@@ -43,19 +45,19 @@ namespace PixelUI
             set
             {
                 value = Mathf.Clamp(value, 0, MaxGauge); if (value == gauge) return;
-                if (value / Full > gauge / Full) tFull = 0; if (value / Full < gauge / Full) tUse = 0; if (gauge < Full && value >= Full) tReady = 0;
+                if (value / Full > gauge / Full) tFull = 0; if (value / Full < gauge / Full) tUse = 0; if (gauge < Full && value >= Full) { tReady = 0; Hear(PixelSound.Ready); }
                 gauge = value; dirty = true;
             }
         }
         /// <summary>A big move begins: its tag jumps. The gauge is yours to lower.</summary>
-        public void Use(int move) { skill = move; tSkill = 0; dirty = true; }
+        public void Use(int move) { skill = move; tSkill = 0; dirty = true; Hear(PixelSound.Use); }
         /// <summary>Time to show. Set it every frame or whenever it changes.</summary>
         public double Seconds { get => seconds; set { if (Math.Floor(seconds * 100) != Math.Floor(value * 100)) dirty = true; seconds = Math.Max(0, value); } }
 
         /// <summary>The strip of the boss comes in. helmet: with the stamp of the diver.</summary>
         public void ShowBoss(string name, int max, bool helmet = true)
         {
-            bossName = name; bossStamp = helmet ? "stamp_D" : ""; bossMax = Math.Max(1, max); boss = bossMax; lag = boss; tBoss = 0; tGone = 0; tHit = Long; open = false; torn.Clear(); for (int i = 0; i < 10; i++) fall[i] = Long; dirty = true;
+            bossName = name; bossStamp = helmet ? "stamp_D" : ""; bossMax = Math.Max(1, max); boss = bossMax; lag = boss; tBoss = 0; tGone = 0; tHit = Long; open = false; torn.Clear(); for (int i = 0; i < 10; i++) fall[i] = Long; dirty = true; ui.Hear(PixelSound.Boss);
         }
         /// <summary>Lower it at a blow. At 0 the strip falls away by itself.</summary>
         public int BossHealth
@@ -66,7 +68,7 @@ namespace PixelUI
                 if (tBoss < 0) return; value = Mathf.Clamp(value, 0, bossMax); if (value == boss) return;
                 if (value < boss)
                 {
-                    tHit = 0; hold = 7; torn.Add(new Torn { from = value / (float)bossMax, to = boss / (float)bossMax });
+                    tHit = 0; hold = 7; Hear(PixelSound.Rip); torn.Add(new Torn { from = value / (float)bossMax, to = boss / (float)bossMax });
                     for (int i = 0; i < 10; i++) if (boss * 10 > i * bossMax && i * bossMax >= value * 10) fall[i] = 0;
                 }
                 else lag = Mathf.Max(lag, value);
@@ -130,6 +132,7 @@ namespace PixelUI
 
         internal void Draw(int width, int height, bool show)
         {
+            drawn = show && visible;
             if (!dirty && W == width && H == height && show == shown) return; W = width; H = height; shown = show; dirty = false; pen.Begin();
             if (show && visible)
             {

@@ -16,7 +16,7 @@ namespace PixelUI
         static readonly int[] FromSide = { 60, 18, -3, 0 }, Stick = { -6, -2, 1, 0 }, Nudge = { 3, 1, -1, 0 };
         readonly PixelScreen ui; readonly Pen pen; readonly PixelDialogue preview; readonly List<Row> rows = new List<Row>(); bool dirty = true; int W, H, age, time, selected, nudge = 99, way = 1;
 
-        internal PixelSettings(PixelScreen ui, Pen pen, Pen previewPen) { this.ui = ui; this.pen = pen; preview = new PixelDialogue(ui, previewPen); }
+        internal PixelSettings(PixelScreen ui, Pen pen, Pen previewPen) { this.ui = ui; this.pen = pen; preview = new PixelDialogue(ui, previewPen) { example = true }; }
 
         public bool IsOpen { get; private set; }
         /// <summary>An example of the dialogue window is shown just now.</summary>
@@ -29,20 +29,20 @@ namespace PixelUI
         {
             if (IsOpen) return; IsOpen = true; ui.Touch(); age = 0; nudge = 99; selected = 0; rows.Clear();
             for (int i = 0; i < 6; i++) { var v = PixelChoices.Offered((Choice)i); if (v.Length > 1) rows.Add(new Row { what = (Choice)i, values = v }); }
-            if (rows.Count > 0) rows.Add(new Row { button = true, back = true }); rows.Add(new Row { button = true }); Example(false); dirty = true; ui.Hud.Touch();
+            if (rows.Count > 0) rows.Add(new Row { button = true, back = true }); rows.Add(new Row { button = true }); Example(false); dirty = true; ui.Hud.Touch(); ui.Hear(PixelSound.Slide);
         }
-        public void Close() { if (!IsOpen) return; IsOpen = false; preview.Close(); ui.Touch(); Closed?.Invoke(); }
+        public void Close() { if (!IsOpen) return; IsOpen = false; preview.Close(); ui.Touch(); ui.Hear(PixelSound.Back); Closed?.Invoke(); }
         /// <summary>The arrow keys: across changes the value, down goes to the next line.</summary>
         public void Move(int across, int down)
         {
-            if (!IsOpen) return; dirty = true; if (down != 0) { selected = (selected + Math.Sign(down) + rows.Count) % rows.Count; nudge = 99; Example(false); }
+            if (!IsOpen) return; dirty = true; if (down != 0) { int before = selected; selected = (selected + Math.Sign(down) + rows.Count) % rows.Count; if (selected != before) ui.Hear(PixelSound.Move); nudge = 99; Example(false); }
             if (across != 0) Change(Math.Sign(across));
         }
         /// <summary>The key that says yes: the next value, or the button.</summary>
-        public void Press() { if (!IsOpen) return; var r = rows[selected]; if (!r.button) Change(1); else if (r.back) { PixelChoices.Reset(); dirty = true; } else Close(); }
+        public void Press() { if (!IsOpen) return; var r = rows[selected]; if (!r.button) Change(1); else if (r.back) { PixelChoices.Reset(); dirty = true; ui.Hear(PixelSound.Press); } else Close(); }
         void Change(int by)
         {
-            var r = rows[selected]; if (r.button) return; int i = Array.IndexOf(r.values, PixelChoices.Get(r.what)); PixelChoices.Set(r.what, r.values[(i + by + r.values.Length) % r.values.Length]); nudge = 0; way = by; dirty = true; Example(true);
+            var r = rows[selected]; if (r.button) return; int i = Array.IndexOf(r.values, PixelChoices.Get(r.what)); PixelChoices.Set(r.what, r.values[(i + by + r.values.Length) % r.values.Length]); nudge = 0; way = by; dirty = true; ui.Hear(PixelSound.Change); Example(true);
         }
         void Example(bool again)
         {

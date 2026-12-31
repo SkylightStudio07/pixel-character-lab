@@ -41,7 +41,7 @@ namespace PixelUI
         static readonly int[] NameDrop = { 0, -9, -4, 1, 0 }, FromSide = { 60, 18, -3, 0 }, FromBelow = { 8, 3, -1, 0 };
         readonly PixelScreen ui; readonly Pen pen; bool dirty = true, enter; int W, H, age, time, optionAge, chosenAge = -1, shown; double letters; Line now, old; string[] options; int selected;
 
-        readonly Bust[] busts; int chat;
+        readonly Bust[] busts; int chat, ticked; internal bool example; void Hear(PixelSound s) { if (!example) ui.Hear(s); }
         internal PixelDialogue(PixelScreen ui, Pen pen, Bust[] busts = null) { this.ui = ui; this.pen = pen; this.busts = busts ?? new Bust[0]; }
 
         public bool IsOpen => now != null;
@@ -58,7 +58,7 @@ namespace PixelUI
         /// <summary>A line. More than two rows are shown one page after the other. face: how the portrait looks while it says so, and afterwards.</summary>
         public void Say(PixelPerson who, string name, string text, PixelFace face = PixelFace.Calm)
         {
-            enter = now == null || now.who != who; old = enter ? now : null; now = new Line { who = who, name = name, text = text }; options = null; chosenAge = -1; age = 0; shown = 0; letters = 0; Busy = true; Picked = -1; dirty = true; chat = 0; if (busts.Length > 0) busts[(int)who].Feel(face, true); Spoke?.Invoke(who);
+            enter = now == null || now.who != who; old = enter ? now : null; now = new Line { who = who, name = name, text = text }; options = null; chosenAge = -1; age = 0; shown = 0; letters = 0; Busy = true; Picked = -1; dirty = true; chat = 0; if (busts.Length > 0) busts[(int)who].Feel(face, true); Hear(enter ? PixelSound.Slide : PixelSound.Page); ticked = 0; Spoke?.Invoke(who);
         }
         /// <summary>Changes a portrait, also while the other one talks. A person who is not there yet comes in; before the first line, both come in together.</summary>
         public void Look(PixelPerson who, PixelFace face) { if (busts.Length > 0) busts[(int)who].Feel(face, now != null && now.who == who); }
@@ -72,13 +72,13 @@ namespace PixelUI
         public void Next()
         {
             if (now == null || !Busy) return; dirty = true;
-            if (options != null) { if (chosenAge < 0 && optionAge > options.Length * 2) { chosenAge = 0; } return; }
+            if (options != null) { if (chosenAge < 0 && optionAge > options.Length * 2) { chosenAge = 0; Hear(PixelSound.Press); } return; }
             if (Typing) { if (age >= (enter ? Lead : 0)) { shown = PageLength; letters = shown; } return; }
-            if (now.rows != null && (now.page + 1) * Rows < now.rows.Count) { now.page++; shown = 0; letters = 0; return; }
+            if (now.rows != null && (now.page + 1) * Rows < now.rows.Count) { now.page++; shown = 0; letters = 0; ticked = 0; Hear(PixelSound.Page); return; }
             Busy = false;
         }
         /// <summary>Up (-1) or down (1) among the answers.</summary>
-        public void Move(int by) { if (options == null || chosenAge >= 0) return; selected = (selected + by % options.Length + options.Length) % options.Length; dirty = true; }
+        public void Move(int by) { if (options == null || chosenAge >= 0) return; if (options.Length > 1 && by % options.Length != 0) Hear(PixelSound.Move); selected = (selected + by % options.Length + options.Length) % options.Length; dirty = true; }
         public void Close() { now = old = null; options = null; Busy = false; dirty = true; foreach (var b in busts) b.Gone(); }
 
         int PageLength { get { if (now.rows == null) return now.text.Length; int n = 0; for (int i = now.page * Rows; i < Math.Min(now.rows.Count, (now.page + 1) * Rows); i++) n += now.rows[i].Length; return n; } }
@@ -103,6 +103,7 @@ namespace PixelUI
             if (chosenAge >= 0 && ++chosenAge >= Blink) { Picked = selected; options = null; chosenAge = -1; Busy = false; }
             if (age < (enter ? Lead : 1) || !Typing) return; var s = PixelChoices.TextSpeed; if (s == TextSpeed.AtOnce) { shown = PageLength; chat = Math.Max(4, Math.Min(24, shown / 2)); return; }
             int at = Math.Min(shown, now.text.Length - 1); bool wide = now.text.Length > 0 && now.text[at] >= 0x1100; letters += (s == TextSpeed.Slow ? 1 / 3.0 : s == TextSpeed.Normal ? .5 : 1) * (wide ? 1 : 2); shown = Math.Min(PageLength, (int)letters);
+            if (age >= ticked && Talk >= 0) { ticked = age + 2; ui.Hear(PixelSound.Letter); }
         }
 
         /// <summary>One row if it fits. Otherwise break where a sentence ends, and if that does not fit, as evenly as possible. More rows only when two are not enough.</summary>

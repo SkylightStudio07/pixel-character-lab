@@ -89,7 +89,7 @@ public class UIExample : MonoBehaviour
 - **환경설정 화면을 따로 만들 때:** `PixelChoices.Hud`, `PixelChoices.Dialogue` 등에 값을 넣으면 바로 바뀝니다. 고를 수 있는 값과 이름은 `PixelChoices.Offered`와 `PixelSettings.Label`이 알려 줍니다.
 - **카메라 흔들림:** 카메라를 흔들기 전에 `PixelChoices.Shake`도 확인합니다.
 - **큰 기술:** `Hud.Moves = new[] { new PixelMove("cross", "↔B") }`. 그림은 `cross`, `veil`, `anchor`, `throw`, `whirl`, `dive`, 키는 영문자, 숫자, ↔ ← → ↑ ↓.
-- **글자 나오는 소리:** 글자가 나오는 동안 `Dialogue.Typing`이 참이고, 누가 말을 시작했는지는 `Dialogue.Spoke`가 알려 줍니다.
+- **소리:** 패키지는 소리를 내지 않습니다. 대신 `ui.Heard += sound => …`가 소리를 낼 순간을 알려 줍니다. 줄을 고를 때, 글자가 써질 때, 우표가 뜯길 때, 도장이 찍힐 때 등 열여섯 가지이며 `PixelSound`에 모두 있습니다.
 - **작은 화면에 먼저 그리는 게임:** 그 카메라를 `drawnBy`에 넣습니다.
 - **부품만 쓸 때:** 모든 부품이 `Runtime/Resources/PixelUI/parts.png` 안에 스프라이트로 나뉘어 있습니다. 늘어나는 테두리도 잡혀 있어 Image Type을 Sliced로 두면 됩니다.
 

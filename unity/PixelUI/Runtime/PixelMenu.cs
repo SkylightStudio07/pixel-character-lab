@@ -10,8 +10,8 @@ namespace PixelUI
         static readonly Color32 Ink = Pen.Hex(0x2b2450), Pale = Pen.Hex(0xc9c2dc); static readonly int[] FromSide = { 60, 18, -3, 0 };
         public string[] items = new string[0]; public int selected, chosen = -1;
         public void Set(string[] items) { this.items = items ?? new string[0]; selected = 0; chosen = -1; }
-        public void Move(int down) { if (down != 0 && chosen < 0 && items.Length > 0) selected = (selected + Math.Sign(down) + items.Length) % items.Length; }
-        public void Press() { if (chosen < 0 && items.Length > 0) chosen = 0; }
+        public bool Move(int down) { int before = selected; if (down != 0 && chosen < 0 && items.Length > 0) selected = (selected + Math.Sign(down) + items.Length) % items.Length; return selected != before; }
+        public bool Press() { if (chosen >= 0 || items.Length == 0) return false; chosen = 0; return true; }
         /// <summary>True when the picked tag has finished blinking.</summary>
         public bool Step() { if (chosen < 0 || ++chosen < BlinkSteps) return false; chosen = -1; return true; }
         public void Draw(Pen pen, string who, int x, int y, int w, int age)
@@ -49,12 +49,12 @@ namespace PixelUI
         public void OpenTitle(string name, string below, string[] items, Sprite logo = null) { Open(name, items, true); this.below = below ?? ""; this.logo = logo; }
         /// <summary>The pause, over the game. Stop the game yourself (Time.timeScale = 0). The first line should go on with the game: the key that goes back picks it.</summary>
         public void OpenPause(string heading, params string[] items) => Open(heading, items, false);
-        void Open(string name, string[] items, bool title) { this.name = name ?? ""; list.Set(items); IsTitle = title; IsOpen = true; age = 0; ui.Touch(); }
+        void Open(string name, string[] items, bool title) { this.name = name ?? ""; list.Set(items); IsTitle = title; IsOpen = true; age = 0; ui.Touch(); ui.Hear(PixelSound.Slide); }
         public void Close() { if (!IsOpen) return; IsOpen = IsTitle = false; ui.Touch(); }
 
-        public void Move(int down) { if (!IsOpen) return; list.Move(down); dirty = true; }
-        public void Press() { if (!IsOpen) return; list.Press(); dirty = true; }
-        internal void Back() { if (list.chosen >= 0) return; list.selected = 0; list.Press(); dirty = true; }
+        public void Move(int down) { if (!IsOpen) return; if (list.Move(down)) ui.Hear(PixelSound.Move); dirty = true; }
+        public void Press() { if (!IsOpen) return; if (list.Press()) ui.Hear(PixelSound.Press); dirty = true; }
+        internal void Back() { if (list.chosen >= 0) return; list.selected = 0; if (list.Press()) ui.Hear(PixelSound.Back); dirty = true; }
         internal void Touch() => dirty = true;
         internal void Step() { if (!IsOpen) return; age++; dirty = true; if (list.Step()) Chose?.Invoke(list.selected); }
 

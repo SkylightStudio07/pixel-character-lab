@@ -27,25 +27,26 @@ namespace PixelUI
         public event Action Closed;
 
         /// <summary>Opens it empty, as long as the records are on their way.</summary>
-        public void Open(string heading, params string[] tabs) { this.heading = heading ?? ""; this.tabs = tabs ?? new string[0]; tab = 0; records = null; mine = -1; Writing = false; note = ""; IsOpen = true; age = 0; ui.Touch(); }
+        public void Open(string heading, params string[] tabs) { this.heading = heading ?? ""; this.tabs = tabs ?? new string[0]; tab = 0; records = null; mine = -1; Writing = false; note = ""; IsOpen = true; age = 0; ui.Touch(); ui.Hear(PixelSound.Slide); }
         /// <summary>The records, best first. mine: which of them is the player's, or -1. note: a line below, for example that there is no connection.</summary>
         public void Show(IList<PixelRecord> records, int mine = -1, string note = "") { this.records = records ?? new PixelRecord[0]; this.mine = mine < this.records.Count ? mine : -1; this.note = note ?? ""; from = 0; scrolled = false; Writing = false; age = Math.Min(age, 4); dirty = true; }
         /// <summary>The player writes the name into the own line. Pass the letters on with Type.</summary>
         public void Write(string start = "", int most = 10) { if (mine < 0) throw new InvalidOperationException("Pixel UI: Show the records with the player's own line before you Write"); name = start ?? ""; this.most = most; composing = ""; Writing = true; dirty = true; }
         /// <summary>Letters from the keyboard, as they come: Input.inputString or Keyboard.onTextInput. Backspace takes one away.</summary>
-        public void Type(string letters) { if (!Writing || letters == null) return; foreach (char c in letters) if (c == '\b') { if (name.Length > 0) name = name.Substring(0, name.Length - (name.Length > 1 && char.IsLowSurrogate(name[name.Length - 1]) ? 2 : 1)); } else if (!char.IsControl(c) && name.Length < most) name += c; dirty = true; }
+        public void Type(string letters) { if (!Writing || letters == null) return; string old = name; foreach (char c in letters) if (c == '\b') { if (name.Length > 0) name = name.Substring(0, name.Length - (name.Length > 1 && char.IsLowSurrogate(name[name.Length - 1]) ? 2 : 1)); } else if (!char.IsControl(c) && name.Length < most) name += c; if (name != old) Tick(); dirty = true; }
+        int ticked = -1; void Tick() { if (ticked == time) return; ticked = time; ui.Hear(PixelSound.Letter); }
         /// <summary>The letter that is not finished yet, for Korean: Input.compositionString or Keyboard.onIMECompositionChange.</summary>
-        public string Composing { get => composing; set { value = value ?? ""; if (composing == value) return; composing = value; dirty = true; } }
-        public void Close() { if (!IsOpen) return; IsOpen = Writing = false; ui.Touch(); Closed?.Invoke(); }
+        public string Composing { get => composing; set { value = value ?? ""; if (composing == value) return; composing = value; if (value != "") Tick(); dirty = true; } }
+        public void Close() { if (!IsOpen) return; IsOpen = Writing = false; ui.Touch(); ui.Hear(PixelSound.Back); Closed?.Invoke(); }
 
         public void Move(int across, int down)
         {
             if (!IsOpen || Writing) return; dirty = true;
-            if (across != 0 && tabs.Length > 1) { tab = (tab + Math.Sign(across) + tabs.Length) % tabs.Length; records = null; mine = -1; note = ""; Turned?.Invoke(tab); }
-            if (down != 0 && records != null && records.Count > Shown) { if (!scrolled) { scrolled = true; from = mine >= Shown ? Math.Max(0, mine - Shown / 2) : 0; } from = Mathf.Clamp(from + Math.Sign(down), 0, records.Count - Shown); }
+            if (across != 0 && tabs.Length > 1) { tab = (tab + Math.Sign(across) + tabs.Length) % tabs.Length; records = null; mine = -1; note = ""; ui.Hear(PixelSound.Change); Turned?.Invoke(tab); }
+            if (down != 0 && records != null && records.Count > Shown) { if (!scrolled) { scrolled = true; from = mine >= Shown ? Math.Max(0, mine - Shown / 2) : 0; } int before = from; from = Mathf.Clamp(from + Math.Sign(down), 0, records.Count - Shown); if (from != before) ui.Hear(PixelSound.Move); }
         }
         /// <summary>Finishes the name, or closes the board.</summary>
-        public void Press() { if (!IsOpen) return; if (!Writing) { Close(); return; } if (composing != "" || name.Trim() == "") return; Writing = false; name = name.Trim(); var r = records[mine]; r.name = name; if (records is PixelRecord[] a) a[mine] = r; else if (!records.IsReadOnly) records[mine] = r; dirty = true; Wrote?.Invoke(name); }
+        public void Press() { if (!IsOpen) return; if (!Writing) { Close(); return; } if (composing != "" || name.Trim() == "") return; Writing = false; ui.Hear(PixelSound.Stick); name = name.Trim(); var r = records[mine]; r.name = name; if (records is PixelRecord[] a) a[mine] = r; else if (!records.IsReadOnly) records[mine] = r; dirty = true; Wrote?.Invoke(name); }
         internal void Back() { if (Writing) { Writing = false; dirty = true; } else Close(); }
         internal void Touch() => dirty = true;
         internal void Step() { if (!IsOpen) return; age++; time++; dirty = true; }

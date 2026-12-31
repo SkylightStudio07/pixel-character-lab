@@ -29,6 +29,10 @@ namespace PixelUI
         public int Height { get; private set; } = 360;
         public int Scale { get; private set; } = 1;
 
+        /// <summary>The moment for a sound. The package plays none itself.</summary>
+        public event Action<PixelSound> Heard;
+        internal void Hear(PixelSound s) => Heard?.Invoke(s);
+
         const float HudStep = .04f, WindowStep = .05f;
         Canvas canvas; Pen shade; float hudTime, windowTime; bool dim; int dimW, dimH;
 

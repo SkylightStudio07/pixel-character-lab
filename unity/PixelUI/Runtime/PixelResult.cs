@@ -26,17 +26,19 @@ namespace PixelUI
         /// <summary>The clerk's stamp comes down: the moment for a sound.</summary>
         public event Action Sealed;
 
-        public void Open(PixelRun run, params string[] items) { this.run = run ?? new PixelRun(); list.Set(items); IsOpen = true; age = 0; ui.Touch(); }
+        public void Open(PixelRun run, params string[] items) { this.run = run ?? new PixelRun(); list.Set(items); IsOpen = true; age = 0; ui.Touch(); ui.Hear(PixelSound.Slide); }
         public void Close() { if (!IsOpen) return; IsOpen = false; ui.Touch(); }
-        public void Move(int down) { if (!IsOpen || age < ListAt) return; list.Move(down); dirty = true; }
+        public void Move(int down) { if (!IsOpen || age < ListAt) return; if (list.Move(down)) ui.Hear(PixelSound.Move); dirty = true; }
         /// <summary>Picks a line. While the receipt is still being filled in, it is finished at once.</summary>
-        public void Press() { if (!IsOpen) return; dirty = true; if (age < ListAt) { bool before = age < SealAt; age = ListAt; if (before && HasSeal) Sealed?.Invoke(); } else list.Press(); }
+        public void Press() { if (!IsOpen) return; dirty = true; if (age < ListAt) { bool before = age < SealAt; age = ListAt; if (before) Seal(); } else if (list.Press()) ui.Hear(PixelSound.Press); }
+        void Seal() { if (!HasSeal) return; ui.Hear(run.lost ? PixelSound.Returned : PixelSound.Seal); Sealed?.Invoke(); }
+        void Fill() { for (int i = 0; i < Lines; i++) if (age == LineAt(i)) ui.Hear(PixelSound.Row); for (int i = 0; i < 3 && i < run.health; i++) if (age == StampAt(i)) ui.Hear(PixelSound.Stick); if (age == SealAt) Seal(); }
 
         int Lines => Math.Min(6, Math.Min(run.names?.Length ?? 0, run.numbers?.Length ?? 0));
         bool HasSeal => !string.IsNullOrEmpty(run.seal);
         const int TimeAt = 7, TimeSteps = 8; int LineAt(int i) => TimeAt + TimeSteps + 1 + i * 3; int StampAt(int i) => LineAt(Lines) + 1 + i * 2; int SealAt => StampAt(3) + 3; int ListAt => HasSeal ? SealAt + 6 : StampAt(3);
         internal void Touch() => dirty = true;
-        internal void Step() { if (!IsOpen) return; age++; dirty = true; if (age == SealAt && HasSeal) Sealed?.Invoke(); if (list.Step()) Chose?.Invoke(list.selected); }
+        internal void Step() { if (!IsOpen) return; age++; dirty = true; Fill(); if (list.Step()) Chose?.Invoke(list.selected); }
 
         internal void Draw(int width, int height, bool show) { if (!dirty && W == width && H == height && shown == show) return; W = width; H = height; shown = show; dirty = false; pen.Begin(); if (IsOpen && show) Paint(); pen.End(); }
         void Paint()

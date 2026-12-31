@@ -89,7 +89,7 @@ They go to whatever lies on top. In the pause, Back picks the first line.
 - **A settings screen of your own:** set `PixelChoices.Hud`, `PixelChoices.Dialogue` and so on. It takes effect at once. `PixelChoices.Offered` and `PixelSettings.Label` give you the values and their names.
 - **Your camera's shake:** ask `PixelChoices.Shake` too.
 - **Big moves:** `Hud.Moves = new[] { new PixelMove("cross", "↔B") }`. Signs: `cross`, `veil`, `anchor`, `throw`, `whirl`, `dive`. Keys: letters, digits and ↔ ← → ↑ ↓.
-- **A sound for the letters:** `Dialogue.Typing` is true while they appear, and `Dialogue.Spoke` tells who begins.
+- **Sounds:** the package plays none. `ui.Heard += sound => …` tells you the moment for each: a line chosen, a letter written, a stamp torn off, the seal coming down (`PixelSound` lists all sixteen).
 - **A game that renders into a small picture first:** give its camera to `drawnBy`.
 - **The parts alone:** every part is a sprite in `Runtime/Resources/PixelUI/parts.png`, with its borders set for a sliced Image.
 
