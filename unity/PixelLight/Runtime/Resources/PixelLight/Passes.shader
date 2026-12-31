@@ -6,7 +6,7 @@ Shader "Hidden/PixelLight/Passes"
     #include "UnityCG.cginc"
     #include "Packages/com.pixelcharacterlab.light/Runtime/Shaders/PixelLight.hlsl"
     float4 _Origin, _Right, _Up, _Cut, _Channel, _Tint, _PixelLightWay; float _Strength, _Low; Texture2D<float4> _Picture; Texture2D _PixelLightSource; SamplerState sampler_LinearClamp;
-    float2 dot1() { float w, h; _PixelLightSource.GetDimensions(w, h); return 1 / float2(w, h); }
+    float2 dot1() { return _PixelLightWay.zw; }        // one dot of the source
     struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float2 px : TEXCOORD1; };
     v2f box(uint id : SV_VertexID)                     // six corners: left bottom, left top, right top, left bottom, right top, right bottom
     {
@@ -30,7 +30,7 @@ Shader "Hidden/PixelLight/Passes"
             HLSLPROGRAM
             #pragma vertex box
             #pragma fragment frag
-            float4 frag(v2f i) : SV_Target { uint w, h; _Picture.GetDimensions(w, h); if (dot(_Picture.Load(int3((int2)floor(i.uv * float2(w, h)), 0)), _Channel) < .5) discard; return 1; }
+            float4 frag(v2f i) : SV_Target { if (dot(_Picture.Load(int3((int2)floor(i.uv * _Cut.zw), 0)), _Channel) < .5) discard; return 1; }
             ENDHLSL
         }
         Pass    // 1: a box that stops light

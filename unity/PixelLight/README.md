@@ -120,6 +120,7 @@ With Unity 6000.3.13f1 on Windows, Direct3D 11, RTX 5060 Ti:
 - **Rings of the glow:** in 2,500 pictures of a walk through a map, less than 0.001 % of the pixels in a picture jumped visibly (by more than 4 of 255) because of the rings, and 0.24 % in the worst one.
 - **Builds:** a small Windows game in both pipelines showed the same picture as the editor. Switching `PixelLights` off and on, and a `Flash` that is gone one picture later, were checked too.
 - **Sample:** built as a Windows game in both pipelines. 400 pictures in a row were identical.
+- **Graphics APIs:** 54 pictures of the sample, compared with Direct3D 11. OpenGL differs by at most 131 pixels a picture, Vulkan by about 1 px along the edges of the light steps. Up to 1.2.0 the map was black on OpenGL; 1.2.1 fixes that.
 - **Cost:** at 640×360, 16 lights with shadows and glow add 0.1 to 0.2 ms to a picture.
 
 Not checked: mobile, web builds, other graphics cards, the Play button of the editor, and use with Pixel Perfect Camera or Cinemachine.

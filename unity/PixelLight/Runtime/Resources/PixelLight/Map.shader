@@ -19,9 +19,9 @@ Shader "PixelLight/Map"
         #pragma target 3.5
         #include "UnityCG.cginc"
         #include "Packages/com.pixelcharacterlab.light/Runtime/Shaders/PixelLight.hlsl"
-        Texture2D<float4> _Lit, _Paint, _Form, _Haze; float _Gain, _Strength; float4 _Air;
+        Texture2D<float4> _Lit, _Paint, _Form, _Haze; float _Gain, _Strength; float4 _Air, _Lit_TexelSize;
         struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float2 world : TEXCOORD1; };
-        int3 dots(float2 uv) { uint w, h; _Lit.GetDimensions(w, h); return int3((int2)floor(uv * float2(w, h)), 0); }
+        int3 dots(float2 uv) { return int3((int2)floor(uv * _Lit_TexelSize.zw), 0); }      // not GetDimensions: OpenGL gives a wrong size
         ENDHLSL
         Pass
         {

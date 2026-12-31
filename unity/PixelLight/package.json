@@ -1,6 +1,6 @@
 {
   "name": "com.pixelcharacterlab.light",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "displayName": "Pixel Light",
   "description": "Light for 2D pixel art: brightness in steps, shadows of walls, and a glow only round things that shine. Works in the Built-in pipeline and in URP.",
   "unity": "6000.0",

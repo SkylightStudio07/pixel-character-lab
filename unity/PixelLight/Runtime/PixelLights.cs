@@ -108,7 +108,7 @@ namespace PixelLight
             foreach (var b in blocks)
             {
                 var r = b.Pixels(p); if (r.xMax <= area.xMin || r.yMax <= area.yMin || r.xMin >= area.xMax || r.yMin >= area.yMax) continue;
-                with.Clear(); with.SetVector(Id.Origin, new Vector4(r.x, r.y)); with.SetVector(Id.Right, new Vector4(r.width, 0)); with.SetVector(Id.Up, new Vector4(0, r.height)); if (b.picture) { with.SetTexture(Id.Picture, b.picture); with.SetVector(Id.Channel, b.Mask); }
+                with.Clear(); with.SetVector(Id.Origin, new Vector4(r.x, r.y)); with.SetVector(Id.Right, new Vector4(r.width, 0)); with.SetVector(Id.Up, new Vector4(0, r.height)); if (b.picture) { with.SetTexture(Id.Picture, b.picture); with.SetVector(Id.Cut, new Vector4(0, 0, b.picture.width, b.picture.height)); with.SetVector(Id.Channel, b.Mask); }
                 todo.DrawProcedural(Matrix4x4.identity, passes, b.picture ? 0 : 1, MeshTopology.Triangles, 6, 1, with);
             }
             todo.SetRenderTarget(shadow); todo.DrawProcedural(Matrix4x4.identity, passes, 2, MeshTopology.Triangles, 3);
@@ -122,9 +122,9 @@ namespace PixelLight
             for (int i = 1; i < glows.Count; i++) { var g = glows[i]; int k = i; while (k > 0 && glows[k - 1].Behind(g) > 0) { glows[k] = glows[k - 1]; k--; } glows[k] = g; }      // nearly sorted from the last picture
             foreach (var g in glows) g.Draw(todo, passes, with, area, p);
             var fine = glowSteps > 0 && SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf) ? RenderTextureFormat.ARGBHalf : RenderTextureFormat.ARGB32; Keep(ref shine, w, h, fine, FilterMode.Bilinear);      // with 8 bits the faint outer rings would change their hue from dot to dot
-            todo.SetGlobalTexture(Id.Source, Id.Bright); todo.SetRenderTarget(shine); todo.DrawProcedural(Matrix4x4.identity, passes, 3, MeshTopology.Triangles, 3);
-            todo.GetTemporaryRT(Id.Half, w, h, 0, FilterMode.Bilinear, fine, RenderTextureReadWrite.Linear); todo.SetGlobalVector(Id.Way, new Vector4(1, 0)); todo.SetGlobalTexture(Id.Source, shine); todo.SetRenderTarget(Id.Half); todo.DrawProcedural(Matrix4x4.identity, passes, 4, MeshTopology.Triangles, 3);
-            todo.SetGlobalVector(Id.Way, new Vector4(0, 1)); todo.SetGlobalTexture(Id.Source, Id.Half); todo.SetRenderTarget(shine); todo.DrawProcedural(Matrix4x4.identity, passes, 4, MeshTopology.Triangles, 3); todo.ReleaseTemporaryRT(Id.Half); todo.ReleaseTemporaryRT(Id.Bright);
+            todo.SetGlobalVector(Id.Way, new Vector4(0, 0, 1f / area.width, 1f / area.height)); todo.SetGlobalTexture(Id.Source, Id.Bright); todo.SetRenderTarget(shine); todo.DrawProcedural(Matrix4x4.identity, passes, 3, MeshTopology.Triangles, 3);
+            todo.GetTemporaryRT(Id.Half, w, h, 0, FilterMode.Bilinear, fine, RenderTextureReadWrite.Linear); todo.SetGlobalVector(Id.Way, new Vector4(1, 0, 1f / w, 1f / h)); todo.SetGlobalTexture(Id.Source, shine); todo.SetRenderTarget(Id.Half); todo.DrawProcedural(Matrix4x4.identity, passes, 4, MeshTopology.Triangles, 3);
+            todo.SetGlobalVector(Id.Way, new Vector4(0, 1, 1f / w, 1f / h)); todo.SetGlobalTexture(Id.Source, Id.Half); todo.SetRenderTarget(shine); todo.DrawProcedural(Matrix4x4.identity, passes, 4, MeshTopology.Triangles, 3); todo.ReleaseTemporaryRT(Id.Half); todo.ReleaseTemporaryRT(Id.Bright);
             if (!laid)
             {
                 laid = new Material(Resources.Load<Shader>("PixelLight/Glow")) { hideFlags = HideFlags.HideAndDontSave }; corners = new Mesh { hideFlags = HideFlags.HideAndDontSave, vertices = new[] { new Vector3(0, 0), new Vector3(0, 1), new Vector3(1, 1), new Vector3(1, 0) }, triangles = new[] { 0, 1, 2, 0, 2, 3 } };
