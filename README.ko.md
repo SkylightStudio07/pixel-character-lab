@@ -398,6 +398,7 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 | `.claude/skills/pixel-action/` | 모델이 따르는 작업 지침과 지금까지의 수정 기록 |
 | `play/` | 게임을 고르는 화면, 우산 배달부 스테이지와 소리와 그것을 묶는 스크립트, 그리고 `play/captain/`의 항구 경비대장 |
 | `unity/PixelLight/` | 도트 맵용 [유니티 패키지](unity/PixelLight/README.ko.md): 계단식 빛, 벽 그림자, 띠로 끊긴 번짐 |
+| `unity/PixelWeather/` | 도트 장면에 날씨를 입히는 [유니티 패키지](unity/PixelWeather/README.ko.md): 비, 젖은 바닥 반사, 눈과 발자국, 바람, 안개. [Wet Pixels](https://github.com/DeadInternetStudios/wet-pixels)를 옮긴 것 |
 | `unity/PixelUI/` | 소포 꼬리표로 만든 제목, 전투 화면, 움직이는 포트레잇이 붙은 대화창, 일시정지, 환경설정, 결과, 순위표를 담은 [유니티 패키지](unity/PixelUI/README.ko.md): 전투 화면과 대화창은 모양이 세 가지씩 있고, 플레이어가 무엇을 고를 수 있는지 미리 정한다 |
 | `docs/` | 이 페이지의 그림과 첫 실험 기록 |
 
@@ -410,6 +411,8 @@ python gen/px_scene.py characters/umbrella-courier-small skills   # 이 페이�
 `play/`의 소리는 Stable Audio 3 Medium으로 만들었고 MIT에 포함되지 않습니다. 써도 되지만 생성형 AI 모델 학습에는 쓸 수 없습니다. [Stability AI 커뮤니티 라이선스](https://stability.ai/community-license-agreement)의 조건입니다.
 
 `unity/PixelUI/`에 든 갈무리 글꼴(이민서)은 MIT가 아니라 [SIL Open Font License 1.1](unity/PixelUI/Runtime/Resources/PixelUI/Galmuri-LICENSE.txt)입니다.
+
+`unity/PixelWeather/`의 날씨 계산은 Wet Pixels를 옮긴 것으로, 저작권은 Dead Internet Studios(2026)에 있고 역시 [MIT](unity/PixelWeather/LICENSE.md)입니다.
 
 아즈사(`docs/azusa.gif`)는 블루 아카이브의 캐릭터를 그린 비공식 팬아트이고 MIT에 포함되지 않습니다. 블루 아카이브와 캐릭터의 권리는 NEXON Games 등 원작 권리자에게 있습니다.
 
